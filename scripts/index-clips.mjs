@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { assertFfmpegAvailable, probeMedia } from "./lib/ffmpeg.mjs";
 import {
   analyzeSegmentMotionAndBrightness,
+  deriveClipMood,
   round4,
   toRepoRelativePosix,
   writeCatalogAndContactSheet,
@@ -99,6 +100,7 @@ export function indexClips({ dir, slug, repoRoot = DEFAULT_REPO_ROOT }) {
       fps: round4(probe.fps),
       motionScore,
       brightness,
+      mood: deriveClipMood(brightness),
       focalPoint: { x: 0.5, y: 0.4 },
       thumbnailIndex: i,
     });

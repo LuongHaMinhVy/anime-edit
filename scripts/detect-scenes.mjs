@@ -8,6 +8,7 @@ import {
 } from "./lib/ffmpeg.mjs";
 import {
   analyzeSegmentMotionAndBrightness,
+  deriveClipMood,
   round4,
   toRepoRelativePosix,
   writeCatalogAndContactSheet,
@@ -127,6 +128,7 @@ export function detectScenes({
       fps: round4(probe.fps),
       motionScore,
       brightness,
+      mood: deriveClipMood(brightness),
       focalPoint: { x: 0.5, y: 0.4 },
       thumbnailIndex: i,
     });

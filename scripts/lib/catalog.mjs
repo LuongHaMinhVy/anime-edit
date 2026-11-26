@@ -36,6 +36,13 @@ export function round4(value) {
 }
 
 /**
+ * Classifies a clip's lighting mood from its normalized average brightness (0..1).
+ */
+export function deriveClipMood(brightness) {
+  return brightness < 0.42 ? "dark" : "bright";
+}
+
+/**
  * Converts an absolute path to a repo-relative POSIX path when on the same root,
  * or normalized POSIX path across Windows drive letters.
  */

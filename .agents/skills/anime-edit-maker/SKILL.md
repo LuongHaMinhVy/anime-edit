@@ -5,11 +5,11 @@ description: >-
   (either a folder of pre-cut clips/scenepacks or a full anime episode): extracting audio beats,
   bass, and drops, indexing clips or detecting scenes, dissecting reference MP4s or After Effects
   `.aep` projects, curating dynamic scenes, generating or editing `edit.json` in one of the style
-  packs (`velocity-flow`, `hard-beat-impact`, `cinematic-typo`), baking retimed proxy clips,
-  applying AE-grade FX (`time-warp-rgb`, `flicker`, `time-slice`, `shutter-wipe`, `bloom-swell`,
-  Unsharp Mask + Deep Glow CC), linting, and rendering stills/MP4 across 9:16, 16:9, 4:3, or 1:1
-  and 24/30/60 fps. Read `anime-qa-and-house-rules` before judging any render and
-  `anime-reference-analysis` when matching a TikTok or `.aep` reference edit.
+  packs (`velocity-flow`, `hard-beat-impact`, `cinematic-typo`, `ae-flow-overdrive`), baking
+  retimed proxy clips, applying AE-grade FX (`time-warp-rgb`, `flicker`, `time-slice`,
+  `shutter-wipe`, `bloom-swell`, Unsharp Mask + Deep Glow CC), linting, and rendering stills/MP4
+  across 9:16, 16:9, 4:3, or 1:1 and 24/30/60 fps. Read `anime-qa-and-house-rules` before judging
+  any render and `anime-reference-analysis` when matching a TikTok or `.aep` reference edit.
 ---
 
 # Anime Edit Maker
@@ -48,7 +48,7 @@ and lightweight kinetic text overlays.
 | Extensible FX registry & AE-parity passes (`time-warp-rgb`, `flicker`, `time-slice`, `shutter-wipe`, `bloom-swell`, `impact-frame`, `flash`, `rgb-split`, `glitch-slice`, `vignette-pulse`, `letterbox`, `overlay-video`) | `src/engine/fx/` |
 | Lightweight kinetic text overlays | `src/engine/text/`, `src/engine/fonts.ts` |
 | 5-layer composition & 4 aspect roots | `src/compositions/AnimeEdit.tsx`, `src/Root.tsx` |
-| Style packs (`velocity-flow`, `hard-beat-impact`, `cinematic-typo`) | `src/styles/` |
+| Style packs (`velocity-flow`, `hard-beat-impact`, `cinematic-typo`, `ae-flow-overdrive`) | `src/styles/` |
 | FFmpeg prep, `.aep` analyzer, ref analyzer & QA scripts | `scripts/` |
 | Per-edit project data (`beats`, `catalog`, `edit`, `resolved`) | `edits/<slug>/` |
 | Baked proxy clips & normalized audio (git-ignored) | `public/prepared/` |
@@ -90,10 +90,14 @@ and lightweight kinetic text overlays.
 
 5. **Generate or refine `edits/<slug>/edit.json`:**
    ```powershell
+   pnpm run gen:edit -- --slug <slug> --style ae-flow-overdrive --aspect 1:1 --fps 30 --seed 1
    pnpm run gen:edit -- --slug <slug> --style hard-beat-impact --aspect 9:16 --fps 30 --title "TITLE" --seed 1
    ```
-   For custom choreographies (such as an `.aep`-matched 11-cut accelerating cycle), author a
-   deterministic builder script `edits/<slug>/build.mjs` that emits `edits/<slug>/edit.json` using
+   Pass `--no-text` to suppress starter text on any pack (`ae-flow-overdrive` already defaults to
+   pure visual with no text unless `--title` is explicitly passed). Optionally tag `shotSize`
+   (`"wide" | "medium" | "closeup" | "detail"`) and `mood` (`"bright" | "dark"`, auto-derived on
+   ingest) in `clips.catalog.json` so `gen:edit` alternates framing and lighting cleanly.
+   For bespoke `.aep`-matched choreographies, author a deterministic `edits/<slug>/build.mjs` using
    the FX and CC formulas in [references/ae-fx-and-cc.md](./references/ae-fx-and-cc.md).
 
 6. **Bake clips & validate (`prep:clips` -> `lint:edit`):**

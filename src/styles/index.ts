@@ -1,4 +1,5 @@
 import type { StylePackConfig, StylePackId } from "../engine/types.ts";
+import { AE_FLOW_OVERDRIVE_STYLE } from "./ae-flow-overdrive.ts";
 import { CINEMATIC_TYPO_STYLE } from "./cinematic-typo.ts";
 import { HARD_BEAT_IMPACT_STYLE } from "./hard-beat-impact.ts";
 import { VELOCITY_FLOW_STYLE } from "./velocity-flow.ts";
@@ -7,6 +8,7 @@ export const STYLE_PACKS: Record<StylePackId, StylePackConfig> = {
   "velocity-flow": VELOCITY_FLOW_STYLE,
   "hard-beat-impact": HARD_BEAT_IMPACT_STYLE,
   "cinematic-typo": CINEMATIC_TYPO_STYLE,
+  "ae-flow-overdrive": AE_FLOW_OVERDRIVE_STYLE,
 };
 
 /**
@@ -26,4 +28,5 @@ export {
   VELOCITY_FLOW_STYLE,
   HARD_BEAT_IMPACT_STYLE,
   CINEMATIC_TYPO_STYLE,
+  AE_FLOW_OVERDRIVE_STYLE,
 };

@@ -22,6 +22,8 @@ export const HARD_BEAT_IMPACT_STYLE: StylePackConfig = {
     punchOnStart: 0.1,
     shakeIntensity: 18,
     shakeDecayAt30: 10,
+    zoomRange: [1.08, 1.0],
+    rotateRangeDeg: [-1.4, 1.2],
   },
   grade: {
     contrast: 1.24,
@@ -30,6 +32,13 @@ export const HARD_BEAT_IMPACT_STYLE: StylePackConfig = {
     vignette: 0.48,
     filmGrain: 0.12,
     letterbox: 0,
+    sharpen: 0.55,
+    unsharpRadius: 1.3,
+    shadowCrush: 1.14,
+    blackCrushOffset: 0.07,
+    glow: 0.12,
+    glowRadius: 9,
+    glowThreshold: 0.8,
   },
   fx: {
     impactFrameEnabled: true,

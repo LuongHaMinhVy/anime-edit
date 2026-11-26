@@ -132,7 +132,14 @@ function planCutPoints(totalFrames, fps, beatsList, sections, stylePack, rng) {
     const section = getSectionAtFrame(sections, cursor);
     const kind = section.label === "drop" ? "drop" : "buildup";
     const [minSec, maxSec] = stylePack.shotDurationSec[kind];
-    const targetSec = minSec + rng() * (maxSec - minSec);
+    let targetSec = minSec + rng() * (maxSec - minSec);
+    if (stylePack.id === "ae-flow-overdrive" && kind === "drop") {
+      const sectionLen = Math.max(1, section.endFrame - section.startFrame);
+      const progress = Math.min(1, Math.max(0, (cursor - section.startFrame) / sectionLen));
+      const accelBase = maxSec - progress * (maxSec - minSec);
+      const jitter = (rng() - 0.5) * (maxSec - minSec) * 0.25;
+      targetSec = Math.min(maxSec, Math.max(minSec, accelBase + jitter));
+    }
 
     const minFrames = Math.max(2, Math.round(minSec * fps));
     const maxFrames = Math.max(minFrames, Math.round(maxSec * fps));
@@ -200,21 +207,56 @@ function planCutPoints(totalFrames, fps, beatsList, sections, stylePack, rng) {
   return cuts;
 }
 
-function selectClip(clips, prevClipId, isDrop, rng) {
-  const candidates =
-    clips.length > 1 && prevClipId
-      ? clips.filter((c) => c.id !== prevClipId)
+function resolveClipShotSize(clip) {
+  return clip.shotSize ?? "medium";
+}
+
+function resolveClipMood(clip) {
+  return clip.mood ?? (clip.brightness < 0.42 ? "dark" : "bright");
+}
+
+function selectClip(clips, prevClip, isDrop, usageCount, rng) {
+  let candidates =
+    clips.length > 1 && prevClip
+      ? clips.filter((c) => c.id !== prevClip.id)
       : clips;
 
-  if (isDrop) {
-    const sorted = [...candidates].sort((a, b) => b.motionScore - a.motionScore);
-    const topCount = Math.max(1, Math.ceil(sorted.length * 0.6));
-    const idx = Math.floor(rng() * topCount);
-    return sorted[idx];
+  // Avoid consecutive tight close-ups when wider/medium alternatives exist
+  if (prevClip && resolveClipShotSize(prevClip) === "closeup") {
+    const nonCloseups = candidates.filter((c) => resolveClipShotSize(c) !== "closeup");
+    if (nonCloseups.length > 0) {
+      candidates = nonCloseups;
+    }
   }
 
-  const idx = Math.floor(rng() * candidates.length);
-  return candidates[idx];
+  const prevSize = prevClip ? resolveClipShotSize(prevClip) : null;
+  const prevMood = prevClip ? resolveClipMood(prevClip) : null;
+
+  const scored = candidates
+    .map((clip, orderIdx) => {
+      const uses = usageCount.get(clip.id) ?? 0;
+      const size = resolveClipShotSize(clip);
+      const mood = resolveClipMood(clip);
+      let score = -uses * 0.35;
+      if (isDrop) {
+        score += clip.motionScore * 0.65;
+      } else {
+        score += (1 - Math.abs(clip.motionScore - 0.45)) * 0.2;
+      }
+      if (prevSize && size !== prevSize) {
+        score += 0.3;
+      }
+      if (prevMood && mood !== prevMood) {
+        score += 0.25;
+      }
+      return { clip, score, orderIdx };
+    })
+    .sort((a, b) => b.score - a.score || a.orderIdx - b.orderIdx);
+
+  const bestScore = scored[0].score;
+  const topPool = scored.filter((item) => item.score >= bestScore - 0.18);
+  const pickIdx = Math.floor(rng() * topPool.length);
+  return topPool[pickIdx].clip;
 }
 
 function canAddStrobe(strobeStarts, frame, fps, maxPerSecond = 2) {
@@ -322,6 +364,7 @@ function computeSourceAndRetime(clip, requiredFrames, fps, defaultRetime, rng) {
 function buildFxTrack({
   beatsList,
   sections,
+  shots = [],
   stylePack,
   fps,
   totalFrames,
@@ -350,6 +393,86 @@ function buildFxTrack({
     const sec = getSectionAtFrame(sections, frame);
     return sec.label === "drop";
   };
+
+  if (stylePack.fx.flickerAmplitude && stylePack.fx.flickerAmplitude > 0) {
+    fxTrack.push({
+      id: nextFxId(),
+      startFrame: 0,
+      endFrame: totalFrames,
+      type: "flicker",
+      params: {
+        amplitude: stylePack.fx.flickerAmplitude,
+        speedHz: 11,
+      },
+    });
+  }
+
+  if (stylePack.fx.bloomSwellOnIntro && totalFrames > 1) {
+    const swellEnd = Math.min(totalFrames, scaleFrames(10, fps));
+    if (swellEnd > 0) {
+      fxTrack.push({
+        id: nextFxId(),
+        startFrame: 0,
+        endFrame: swellEnd,
+        type: "bloom-swell",
+        params: {
+          intensity: 0.45,
+          color: "#ffdcf0",
+        },
+      });
+    }
+  }
+
+  if (stylePack.fx.timeSliceOnDrop && shots.length > 2) {
+    const sliceDur = Math.max(2, scaleFrames(4, fps));
+    const minSpacing = Math.max(fps, scaleFrames(24, fps));
+    let lastSliceStart = -minSpacing;
+    let sliceCount = 0;
+
+    for (let i = 1; i < shots.length && sliceCount < 3; i++) {
+      const s = shots[i];
+      if (!isInDrop(s.startFrame)) continue;
+      if (s.startFrame - lastSliceStart < minSpacing) continue;
+      if (s.endFrame - s.startFrame < sliceDur) continue;
+
+      fxTrack.push({
+        id: nextFxId(),
+        startFrame: s.startFrame,
+        endFrame: Math.min(totalFrames, s.startFrame + sliceDur),
+        type: "time-slice",
+        params: {
+          slices: 5,
+          frameOffset: 2,
+          direction: "horizontal",
+        },
+      });
+      lastSliceStart = s.startFrame;
+      sliceCount += 1;
+    }
+  }
+
+  if (stylePack.fx.timeWarpRgbOnLateDrop && totalFrames > scaleFrames(8, fps)) {
+    const dropSections = sections.filter((s) => s.label === "drop");
+    let warpStart = Math.round(totalFrames * 0.55);
+    if (dropSections.length > 0) {
+      const firstDrop = dropSections[0];
+      warpStart = Math.round((firstDrop.startFrame + firstDrop.endFrame) / 2);
+    }
+    if (warpStart < totalFrames - 1) {
+      fxTrack.push({
+        id: nextFxId(),
+        startFrame: warpStart,
+        endFrame: totalFrames,
+        type: "time-warp-rgb",
+        params: {
+          redOffset: 2,
+          greenOffset: 0,
+          blueOffset: -2,
+          prismPx: 1.2,
+        },
+      });
+    }
+  }
 
   if (stylePack.id === "hard-beat-impact") {
     const impactDur = Math.max(1, scaleFrames(stylePack.fx.impactFramesAt30 || 2, fps));
@@ -489,7 +612,21 @@ function buildFxTrack({
   return fxTrack;
 }
 
-function buildTextTrack({ title, aspect, width, stylePack, sections, fps, totalFrames }) {
+function buildTextTrack({
+  title,
+  hasExplicitTitle = false,
+  noText = false,
+  aspect,
+  width,
+  stylePack,
+  sections,
+  fps,
+  totalFrames,
+}) {
+  if (noText || (stylePack.text.noAutoText && !hasExplicitTitle)) {
+    return [];
+  }
+
   const safe = getSafeArea(aspect);
   const centerX = round4((safe.left + safe.right) / 2);
   const safeH = safe.bottom - safe.top;
@@ -613,6 +750,7 @@ export function generateEditTimeline({
   aspect = "9:16",
   fps,
   title,
+  noText = false,
   seed = 1,
   sfxMap,
 }) {
@@ -658,7 +796,8 @@ export function generateEditTimeline({
   const beatFrameSet = new Set(beatsList.map((b) => b.frame));
   const draftShots = [];
   const transitionFlashStarts = [];
-  let prevClipId = null;
+  const clipUsageCount = new Map();
+  let prevClip = null;
 
   for (let i = 0; i < cuts.length - 1; i++) {
     const startFrame = cuts[i];
@@ -668,8 +807,9 @@ export function generateEditTimeline({
 
     const section = getSectionAtFrame(sections, startFrame);
     const isDrop = section.label === "drop";
-    const clip = selectClip(catalog.clips, prevClipId, isDrop, rng);
-    prevClipId = clip.id;
+    const clip = selectClip(catalog.clips, prevClip, isDrop, clipUsageCount, rng);
+    prevClip = clip;
+    clipUsageCount.set(clip.id, (clipUsageCount.get(clip.id) ?? 0) + 1);
 
     const hasBeatAtCut = beatFrameSet.has(startFrame);
     const transitionIn = selectTransition(
@@ -743,7 +883,25 @@ export function generateEditTimeline({
       draft.transitionIn.type.startsWith("whip-") ||
       Boolean(nextDraft && nextDraft.transitionIn.type.startsWith("whip-"));
     const shakeIntensity = draft.camera?.shake?.intensity ?? 0;
-    const minSafe = computeMinSafeScale(shakeIntensity, width, 0, hasWhip);
+
+    let rotateDeg;
+    if (Array.isArray(stylePack.camera.rotateRangeDeg)) {
+      const [r0, r1] = stylePack.camera.rotateRangeDeg;
+      rotateDeg = i % 2 === 0 ? [r0, r1] : [-r0, -r1];
+    }
+    const maxAbsRotateDeg = rotateDeg
+      ? Math.max(Math.abs(rotateDeg[0]), Math.abs(rotateDeg[1]))
+      : 0;
+
+    let zoom;
+    if (stylePack.id === "cinematic-typo") {
+      zoom = [1.0, 1.05];
+    } else if (Array.isArray(stylePack.camera.zoomRange)) {
+      const [z0, z1] = stylePack.camera.zoomRange;
+      zoom = i % 2 === 0 ? [z0, z1] : [z1, z0];
+    }
+
+    const minSafe = computeMinSafeScale(shakeIntensity, width, maxAbsRotateDeg, hasWhip);
     const scale = Math.max(1.0, Math.ceil(minSafe * 10000) / 10000);
 
     const framing = {
@@ -753,7 +911,8 @@ export function generateEditTimeline({
       ...(typeof draft.clip.cropBottomPct === "number"
         ? { cropBottomPct: draft.clip.cropBottomPct }
         : {}),
-      ...(stylePack.id === "cinematic-typo" ? { zoom: [1.0, 1.05] } : {}),
+      ...(zoom ? { zoom } : {}),
+      ...(rotateDeg ? { rotateDeg } : {}),
     };
 
     return {
@@ -770,8 +929,9 @@ export function generateEditTimeline({
     };
   });
 
+  const hasExplicitTitle = typeof title === "string" && title.trim().length > 0;
   const resolvedTitle =
-    (typeof title === "string" && title.trim()) ||
+    (hasExplicitTitle ? title.trim() : "") ||
     beats.slug ||
     catalog.slug ||
     stylePack.name;
@@ -779,6 +939,7 @@ export function generateEditTimeline({
   const fxTrack = buildFxTrack({
     beatsList,
     sections,
+    shots,
     stylePack,
     fps: targetFps,
     totalFrames,
@@ -787,6 +948,8 @@ export function generateEditTimeline({
 
   const textTrack = buildTextTrack({
     title: resolvedTitle,
+    hasExplicitTitle,
+    noText,
     aspect,
     width,
     stylePack,
@@ -832,6 +995,7 @@ export function genEdit({
   aspect = "9:16",
   fps,
   title,
+  noText = false,
   seed = 1,
   sfxMap,
   repoRoot = DEFAULT_REPO_ROOT,
@@ -861,6 +1025,7 @@ export function genEdit({
     aspect,
     fps,
     title,
+    noText,
     seed,
     sfxMap,
   });
@@ -873,14 +1038,15 @@ export function genEdit({
 
 function printUsage() {
   console.log(`Usage:
-  pnpm run gen:edit -- --slug <slug> --style <velocity-flow|hard-beat-impact|cinematic-typo> [options]
+  pnpm run gen:edit -- --slug <slug> --style <velocity-flow|hard-beat-impact|cinematic-typo|ae-flow-overdrive> [options]
 
 Options:
   --slug <slug>         Edit slug under edits/<slug>/ (required)
-  --style <id>          Style pack: velocity-flow | hard-beat-impact | cinematic-typo (required)
+  --style <id>          Style pack: velocity-flow | hard-beat-impact | cinematic-typo | ae-flow-overdrive (required)
   --aspect <preset>     Aspect preset: 9:16 | 16:9 | 4:3 | 1:1 (default: 9:16)
   --fps <number>        Target FPS: 24 | 30 | 60 (default: beats.fps)
   --title "<text>"      Timeline title (default: slug)
+  --no-text             Disable all auto-generated text overlays
   --seed <number>       Deterministic PRNG seed (default: 1)
   --repo-root <path>    Repository root override (default: project root)
   -h, --help            Show this help message`);
@@ -898,6 +1064,7 @@ function parseCliArgs(rawArgs) {
     aspect: "9:16",
     fps: undefined,
     title: undefined,
+    noText: false,
     seed: 1,
     repoRoot: DEFAULT_REPO_ROOT,
     help: false,
@@ -914,6 +1081,7 @@ function parseCliArgs(rawArgs) {
     };
 
     if (arg === "--help" || arg === "-h") opts.help = true;
+    else if (arg === "--no-text") opts.noText = true;
     else if (arg === "--slug") opts.slug = nextValue();
     else if (arg === "--style") opts.style = nextValue();
     else if (arg === "--aspect") opts.aspect = nextValue();
@@ -953,6 +1121,7 @@ if (isMain) {
       aspect: opts.aspect,
       fps: opts.fps,
       title: opts.title,
+      noText: opts.noText,
       seed: opts.seed,
       repoRoot: opts.repoRoot,
     });

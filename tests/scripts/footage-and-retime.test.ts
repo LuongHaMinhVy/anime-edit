@@ -136,7 +136,8 @@ function makeSubtitleMuxedVideo(outPath: string, durationSec = 2.5): void {
     "aac",
     "-c:s",
     "mov_text",
-    "-shortest",
+    "-t",
+    String(durationSec),
     outPath,
   ]);
 }
@@ -284,6 +285,8 @@ describe("dual footage ingestion", () => {
       parsed.clips[1].motionScore,
     );
     expect(parsed.clips[1].brightness).toBeGreaterThan(0.9);
+    expect(parsed.clips[1].mood).toBe("bright");
+    expect(["bright", "dark"]).toContain(parsed.clips[0].mood);
   });
 
   it("detectScenes detects >= 2 scenes on a 3-color concatenated video and writes catalog + contact sheet", () => {

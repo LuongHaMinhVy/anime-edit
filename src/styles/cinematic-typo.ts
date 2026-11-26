@@ -22,6 +22,7 @@ export const CINEMATIC_TYPO_STYLE: StylePackConfig = {
     punchOnStart: 0.02,
     shakeIntensity: 0,
     shakeDecayAt30: 0,
+    zoomRange: [1.0, 1.05],
   },
   grade: {
     contrast: 1.1,
@@ -30,6 +31,10 @@ export const CINEMATIC_TYPO_STYLE: StylePackConfig = {
     vignette: 0.65,
     filmGrain: 0.28,
     letterbox: 0.1,
+    sharpen: 0.25,
+    unsharpRadius: 1.2,
+    shadowCrush: 1.08,
+    blackCrushOffset: 0.04,
     tintColor: "#1e293b",
     tintOpacity: 0.12,
   },

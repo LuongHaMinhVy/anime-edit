@@ -14,6 +14,7 @@ export function generateEditTimeline(args: {
   aspect?: AspectPreset;
   fps?: SupportedFps;
   title?: string;
+  noText?: boolean;
   seed?: number;
   sfxMap?: Record<string, string>;
 }): EditTimeline;
@@ -24,6 +25,7 @@ export function genEdit(options: {
   aspect?: AspectPreset;
   fps?: SupportedFps;
   title?: string;
+  noText?: boolean;
   seed?: number;
   sfxMap?: Record<string, string>;
   repoRoot?: string;

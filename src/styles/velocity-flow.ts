@@ -29,6 +29,8 @@ export const VELOCITY_FLOW_STYLE: StylePackConfig = {
     punchOnStart: 0.06,
     shakeIntensity: 6,
     shakeDecayAt30: 8,
+    zoomRange: [1.06, 1.0],
+    rotateRangeDeg: [-1.1, 0.8],
   },
   grade: {
     contrast: 1.12,
@@ -37,6 +39,13 @@ export const VELOCITY_FLOW_STYLE: StylePackConfig = {
     vignette: 0.35,
     filmGrain: 0.08,
     letterbox: 0,
+    sharpen: 0.42,
+    unsharpRadius: 1.4,
+    shadowCrush: 1.1,
+    blackCrushOffset: 0.05,
+    glow: 0.16,
+    glowRadius: 10,
+    glowThreshold: 0.78,
   },
   fx: {
     impactFrameEnabled: false,
@@ -45,6 +54,7 @@ export const VELOCITY_FLOW_STYLE: StylePackConfig = {
     rgbSplitOnKick: false,
     flashOnDrop: true,
     vignettePulse: true,
+    bloomSwellOnIntro: true,
   },
   text: {
     defaultRoles: ["title", "jp-accent", "punch"],

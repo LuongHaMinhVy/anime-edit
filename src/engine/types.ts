@@ -5,7 +5,12 @@ export type AspectPreset = "9:16" | "16:9" | "4:3" | "1:1";
 export type StylePackId =
   | "velocity-flow"
   | "hard-beat-impact"
-  | "cinematic-typo";
+  | "cinematic-typo"
+  | "ae-flow-overdrive";
+
+export type ShotSize = "wide" | "medium" | "closeup" | "detail";
+
+export type ClipMood = "bright" | "dark";
 
 export type EasingName =
   | "linear"
@@ -64,6 +69,8 @@ export interface ClipCatalogEntry {
   brightness: number;
   focalPoint: { x: number; y: number };
   cropBottomPct?: number;
+  shotSize?: ShotSize;
+  mood?: ClipMood;
   tags?: string[];
   thumbnailIndex: number;
 }
@@ -237,6 +244,8 @@ export interface StylePackConfig {
     punchOnStart: number;
     shakeIntensity: number;
     shakeDecayAt30: number;
+    zoomRange?: [number, number];
+    rotateRangeDeg?: [number, number];
   };
   grade: ColorGradeTokens;
   fx: {
@@ -246,6 +255,10 @@ export interface StylePackConfig {
     rgbSplitOnKick: boolean;
     flashOnDrop: boolean;
     vignettePulse: boolean;
+    flickerAmplitude?: number;
+    bloomSwellOnIntro?: boolean;
+    timeWarpRgbOnLateDrop?: boolean;
+    timeSliceOnDrop?: boolean;
   };
   text: {
     defaultRoles: Array<TextOverlayItem["role"]>;
@@ -253,6 +266,7 @@ export interface StylePackConfig {
     defaultExit: TextOverlayItem["exit"];
     accentColor: string;
     textColor: string;
+    noAutoText?: boolean;
   };
   beatSyncToleranceFramesAt30: number | null;
 }

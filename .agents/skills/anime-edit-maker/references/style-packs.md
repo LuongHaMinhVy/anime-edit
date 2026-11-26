@@ -6,11 +6,30 @@ or `AnimeEdit.tsx`.
 
 | Style Pack ID | Default FPS | Shot Pacing (Build-up / Drop) | Retime Default | Transitions | Camera & FX | Text Role Focus |
 | --- | ---: | --- | --- | --- | --- | --- |
-| `velocity-flow` | 60 | `0.7-1.2s` / `0.4-0.8s` | Piecewise velocity curve (`1.6 -> 0.45 -> 0.5 -> 1.8`) | `whip-left/right/up`, `zoom-in`, `zoom-out` (6-8f @30fps) | Moderate zoom-punch, light shake, `vignette-pulse`, drop `flash` | Minimal (`title`, `jp-accent`, drop `punch`) |
-| `hard-beat-impact` | 30 | `1.2-2.0s` / `0.2-0.5s` | Constant `1.0x` | `hard-cut`, `zoom-in` (4-5f), `flash` (4f) | Strong shake, `impact-frame` (1-2f B&W contrast), `rgb-split` on drop kicks | Bold `punch` words on drop hits |
-| `cinematic-typo` | 24 | `1.5-3.0s` / `1.2-2.2s` | Constant `0.8x` (`minterpolate`) | `crossfade` (10f), `hard-cut`, slow `zoom-in` | Film grain, `letterbox`, deep vignette, no harsh flash | Heavy `quote`, `caption`, `title` (`blur-slide`, `hollow-echo`) |
+| `velocity-flow` | 60 | `0.7-1.2s` / `0.4-0.8s` | Piecewise velocity curve (`1.6 -> 0.45 -> 0.5 -> 1.8`) | `whip-left/right/up`, `zoom-in`, `zoom-out` (6-8f @30fps) | Moderate zoom-punch, gentle `zoom`/`rotateDeg`, light shake, `bloom-swell` intro, `vignette-pulse`, drop `flash` | Minimal (`title`, `jp-accent`, drop `punch`) |
+| `hard-beat-impact` | 30 | `1.2-2.0s` / `0.2-0.5s` | Constant `1.0x` | `hard-cut`, `zoom-in` (4-5f), `flash` (4f) | Strong shake, punchy `zoom`/`rotateDeg`, `impact-frame` (1-2f B&W contrast), `rgb-split` on drop kicks | Bold `punch` words on drop hits |
+| `cinematic-typo` | 24 | `1.5-3.0s` / `1.2-2.2s` | Constant `0.8x` (`minterpolate`) | `crossfade` (10f), `hard-cut`, slow `zoom-in` | Slow zoom `[1.0, 1.05]`, film grain, `letterbox`, deep vignette, no harsh flash | Heavy `quote`, `caption`, `title` (`blur-slide`, `hollow-echo`) |
+| `ae-flow-overdrive` | 30 | `0.45-0.75s` / `0.22-0.52s` (accelerating drop) | Piecewise velocity flow (`1.45 -> 0.62 -> 0.68 -> 1.55`) | `whip-left/right/up`, `zoom-in`, `zoom-out` (5f), `hard-cut` | Glossy AE CC (`sharpen: 0.58`, `blackCrushOffset: 0.08`, `glowThreshold: 0.75`), continuous `flicker`, `bloom-swell` intro, `time-slice` on drop cuts, late-drop `time-warp-rgb`, `vignette-pulse` | Pure visual by default (`noAutoText: true`); pass `--title` to opt in |
 
-## FPS & Aspect Normalization
+## Non-Milky Optical CC Defaults
+
+All 4 style packs ship with optical Unsharp Mask (`sharpen`, `unsharpRadius`), deep-ink shadow
+anchoring (`shadowCrush`, `blackCrushOffset`), and high-threshold Deep Glow (`glowThreshold >= 0.75`)
+so pastel anime footage never washes out into milky haze.
+
+## Shot-Size & Mood-Aware Auto-Selection
+
+`index:clips` and `detect:scenes` automatically populate `mood` (`"dark"` when `brightness < 0.42`,
+else `"bright"`) in `clips.catalog.json`. You may optionally tag `shotSize`
+(`"wide" | "medium" | "closeup" | "detail"`) per clip in `clips.catalog.json`. `gen:edit` uses
+these tags to:
+
+- Never place two `"closeup"` clips back-to-back when wider/medium clips exist.
+- Alternate shot size and bright/dark mood while spreading usage evenly across the whole pack.
+- Keep breathing-room overscan (`scale` typically `1.15-1.26` derived from exact shake/rotate/whip
+  bounds) so `16:9 -> 1:1/9:16` crops never turn into suffocating mugshots.
+
+## FPS, Aspect & Text Flags
 
 - Every style pack specifies base frame durations at 30fps and converts them via
   `scaleFrames(framesAt30, meta.fps)` when generating `edit.json`.
@@ -19,3 +38,5 @@ or `AnimeEdit.tsx`.
 - Switching `--aspect 9:16 | 16:9 | 4:3 | 1:1` updates `meta.width` / `meta.height` and toggles
   TikTok UI safe-area margins automatically (asymmetric safe box on `9:16`, uniform 6-8% margins
   on `16:9`, `4:3`, and `1:1`).
+- Pass `--no-text` to `gen:edit` on any style pack to generate a pure visual anime edit with an
+  empty `textTrack`.

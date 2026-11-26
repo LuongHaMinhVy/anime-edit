@@ -1,6 +1,12 @@
-import type { ClipCatalog, ClipCatalogEntry } from "../../src/engine/types.ts";
+import type {
+  ClipCatalog,
+  ClipCatalogEntry,
+  ClipMood,
+} from "../../src/engine/types.ts";
 
 export function round4(value: number): number;
+
+export function deriveClipMood(brightness: number): ClipMood;
 
 export function toRepoRelativePosix(
   repoRoot: string,

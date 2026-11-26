@@ -148,8 +148,9 @@ describe("safe areas", () => {
 });
 
 describe("style packs", () => {
-  it("registers all 3 style packs and resolves them via getStylePack", () => {
+  it("registers all 4 style packs and resolves them via getStylePack", () => {
     expect(Object.keys(STYLE_PACKS).sort()).toEqual([
+      "ae-flow-overdrive",
       "cinematic-typo",
       "hard-beat-impact",
       "velocity-flow",
@@ -158,6 +159,7 @@ describe("style packs", () => {
     expect(getStylePack("velocity-flow")).toBe(STYLE_PACKS["velocity-flow"]);
     expect(getStylePack("hard-beat-impact")).toBe(STYLE_PACKS["hard-beat-impact"]);
     expect(getStylePack("cinematic-typo")).toBe(STYLE_PACKS["cinematic-typo"]);
+    expect(getStylePack("ae-flow-overdrive")).toBe(STYLE_PACKS["ae-flow-overdrive"]);
   });
 
   it("throws an explicit error for unknown style pack ids", () => {
@@ -229,5 +231,21 @@ describe("style packs", () => {
     );
     expect(style.text.defaultEntrance).toBe("blur-slide");
     expect(style.beatSyncToleranceFramesAt30).toBeNull();
+  });
+
+  it("configures ae-flow-overdrive with 30fps, glossy non-milky AE CC, flicker/time-warp-rgb/time-slice FX, and no auto-text", () => {
+    const style = getStylePack("ae-flow-overdrive");
+    expect(style.id).toBe("ae-flow-overdrive");
+    expect(style.defaultFps).toBe(30);
+    expect(style.defaultRetime.mode).toBe("velocity");
+    expect(style.grade.sharpen).toBeGreaterThanOrEqual(0.5);
+    expect(style.grade.blackCrushOffset).toBeGreaterThanOrEqual(0.05);
+    expect(style.grade.glowThreshold).toBeGreaterThanOrEqual(0.72);
+    expect(style.fx.flickerAmplitude).toBeGreaterThan(0);
+    expect(style.fx.bloomSwellOnIntro).toBe(true);
+    expect(style.fx.timeWarpRgbOnLateDrop).toBe(true);
+    expect(style.fx.timeSliceOnDrop).toBe(true);
+    expect(style.text.noAutoText).toBe(true);
+    expect(style.beatSyncToleranceFramesAt30).toBe(2);
   });
 });

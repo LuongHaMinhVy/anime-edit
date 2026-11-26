@@ -164,13 +164,14 @@ function assertContiguousShots(timeline: EditTimeline): void {
 }
 
 describe("generateEditTimeline", () => {
-  it("produces contiguous shots covering [0, durationFrames] with zero gaps across all 3 styles", () => {
+  it("produces contiguous shots covering [0, durationFrames] with zero gaps across all 4 styles", () => {
     const beats = makeSyntheticBeats();
     const catalog = makeSyntheticCatalog();
     const styles: StylePackId[] = [
       "velocity-flow",
       "hard-beat-impact",
       "cinematic-typo",
+      "ae-flow-overdrive",
     ];
 
     for (const style of styles) {
@@ -459,6 +460,152 @@ describe("generateEditTimeline", () => {
       expect(shot.source.outSec).toBeLessThanOrEqual(clip.outSec);
       expect(shot.source.outSec).toBeGreaterThan(shot.source.inSec);
     }
+  });
+
+  it("ae-flow-overdrive emits AE FX stack (flicker, bloom-swell, time-slice, time-warp-rgb), breathing-room scale, and omits auto text unless titled", () => {
+    const beats = makeSyntheticBeats({ fps: 30, denseKicksInDrop: true });
+    const catalog = makeSyntheticCatalog();
+
+    const pureVisual = generateEditTimeline({
+      beats,
+      catalog,
+      style: "ae-flow-overdrive",
+      aspect: "1:1",
+      fps: 30,
+      seed: 19,
+    });
+
+    assertContiguousShots(pureVisual);
+    expect(pureVisual.textTrack).toEqual([]);
+    expect(pureVisual.fxTrack.some((fx) => fx.type === "flicker")).toBe(true);
+    expect(pureVisual.fxTrack.some((fx) => fx.type === "bloom-swell")).toBe(true);
+    expect(pureVisual.fxTrack.some((fx) => fx.type === "time-warp-rgb")).toBe(true);
+    expect(pureVisual.fxTrack.some((fx) => fx.type === "time-slice")).toBe(true);
+
+    // Breathing-room overscan: safe >= 1.15 and never over-zoomed into mugshot (> 1.32)
+    for (const shot of pureVisual.shots) {
+      expect(shot.framing.scale).toBeGreaterThanOrEqual(1.15);
+      expect(shot.framing.scale).toBeLessThanOrEqual(1.32);
+      expect(shot.framing.zoom).toBeDefined();
+      expect(shot.framing.rotateDeg).toBeDefined();
+    }
+
+    // Passing explicit title adds title overlay unless noText=true overrides it
+    const titled = generateEditTimeline({
+      beats,
+      catalog,
+      style: "ae-flow-overdrive",
+      aspect: "1:1",
+      fps: 30,
+      title: "BOCCHI",
+      seed: 19,
+    });
+    expect(titled.textTrack.length).toBeGreaterThan(0);
+
+    const muted = generateEditTimeline({
+      beats,
+      catalog,
+      style: "velocity-flow",
+      aspect: "9:16",
+      fps: 30,
+      title: "Ignored Title",
+      noText: true,
+      seed: 19,
+    });
+    expect(muted.textTrack).toEqual([]);
+  });
+
+  it("avoids consecutive tight closeups and spreads clip usage when shotSize and mood tags are present", () => {
+    const beats = makeSyntheticBeats({ fps: 30 });
+    const taggedCatalog: ClipCatalog = {
+      slug: "tagged-pack",
+      generatedAt: "2026-11-26T00:00:00.000Z",
+      clips: [
+        {
+          id: "wide_bright",
+          sourcePath: "assets/raw/wide.mp4",
+          inSec: 0,
+          outSec: 5,
+          durationSec: 5,
+          width: 1920,
+          height: 1080,
+          fps: 24,
+          motionScore: 0.72,
+          brightness: 0.7,
+          shotSize: "wide",
+          mood: "bright",
+          focalPoint: { x: 0.5, y: 0.42 },
+          thumbnailIndex: 0,
+        },
+        {
+          id: "med_dark",
+          sourcePath: "assets/raw/med-dark.mp4",
+          inSec: 0,
+          outSec: 5,
+          durationSec: 5,
+          width: 1920,
+          height: 1080,
+          fps: 24,
+          motionScore: 0.76,
+          brightness: 0.28,
+          shotSize: "medium",
+          mood: "dark",
+          focalPoint: { x: 0.5, y: 0.38 },
+          thumbnailIndex: 1,
+        },
+        {
+          id: "cu_bright_a",
+          sourcePath: "assets/raw/cu-a.mp4",
+          inSec: 0,
+          outSec: 5,
+          durationSec: 5,
+          width: 1920,
+          height: 1080,
+          fps: 24,
+          motionScore: 0.95,
+          brightness: 0.65,
+          shotSize: "closeup",
+          mood: "bright",
+          focalPoint: { x: 0.5, y: 0.36 },
+          thumbnailIndex: 2,
+        },
+        {
+          id: "cu_dark_b",
+          sourcePath: "assets/raw/cu-b.mp4",
+          inSec: 0,
+          outSec: 5,
+          durationSec: 5,
+          width: 1920,
+          height: 1080,
+          fps: 24,
+          motionScore: 0.96,
+          brightness: 0.22,
+          shotSize: "closeup",
+          mood: "dark",
+          focalPoint: { x: 0.5, y: 0.36 },
+          thumbnailIndex: 3,
+        },
+      ],
+    };
+
+    const timeline = generateEditTimeline({
+      beats,
+      catalog: taggedCatalog,
+      style: "ae-flow-overdrive",
+      aspect: "1:1",
+      fps: 30,
+      seed: 5,
+    });
+
+    const byId = new Map(taggedCatalog.clips.map((c) => [c.id, c]));
+    for (let i = 1; i < timeline.shots.length; i++) {
+      const prevSize = byId.get(timeline.shots[i - 1].clipId)?.shotSize;
+      const currSize = byId.get(timeline.shots[i].clipId)?.shotSize;
+      expect(prevSize === "closeup" && currSize === "closeup").toBe(false);
+    }
+
+    const usedIds = new Set(timeline.shots.map((s) => s.clipId));
+    expect(usedIds.size).toBe(taggedCatalog.clips.length);
   });
 });
 
