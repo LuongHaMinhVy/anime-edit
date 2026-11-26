@@ -10,6 +10,7 @@ import { BeatCameraRig, sampleBeatCamera } from "../engine/BeatCameraRig.tsx";
 import { FocalCrop } from "../engine/FocalCrop.tsx";
 import { FxStack } from "../engine/fx/FxStack.tsx";
 import { TextOverlayLayer } from "../engine/text/TextOverlayLayer.tsx";
+import { applyEasing } from "../engine/timing.ts";
 import type { EditShot, EditTimeline, FxEvent } from "../engine/types.ts";
 import { getStylePack } from "../styles/index.ts";
 
@@ -75,8 +76,101 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
 
   const combinedFxTrack = [...(fxTrack ?? []), ...transitionFlashEvents];
 
+  // Full-frame SVG RGB chromatic aberration when any active rgb-split event requests it
+  const activeChroma = combinedFxTrack
+    .filter(
+      (ev) =>
+        ev.type === "rgb-split" &&
+        frame >= ev.startFrame &&
+        frame < ev.endFrame &&
+        ev.params?.fullFrame !== false,
+    )
+    .reduce(
+      (acc, ev) => {
+        const dur = Math.max(1, ev.endFrame - ev.startFrame);
+        const local = frame - ev.startFrame;
+        const maxOffset =
+          typeof ev.params?.offsetPx === "number" ? ev.params.offsetPx : 8;
+        const isPersistent = ev.params?.mode === "persistent";
+        const strength = isPersistent
+          ? 1
+          : 1 - applyEasing(dur > 1 ? local / (dur - 1) : 0, "expoOut");
+        const shiftX = maxOffset * strength;
+        const shiftY =
+          (typeof ev.params?.offsetYPx === "number" ? ev.params.offsetYPx : 0) *
+          strength;
+        return {
+          x: Math.max(acc.x, shiftX),
+          y: Math.max(acc.y, shiftY),
+        };
+      },
+      { x: 0, y: 0 },
+    );
+  const hasFullChroma = activeChroma.x > 0.3 || activeChroma.y > 0.3;
+  const chromaFilterId = `chroma-split-${frame}`;
+
+  const activeGrayscale = activeShot?.gradeOverride?.grayscale ?? 0;
+  const shotLayerFilters = [
+    ...(hasFullChroma ? [`url(#${chromaFilterId})`] : []),
+    ...(activeGrayscale > 0
+      ? [`grayscale(${Math.min(1, activeGrayscale).toFixed(2)})`]
+      : []),
+  ];
+
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000", overflow: "hidden" }}>
+      {hasFullChroma ? (
+        <svg
+          width="0"
+          height="0"
+          style={{ position: "absolute", pointerEvents: "none" }}
+        >
+          <defs>
+            <filter
+              id={chromaFilterId}
+              x="-10%"
+              y="-10%"
+              width="120%"
+              height="120%"
+              colorInterpolationFilters="sRGB"
+            >
+              <feColorMatrix
+                in="SourceGraphic"
+                type="matrix"
+                values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+                result="rChan"
+              />
+              <feOffset
+                in="rChan"
+                dx={activeChroma.x.toFixed(2)}
+                dy={activeChroma.y.toFixed(2)}
+                result="rShift"
+              />
+              <feColorMatrix
+                in="SourceGraphic"
+                type="matrix"
+                values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+                result="gChan"
+              />
+              <feColorMatrix
+                in="SourceGraphic"
+                type="matrix"
+                values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+                result="bChan"
+              />
+              <feOffset
+                in="bChan"
+                dx={(-activeChroma.x).toFixed(2)}
+                dy={(-activeChroma.y).toFixed(2)}
+                result="bShift"
+              />
+              <feBlend in="rShift" in2="gChan" mode="screen" result="rg" />
+              <feBlend in="rg" in2="bShift" mode="screen" />
+            </filter>
+          </defs>
+        </svg>
+      ) : null}
+
       {/* Layer 1: Audio & SFX */}
       {audio.src ? (
         <Audio src={staticFile(audio.src)} volume={audioVolume} />
@@ -92,7 +186,12 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
       ))}
 
       {/* Layers 2 & 3: Video Shot Stack + BeatCameraRig */}
-      <AbsoluteFill style={{ zIndex: 10 }}>
+      <AbsoluteFill
+        style={{
+          zIndex: 10,
+          filter: shotLayerFilters.length > 0 ? shotLayerFilters.join(" ") : undefined,
+        }}
+      >
         {isInOverlapTransition && prevShot && activeShot ? (
           <Sequence
             key={`out-${prevShot.id}`}
@@ -105,6 +204,7 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
           >
             <BeatCameraRig
               zIndex={1}
+              filterKey={`out-${prevShot.id}-${frame}`}
               sample={sampleBeatCamera({
                 localFrame: frame - prevShot.startFrame,
                 durationFrames: prevShot.endFrame - prevShot.startFrame,
@@ -134,6 +234,7 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
           >
             <BeatCameraRig
               zIndex={2}
+              filterKey={`in-${activeShot.id}-${frame}`}
               sample={sampleBeatCamera({
                 localFrame: frame - activeShot.startFrame,
                 durationFrames: activeShot.endFrame - activeShot.startFrame,

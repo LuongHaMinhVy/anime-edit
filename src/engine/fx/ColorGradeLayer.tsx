@@ -19,6 +19,9 @@ export const ColorGradeLayer: React.FC<ColorGradeLayerProps> = ({
     `contrast(${merged.contrast.toFixed(3)})`,
     `saturate(${merged.saturation.toFixed(3)})`,
     `brightness(${merged.brightness.toFixed(3)})`,
+    ...(merged.grayscale && merged.grayscale > 0
+      ? [`grayscale(${Math.min(1, merged.grayscale).toFixed(3)})`]
+      : []),
   ];
 
   const letterboxPct = suppressLetterbox

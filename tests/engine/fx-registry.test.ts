@@ -10,14 +10,16 @@ import {
 } from "../../src/engine/fx/registry.ts";
 
 describe("FX registry and v1 passes", () => {
-  it("registers all 7 spec FX pass types", () => {
+  it("registers all spec and ref-1 FX pass types", () => {
     expect(Object.keys(FX_REGISTRY).sort()).toEqual([
+      "bloom-swell",
       "flash",
       "glitch-slice",
       "impact-frame",
       "letterbox",
       "overlay-video",
       "rgb-split",
+      "shutter-wipe",
       "vignette-pulse",
     ]);
   });

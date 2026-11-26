@@ -20,6 +20,8 @@ export interface BeatCameraSample {
   scale: number;
   rotateDeg: number;
   blurPx: number;
+  blurX: number;
+  blurY: number;
   opacity: number;
 }
 
@@ -41,6 +43,8 @@ export function sampleBeatCamera(
   let scale = 1;
   let rotateDeg = 0;
   let blurPx = 0;
+  let blurX = 0;
+  let blurY = 0;
   let opacity = 1;
 
   // 1. Beat zoom-punch on shot entrance (never dips below 1.0 to protect overscan)
@@ -100,18 +104,28 @@ export function sampleBeatCamera(
     if (transitionIn.type === "whip-left") {
       translateX += lerp(whipDist, 0, eased);
       blurPx = Math.max(blurPx, blurEnvelope * 14);
+      blurX = Math.max(blurX, blurEnvelope * 26);
+      blurY = Math.max(blurY, blurEnvelope * 1.5);
     } else if (transitionIn.type === "whip-right") {
       translateX += lerp(-whipDist, 0, eased);
       blurPx = Math.max(blurPx, blurEnvelope * 14);
+      blurX = Math.max(blurX, blurEnvelope * 26);
+      blurY = Math.max(blurY, blurEnvelope * 1.5);
     } else if (transitionIn.type === "whip-up") {
       translateY += lerp(whipDist, 0, eased);
       blurPx = Math.max(blurPx, blurEnvelope * 14);
+      blurX = Math.max(blurX, blurEnvelope * 1.5);
+      blurY = Math.max(blurY, blurEnvelope * 26);
     } else if (transitionIn.type === "zoom-in") {
       scale *= lerp(1.24, 1, eased);
       blurPx = Math.max(blurPx, (1 - eased) * 6);
+      blurX = Math.max(blurX, (1 - eased) * 6);
+      blurY = Math.max(blurY, (1 - eased) * 6);
     } else if (transitionIn.type === "zoom-out") {
       scale *= lerp(1.16, 1, eased);
       blurPx = Math.max(blurPx, (1 - eased) * 6);
+      blurX = Math.max(blurX, (1 - eased) * 6);
+      blurY = Math.max(blurY, (1 - eased) * 6);
     } else if (transitionIn.type === "crossfade") {
       opacity *= applyEasing(p, "cubicOut");
     }
@@ -135,18 +149,28 @@ export function sampleBeatCamera(
     if (outTr.type === "whip-left") {
       translateX += lerp(0, -whipDist, eased);
       blurPx = Math.max(blurPx, eased * 12);
+      blurX = Math.max(blurX, eased * 24);
+      blurY = Math.max(blurY, eased * 1.5);
     } else if (outTr.type === "whip-right") {
       translateX += lerp(0, whipDist, eased);
       blurPx = Math.max(blurPx, eased * 12);
+      blurX = Math.max(blurX, eased * 24);
+      blurY = Math.max(blurY, eased * 1.5);
     } else if (outTr.type === "whip-up") {
       translateY += lerp(0, -whipDist, eased);
       blurPx = Math.max(blurPx, eased * 12);
+      blurX = Math.max(blurX, eased * 1.5);
+      blurY = Math.max(blurY, eased * 24);
     } else if (outTr.type === "zoom-in") {
       scale *= lerp(1, 1.18, eased);
       blurPx = Math.max(blurPx, eased * 5);
+      blurX = Math.max(blurX, eased * 5);
+      blurY = Math.max(blurY, eased * 5);
     } else if (outTr.type === "zoom-out") {
       scale *= lerp(1, 1.08, eased);
       blurPx = Math.max(blurPx, eased * 5);
+      blurX = Math.max(blurX, eased * 5);
+      blurY = Math.max(blurY, eased * 5);
     } else if (outTr.type === "crossfade") {
       opacity *= 1 - applyEasing(p, "cubicOut");
     }
@@ -158,6 +182,8 @@ export function sampleBeatCamera(
     scale,
     rotateDeg,
     blurPx: Math.max(0, Number(blurPx.toFixed(3))),
+    blurX: Math.max(0, Number(blurX.toFixed(3))),
+    blurY: Math.max(0, Number(blurY.toFixed(3))),
     opacity: Math.min(1, Math.max(0, opacity)),
   };
 }
@@ -165,14 +191,26 @@ export function sampleBeatCamera(
 export interface BeatCameraRigProps {
   sample: BeatCameraSample;
   zIndex?: number;
+  filterKey?: string;
   children: React.ReactNode;
 }
 
 export const BeatCameraRig: React.FC<BeatCameraRigProps> = ({
   sample,
   zIndex = 1,
+  filterKey = "rig",
   children,
 }) => {
+  const hasDirectionalBlur =
+    (sample.blurX > 0.2 || sample.blurY > 0.2) &&
+    Math.abs(sample.blurX - sample.blurY) > 1.0;
+  const filterId = `dir-blur-${filterKey}`;
+  const filterCss = hasDirectionalBlur
+    ? `url(#${filterId})`
+    : sample.blurPx > 0.1
+      ? `blur(${sample.blurPx.toFixed(2)}px)`
+      : undefined;
+
   return (
     <div
       style={{
@@ -183,13 +221,29 @@ export const BeatCameraRig: React.FC<BeatCameraRigProps> = ({
         opacity: sample.opacity,
       }}
     >
+      {hasDirectionalBlur ? (
+        <svg
+          width="0"
+          height="0"
+          style={{ position: "absolute", pointerEvents: "none" }}
+        >
+          <defs>
+            <filter id={filterId} x="-15%" y="-15%" width="130%" height="130%">
+              <feGaussianBlur
+                in="SourceGraphic"
+                stdDeviation={`${sample.blurX.toFixed(2)} ${sample.blurY.toFixed(2)}`}
+              />
+            </filter>
+          </defs>
+        </svg>
+      ) : null}
       <div
         style={{
           position: "absolute",
           inset: 0,
           transformOrigin: "50% 50%",
           transform: `translate3d(${sample.translateX.toFixed(2)}px, ${sample.translateY.toFixed(2)}px, 0) scale(${sample.scale.toFixed(4)}) rotate(${sample.rotateDeg.toFixed(3)}deg)`,
-          filter: sample.blurPx > 0.1 ? `blur(${sample.blurPx.toFixed(2)}px)` : undefined,
+          filter: filterCss,
           willChange: "transform",
         }}
       >

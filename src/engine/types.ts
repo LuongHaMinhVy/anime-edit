@@ -80,6 +80,7 @@ export interface ColorGradeTokens {
   vignette: number;
   filmGrain: number;
   letterbox: number;
+  grayscale?: number;
   tintColor?: string;
   tintOpacity?: number;
 }
@@ -108,6 +109,7 @@ export interface EditShot {
   preparedSrc?: string;
   preparedFrames?: number;
   holdLastFrame?: boolean;
+  gap?: "black";
   retime: RetimeSpec;
   framing: {
     focalX: number;
@@ -138,7 +140,9 @@ export type FxEventType =
   | "vignette-pulse"
   | "letterbox"
   | "glitch-slice"
-  | "overlay-video";
+  | "overlay-video"
+  | "shutter-wipe"
+  | "bloom-swell";
 
 export interface FxEvent {
   id: string;
