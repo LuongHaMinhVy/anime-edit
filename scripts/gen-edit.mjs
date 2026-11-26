@@ -292,8 +292,15 @@ function buildFxTrack({ beatsList, sections, stylePack, fps, totalFrames }) {
   const strobeStarts = [];
   let fxIdx = 1;
 
-  const canEmitStrobe = (frame) =>
-    strobeStarts.filter((f) => frame - f <= fps).length < 2;
+  const canEmitStrobe = (frame) => {
+    const candidate = [...strobeStarts, frame].sort((a, b) => a - b);
+    for (let i = 0; i <= candidate.length - 3; i++) {
+      if (candidate[i + 2] - candidate[i] < fps) {
+        return false;
+      }
+    }
+    return true;
+  };
 
   const nextFxId = () => `fx_${String(fxIdx++).padStart(3, "0")}`;
 
@@ -318,6 +325,21 @@ function buildFxTrack({ beatsList, sections, stylePack, fps, totalFrames }) {
     const rgbDur = scaleFrames(4, fps);
     const flashDur = scaleFrames(3, fps);
 
+    if (stylePack.fx.flashOnDrop) {
+      for (const sec of sections) {
+        if (sec.label === "drop" && sec.startFrame < totalFrames && canEmitStrobe(sec.startFrame)) {
+          strobeStarts.push(sec.startFrame);
+          fxTrack.push({
+            id: nextFxId(),
+            startFrame: sec.startFrame,
+            endFrame: Math.min(totalFrames, sec.startFrame + flashDur),
+            type: "flash",
+            params: { opacity: 0.65 },
+          });
+        }
+      }
+    }
+
     const dropBeats = beatsList.filter(
       (b) =>
         b.frame < totalFrames &&
@@ -325,9 +347,15 @@ function buildFxTrack({ beatsList, sections, stylePack, fps, totalFrames }) {
         (b.kind === "kick" || b.kind === "drop" || b.strength >= 0.7),
     );
 
+    let impactCount = 0;
     for (const b of dropBeats) {
-      if (stylePack.fx.impactFrameEnabled && canEmitStrobe(b.frame)) {
+      if (
+        stylePack.fx.impactFrameEnabled &&
+        !strobeStarts.includes(b.frame) &&
+        canEmitStrobe(b.frame)
+      ) {
         strobeStarts.push(b.frame);
+        impactCount += 1;
         fxTrack.push({
           id: nextFxId(),
           startFrame: b.frame,
@@ -354,17 +382,21 @@ function buildFxTrack({ beatsList, sections, stylePack, fps, totalFrames }) {
       }
     }
 
-    if (stylePack.fx.flashOnDrop) {
-      for (const sec of sections) {
-        if (sec.label === "drop" && sec.startFrame < totalFrames && canEmitStrobe(sec.startFrame)) {
-          strobeStarts.push(sec.startFrame);
+    if (stylePack.fx.impactFrameEnabled && impactCount === 0) {
+      for (const b of dropBeats) {
+        if (canEmitStrobe(b.frame)) {
+          strobeStarts.push(b.frame);
           fxTrack.push({
             id: nextFxId(),
-            startFrame: sec.startFrame,
-            endFrame: Math.min(totalFrames, sec.startFrame + flashDur),
-            type: "flash",
-            params: { opacity: 0.65 },
+            startFrame: b.frame,
+            endFrame: Math.min(totalFrames, b.frame + impactDur),
+            type: "impact-frame",
+            params: {
+              variant: stylePack.fx.impactVariant,
+              strength: 0.9,
+            },
           });
+          break;
         }
       }
     }
@@ -376,6 +408,21 @@ function buildFxTrack({ beatsList, sections, stylePack, fps, totalFrames }) {
   // velocity-flow
   const pulseDur = scaleFrames(6, fps);
   const flashDur = scaleFrames(3, fps);
+
+  if (stylePack.fx.flashOnDrop) {
+    for (const sec of sections) {
+      if (sec.label === "drop" && sec.startFrame < totalFrames && canEmitStrobe(sec.startFrame)) {
+        strobeStarts.push(sec.startFrame);
+        fxTrack.push({
+          id: nextFxId(),
+          startFrame: sec.startFrame,
+          endFrame: Math.min(totalFrames, sec.startFrame + flashDur),
+          type: "flash",
+          params: { opacity: 0.45 },
+        });
+      }
+    }
+  }
 
   for (const b of beatsList) {
     if (b.frame >= totalFrames) continue;
@@ -389,7 +436,12 @@ function buildFxTrack({ beatsList, sections, stylePack, fps, totalFrames }) {
           params: { amount: 0.25 },
         });
       }
-      if (stylePack.fx.flashOnDrop && b.kind === "drop" && canEmitStrobe(b.frame)) {
+      if (
+        stylePack.fx.flashOnDrop &&
+        b.kind === "drop" &&
+        !strobeStarts.includes(b.frame) &&
+        canEmitStrobe(b.frame)
+      ) {
         strobeStarts.push(b.frame);
         fxTrack.push({
           id: nextFxId(),
@@ -399,25 +451,6 @@ function buildFxTrack({ beatsList, sections, stylePack, fps, totalFrames }) {
           params: { opacity: 0.45 },
         });
       }
-    }
-  }
-
-  for (const sec of sections) {
-    if (
-      stylePack.fx.flashOnDrop &&
-      sec.label === "drop" &&
-      sec.startFrame < totalFrames &&
-      !strobeStarts.includes(sec.startFrame) &&
-      canEmitStrobe(sec.startFrame)
-    ) {
-      strobeStarts.push(sec.startFrame);
-      fxTrack.push({
-        id: nextFxId(),
-        startFrame: sec.startFrame,
-        endFrame: Math.min(totalFrames, sec.startFrame + flashDur),
-        type: "flash",
-        params: { opacity: 0.45 },
-      });
     }
   }
 

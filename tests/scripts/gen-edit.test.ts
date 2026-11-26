@@ -301,6 +301,47 @@ describe("generateEditTimeline", () => {
     }
   });
 
+  it("hard-beat-impact and velocity-flow emit drop flash at section drop start even when multiple strobes occur later", () => {
+    const beats = makeSyntheticBeats({ fps: 30, denseKicksInDrop: true });
+    const catalog = makeSyntheticCatalog();
+
+    for (const style of ["hard-beat-impact", "velocity-flow"] as const) {
+      const timeline = generateEditTimeline({
+        beats,
+        catalog,
+        style,
+        aspect: "9:16",
+        fps: 30,
+        seed: 11,
+      });
+
+      const dropStart = 4 * 30;
+      const dropFlash = timeline.fxTrack.find(
+        (fx) => fx.type === "flash" && fx.startFrame === dropStart,
+      );
+      expect(dropFlash).toBeDefined();
+
+      if (style === "hard-beat-impact") {
+        const laterImpacts = timeline.fxTrack.filter(
+          (fx) => fx.type === "impact-frame" && fx.startFrame > dropStart,
+        );
+        expect(laterImpacts.length).toBeGreaterThanOrEqual(2);
+      }
+
+      const strobes = timeline.fxTrack
+        .filter((fx) => fx.type === "flash" || fx.type === "impact-frame")
+        .sort((a, b) => a.startFrame - b.startFrame);
+
+      for (let winStart = 0; winStart < timeline.meta.durationFrames; winStart++) {
+        const winEnd = winStart + timeline.meta.fps;
+        const count = strobes.filter(
+          (fx) => fx.startFrame >= winStart && fx.startFrame < winEnd,
+        ).length;
+        expect(count).toBeLessThanOrEqual(2);
+      }
+    }
+  });
+
   it("cinematic-typo: emits letterbox FX and starter title/quote items strictly inside getSafeArea('9:16') without same-role overlap", () => {
     const beats = makeSyntheticBeats({ fps: 24 });
     const catalog = makeSyntheticCatalog();
