@@ -1,0 +1,33 @@
+{
+  "name": "anime-edit-skill-maker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prep:audio": "node scripts/prep-audio.mjs",
+    "index:clips": "node scripts/index-clips.mjs",
+    "detect:scenes": "node scripts/detect-scenes.mjs",
+    "align:lyrics": "node --env-file=.env.local scripts/align-lyrics.mjs",
+    "gen:edit": "node scripts/gen-edit.mjs",
+    "prep:clips": "node scripts/prep-clips.mjs",
+    "lint:edit": "node scripts/lint-edit.mjs",
+    "analyze:ref": "node scripts/analyze-ref.mjs"
+  },
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.79.0",
+    "@remotion/cli": "4.0.545",
+    "@remotion/google-fonts": "4.0.545",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

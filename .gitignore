@@ -1,0 +1,10 @@
+node_modules/
+out/
+public/prepared/
+assets/raw/
+assets/references/*.mp4
+assets/references/*.mkv
+assets/references/*.mov
+assets/references/*.webm
+.env.local
+*.log
