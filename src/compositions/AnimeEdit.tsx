@@ -8,10 +8,16 @@ import {
 } from "remotion";
 import { BeatCameraRig, sampleBeatCamera } from "../engine/BeatCameraRig.tsx";
 import { FocalCrop } from "../engine/FocalCrop.tsx";
+import { AnimeCCSvgDefs } from "../engine/fx/AnimeCCFilter.tsx";
 import { FxStack } from "../engine/fx/FxStack.tsx";
 import { TextOverlayLayer } from "../engine/text/TextOverlayLayer.tsx";
 import { applyEasing } from "../engine/timing.ts";
-import type { EditShot, EditTimeline, FxEvent } from "../engine/types.ts";
+import type {
+  ColorGradeTokens,
+  EditShot,
+  EditTimeline,
+  FxEvent,
+} from "../engine/types.ts";
 import { getStylePack } from "../styles/index.ts";
 
 function shotSeed(baseSeed: number, shotId: string): number {
@@ -110,15 +116,87 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
   const chromaFilterId = `chroma-split-${frame}`;
 
   const activeGrayscale = activeShot?.gradeOverride?.grayscale ?? 0;
+  const activeGlow = Math.min(
+    1,
+    Math.max(0, activeShot?.gradeOverride?.glow ?? stylePack.grade.glow ?? 0),
+  );
+  const activeShadowCrush = Math.min(
+    0.7,
+    Math.max(0, activeShot?.gradeOverride?.shadowCrush ?? stylePack.grade.shadowCrush ?? 0),
+  );
+  const hasOpticalCC = activeGlow > 0.02 || activeShadowCrush > 0.02;
+  const glowFilterId = `deep-glow-${frame}`;
   const shotLayerFilters = [
+    ...(hasOpticalCC ? [`url(#${glowFilterId})`] : []),
     ...(hasFullChroma ? [`url(#${chromaFilterId})`] : []),
     ...(activeGrayscale > 0
       ? [`grayscale(${Math.min(1, activeGrayscale).toFixed(2)})`]
       : []),
   ];
 
+  const gammaExp = (1 + activeShadowCrush * 0.72).toFixed(3);
+  const ccAmp = (1 + activeShadowCrush * 0.14).toFixed(3);
+
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000", overflow: "hidden" }}>
+      {hasOpticalCC ? (
+        <svg
+          width="0"
+          height="0"
+          style={{ position: "absolute", pointerEvents: "none" }}
+        >
+          <defs>
+            <filter
+              id={glowFilterId}
+              x="-12%"
+              y="-12%"
+              width="124%"
+              height="124%"
+              colorInterpolationFilters="sRGB"
+            >
+              {/* Glossy S-curve shadow crush so washed-out anime blacks turn deep ink */}
+              <feComponentTransfer in="SourceGraphic" result="graded">
+                <feFuncR type="gamma" amplitude={ccAmp} exponent={gammaExp} offset="0" />
+                <feFuncG type="gamma" amplitude={ccAmp} exponent={gammaExp} offset="0" />
+                <feFuncB type="gamma" amplitude={ccAmp} exponent={gammaExp} offset="0" />
+              </feComponentTransfer>
+              {activeGlow > 0.02 ? (
+                <>
+                  {/* Extract luminous highlights for optical Deep Glow */}
+                  <feComponentTransfer in="graded" result="highlights">
+                    <feFuncR
+                      type="linear"
+                      slope={(1.35 + activeGlow * 0.5).toFixed(2)}
+                      intercept={(-0.44).toFixed(2)}
+                    />
+                    <feFuncG
+                      type="linear"
+                      slope={(1.35 + activeGlow * 0.5).toFixed(2)}
+                      intercept={(-0.44).toFixed(2)}
+                    />
+                    <feFuncB
+                      type="linear"
+                      slope={(1.35 + activeGlow * 0.5).toFixed(2)}
+                      intercept={(-0.44).toFixed(2)}
+                    />
+                  </feComponentTransfer>
+                  <feGaussianBlur
+                    in="highlights"
+                    stdDeviation={(10 + activeGlow * 14).toFixed(1)}
+                    result="softHalo"
+                  />
+                  <feComponentTransfer in="softHalo" result="scaledHalo">
+                    <feFuncR type="linear" slope={(0.35 + activeGlow * 0.55).toFixed(2)} />
+                    <feFuncG type="linear" slope={(0.32 + activeGlow * 0.5).toFixed(2)} />
+                    <feFuncB type="linear" slope={(0.38 + activeGlow * 0.58).toFixed(2)} />
+                  </feComponentTransfer>
+                  <feBlend in="graded" in2="scaledHalo" mode="screen" />
+                </>
+              ) : null}
+            </filter>
+          </defs>
+        </svg>
+      ) : null}
       {hasFullChroma ? (
         <svg
           width="0"

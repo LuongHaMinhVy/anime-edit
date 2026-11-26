@@ -1,7 +1,7 @@
 import type React from "react";
 import { OffthreadVideo, staticFile } from "remotion";
-import { lerp } from "./timing.ts";
-import type { EditShot } from "./types.ts";
+import { applyEasing, lerp } from "./timing.ts";
+import type { EasingName, EditShot } from "./types.ts";
 
 export interface FocalTransformInput {
   focalX: number;
@@ -12,6 +12,7 @@ export interface FocalTransformInput {
   panX?: [number, number];
   panY?: [number, number];
   rotateDeg?: [number, number];
+  easing?: EasingName;
   progress: number;
 }
 
@@ -35,7 +36,8 @@ function clamp01(value: number): number {
 export function computeFocalTransform(
   input: FocalTransformInput,
 ): FocalTransformResult {
-  const t = clamp01(input.progress);
+  const rawT = clamp01(input.progress);
+  const t = input.easing ? applyEasing(rawT, input.easing) : rawT;
   const focalX = clamp01(input.focalX);
   const focalY = clamp01(input.focalY);
   const cropBottomPct = Math.min(0.4, Math.max(0, input.cropBottomPct ?? 0));
@@ -84,6 +86,7 @@ export const FocalCrop: React.FC<FocalCropProps> = ({
     panX: shot.framing.panX,
     panY: shot.framing.panY,
     rotateDeg: shot.framing.rotateDeg,
+    easing: shot.framing.zoom ? "cubicOut" : undefined,
     progress,
   });
 

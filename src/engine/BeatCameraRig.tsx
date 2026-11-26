@@ -102,20 +102,26 @@ export function sampleBeatCamera(
     const whipDist = width * 0.42;
 
     if (transitionIn.type === "whip-left") {
-      translateX += lerp(whipDist, 0, eased);
-      blurPx = Math.max(blurPx, blurEnvelope * 14);
-      blurX = Math.max(blurX, blurEnvelope * 26);
-      blurY = Math.max(blurY, blurEnvelope * 1.5);
+      translateX += lerp(whipDist * 0.68, 0, eased);
+      blurPx = Math.max(blurPx, blurEnvelope * 18);
+      blurX = Math.max(blurX, blurEnvelope * 42);
+      blurY = Math.max(blurY, blurEnvelope * 2.0);
+      scale *= lerp(1.14, 1, eased);
+      opacity *= applyEasing(Math.min(1, p * 1.65), "cubicOut");
     } else if (transitionIn.type === "whip-right") {
-      translateX += lerp(-whipDist, 0, eased);
-      blurPx = Math.max(blurPx, blurEnvelope * 14);
-      blurX = Math.max(blurX, blurEnvelope * 26);
-      blurY = Math.max(blurY, blurEnvelope * 1.5);
+      translateX += lerp(-whipDist * 0.68, 0, eased);
+      blurPx = Math.max(blurPx, blurEnvelope * 18);
+      blurX = Math.max(blurX, blurEnvelope * 42);
+      blurY = Math.max(blurY, blurEnvelope * 2.0);
+      scale *= lerp(1.14, 1, eased);
+      opacity *= applyEasing(Math.min(1, p * 1.65), "cubicOut");
     } else if (transitionIn.type === "whip-up") {
-      translateY += lerp(whipDist, 0, eased);
-      blurPx = Math.max(blurPx, blurEnvelope * 14);
-      blurX = Math.max(blurX, blurEnvelope * 1.5);
-      blurY = Math.max(blurY, blurEnvelope * 26);
+      translateY += lerp(whipDist * 0.68, 0, eased);
+      blurPx = Math.max(blurPx, blurEnvelope * 18);
+      blurX = Math.max(blurX, blurEnvelope * 2.0);
+      blurY = Math.max(blurY, blurEnvelope * 42);
+      scale *= lerp(1.14, 1, eased);
+      opacity *= applyEasing(Math.min(1, p * 1.65), "cubicOut");
     } else if (transitionIn.type === "zoom-in") {
       scale *= lerp(1.24, 1, eased);
       blurPx = Math.max(blurPx, (1 - eased) * 6);
@@ -147,20 +153,23 @@ export function sampleBeatCamera(
     const whipDist = width * 0.42;
 
     if (outTr.type === "whip-left") {
-      translateX += lerp(0, -whipDist, eased);
-      blurPx = Math.max(blurPx, eased * 12);
-      blurX = Math.max(blurX, eased * 24);
-      blurY = Math.max(blurY, eased * 1.5);
+      translateX += lerp(0, -whipDist * 0.55, eased);
+      blurPx = Math.max(blurPx, eased * 16);
+      blurX = Math.max(blurX, eased * 38);
+      blurY = Math.max(blurY, eased * 2.0);
+      scale *= lerp(1, 1.12, eased);
     } else if (outTr.type === "whip-right") {
-      translateX += lerp(0, whipDist, eased);
-      blurPx = Math.max(blurPx, eased * 12);
-      blurX = Math.max(blurX, eased * 24);
-      blurY = Math.max(blurY, eased * 1.5);
+      translateX += lerp(0, whipDist * 0.55, eased);
+      blurPx = Math.max(blurPx, eased * 16);
+      blurX = Math.max(blurX, eased * 38);
+      blurY = Math.max(blurY, eased * 2.0);
+      scale *= lerp(1, 1.12, eased);
     } else if (outTr.type === "whip-up") {
-      translateY += lerp(0, -whipDist, eased);
-      blurPx = Math.max(blurPx, eased * 12);
-      blurX = Math.max(blurX, eased * 1.5);
-      blurY = Math.max(blurY, eased * 24);
+      translateY += lerp(0, -whipDist * 0.55, eased);
+      blurPx = Math.max(blurPx, eased * 16);
+      blurX = Math.max(blurX, eased * 2.0);
+      blurY = Math.max(blurY, eased * 38);
+      scale *= lerp(1, 1.12, eased);
     } else if (outTr.type === "zoom-in") {
       scale *= lerp(1, 1.18, eased);
       blurPx = Math.max(blurPx, eased * 5);

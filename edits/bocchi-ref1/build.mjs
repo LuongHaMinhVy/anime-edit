@@ -8,17 +8,16 @@ const OUT_EDIT = path.join(__dirname, "edit.json");
 const FPS = 30;
 const TOTAL_FRAMES = 590;
 
-// 11 visually verified 100% cohesive SOLO BOCCHI (pink hair) shots — Festival Stage + Guitar + Maid aesthetic
-// Every focalX + scale is tuned to exclude side characters / floating chibis cleanly in 1:1 (1080x1080)
+// 11 curated 100% cohesive SOLO BOCCHI shots with mood-matched framing (no goofy/depressed frames)
 const SLOT_CLIPS = {
   intro1: {
-    clipId: "clip_022",
-    path: "assets/1/Bocchi the Rock! - S1E11 (29).mp4",
-    inSec: 4.2,
-    outSec: 5.8,
-    focalX: 0.5,
-    focalY: 0.45,
-    scale: 1.2,
+    clipId: "clip_027",
+    path: "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
+    inSec: 11.3,
+    outSec: 12.85,
+    focalX: 0.52,
+    focalY: 0.48,
+    scale: 1.24,
     retime: { mode: "constant", rate: 1.0, interpolation: "none" },
   },
   intro2: {
@@ -28,7 +27,7 @@ const SLOT_CLIPS = {
     outSec: 5.05,
     focalX: 0.5,
     focalY: 0.24,
-    scale: 1.24,
+    scale: 1.26,
     retime: { mode: "constant", rate: 1.0, interpolation: "none" },
   },
   A: {
@@ -38,18 +37,19 @@ const SLOT_CLIPS = {
     outSec: 27.0,
     focalX: 0.44,
     focalY: 0.45,
-    scale: 1.24,
+    scale: 1.26,
     retime: { mode: "constant", rate: 1.0, interpolation: "none" },
   },
   B: {
+    // Serious crimson-lit shadow maid Bocchi (before the 14.5s panic face!)
     clipId: "clip_002",
     path: "assets/1/Bocchi the Rock! - S1E11 (10).mp4",
-    inSec: 14.5,
-    outSec: 15.9,
+    inSec: 13.45,
+    outSec: 14.32,
     focalX: 0.8,
     focalY: 0.42,
-    scale: 1.58,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
+    scale: 1.62,
+    retime: { mode: "constant", rate: 0.65, interpolation: "minterpolate" },
   },
   C: {
     clipId: "clip_020",
@@ -58,7 +58,7 @@ const SLOT_CLIPS = {
     outSec: 12.3,
     focalX: 0.58,
     focalY: 0.44,
-    scale: 1.3,
+    scale: 1.32,
     retime: { mode: "constant", rate: 0.55, interpolation: "minterpolate" },
   },
   D: {
@@ -67,8 +67,8 @@ const SLOT_CLIPS = {
     inSec: 3.9,
     outSec: 5.5,
     focalX: 0.5,
-    focalY: 0.36,
-    scale: 1.26,
+    focalY: 0.32,
+    scale: 1.28,
     retime: { mode: "constant", rate: 1.0, interpolation: "none" },
   },
   E: {
@@ -78,37 +78,39 @@ const SLOT_CLIPS = {
     outSec: 12.6,
     focalX: 0.43,
     focalY: 0.46,
-    scale: 1.42,
+    scale: 1.44,
     retime: { mode: "constant", rate: 1.0, interpolation: "none" },
   },
   F: {
+    // Clean solo smiling maid Bocchi (replaces depressed black-eye-shadow 10.4s frame!)
     clipId: "clip_020",
     path: "assets/1/Bocchi the Rock! - S1E11 (27).mp4",
-    inSec: 10.4,
-    outSec: 11.65,
-    focalX: 0.6,
-    focalY: 0.44,
-    scale: 1.3,
+    inSec: 7.4,
+    outSec: 8.75,
+    focalX: 0.78,
+    focalY: 0.45,
+    scale: 1.62,
     retime: { mode: "constant", rate: 1.0, interpolation: "none" },
   },
   G: {
+    // Eyes-open bright maid Bocchi on golden-pink sparkles (side chibis cropped out)
     clipId: "clip_009",
     path: "assets/1/Bocchi the Rock! - S1E11 (17).mp4",
-    inSec: 4.2,
-    outSec: 5.5,
+    inSec: 5.4,
+    outSec: 6.7,
     focalX: 0.5,
-    focalY: 0.26,
-    scale: 1.46,
+    focalY: 0.3,
+    scale: 1.5,
     retime: { mode: "constant", rate: 1.0, interpolation: "none" },
   },
   H: {
     clipId: "clip_009",
     path: "assets/1/Bocchi the Rock! - S1E11 (17).mp4",
-    inSec: 6.4,
-    outSec: 8.0,
+    inSec: 8.0,
+    outSec: 9.6,
     focalX: 0.5,
-    focalY: 0.34,
-    scale: 1.48,
+    focalY: 0.35,
+    scale: 1.52,
     retime: { mode: "constant", rate: 1.0, interpolation: "none" },
   },
   I: {
@@ -118,7 +120,7 @@ const SLOT_CLIPS = {
     outSec: 8.65,
     focalX: 0.54,
     focalY: 0.44,
-    scale: 1.24,
+    scale: 1.28,
     retime: { mode: "constant", rate: 1.0, interpolation: "none" },
   },
 };
@@ -145,7 +147,8 @@ function addShot(slotKey, startFrame, endFrame, opts = {}) {
       focalX: src.focalX,
       focalY: src.focalY,
       scale: opts.scale ?? src.scale,
-      zoom: opts.zoom ?? [1.0, 1.05],
+      zoom: opts.zoom ?? [1.12, 1.0],
+      ...(opts.rotateDeg ? { rotateDeg: opts.rotateDeg } : {}),
     },
     ...(opts.camera ? { camera: opts.camera } : {}),
     transitionIn: opts.transitionIn ?? { type: "hard-cut", durationFrames: 0 },
@@ -163,35 +166,109 @@ function addFx(type, startFrame, endFrame, params, tag = type) {
   });
 }
 
+// === ANIME CC PRESETS (Glossy crushed shadows + optical Deep Glow + neon pink/violet split-tone) ===
+const INTRO_CC = {
+  contrast: 1.28,
+  saturation: 1.38,
+  brightness: 0.96,
+  shadowCrush: 0.38,
+  glow: 0.55,
+  glowRadius: 15,
+  vignette: 0.48,
+  tintColor: "#7a1fff",
+  tintOpacity: 0.22,
+  highlightTintColor: "#ff66cc",
+  highlightTintOpacity: 0.16,
+};
+
+const CYCLE_CC = {
+  1: {
+    contrast: 1.28,
+    saturation: 1.42,
+    brightness: 0.97,
+    shadowCrush: 0.36,
+    glow: 0.55,
+    glowRadius: 14,
+    vignette: 0.42,
+    tintColor: "#7d22ff",
+    tintOpacity: 0.18,
+    highlightTintColor: "#ff74d4",
+    highlightTintOpacity: 0.15,
+  },
+  2: {
+    contrast: 1.32,
+    saturation: 1.48,
+    brightness: 0.98,
+    shadowCrush: 0.4,
+    glow: 0.65,
+    glowRadius: 16,
+    vignette: 0.44,
+    tintColor: "#9226ff",
+    tintOpacity: 0.22,
+    highlightTintColor: "#ff6ec7",
+    highlightTintOpacity: 0.2,
+  },
+  3: {
+    contrast: 1.38,
+    saturation: 1.58,
+    brightness: 0.99,
+    shadowCrush: 0.44,
+    glow: 0.72,
+    glowRadius: 18,
+    vignette: 0.48,
+    tintColor: "#6d14ff",
+    tintOpacity: 0.26,
+    highlightTintColor: "#ff4db8",
+    highlightTintOpacity: 0.22,
+  },
+  4: {
+    contrast: 1.44,
+    saturation: 1.65,
+    brightness: 1.0,
+    shadowCrush: 0.48,
+    glow: 0.82,
+    glowRadius: 20,
+    vignette: 0.52,
+    tintColor: "#8b00ff",
+    tintOpacity: 0.28,
+    highlightTintColor: "#ff38b8",
+    highlightTintOpacity: 0.26,
+  },
+};
+
 // === INTRO (f=0..60) ===
 addShot("intro1", 0, 30, {
   tag: "intro1",
-  zoom: [1.0, 1.08],
+  zoom: [1.0, 1.14],
+  rotateDeg: [-1.2, 0.8],
   transitionIn: { type: "hard-cut", durationFrames: 0 },
+  gradeOverride: { ...INTRO_CC, contrast: 1.36, vignette: 0.55 },
 });
 addFx("bloom-swell", 0, 10, { mode: "fade-from-black", color: "#000000", peakOpacity: 1 }, "intro_fadein");
-addFx("bloom-swell", 14, 31, { mode: "swell", color: "#ffffff", peakOpacity: 0.85, brightnessBoost: 0.7 }, "intro_bloom_swell");
+addFx("bloom-swell", 15, 31, { mode: "swell", color: "#ffd6f5", peakOpacity: 0.86, brightnessBoost: 0.75 }, "intro_bloom_swell");
 
 addShot("intro2", 30, 60, {
   tag: "intro2",
-  zoom: [1.02, 1.08],
-  camera: { punchOnStart: 0.08 },
+  zoom: [1.14, 1.0],
+  rotateDeg: [1.4, -1.0],
+  camera: { punchOnStart: 0.11 },
   transitionIn: { type: "crossfade", durationFrames: 4 },
+  gradeOverride: INTRO_CC,
 });
-addFx("bloom-swell", 30, 36, { mode: "peak-decay", color: "#ffffff", peakOpacity: 0.65, brightnessBoost: 0.45 }, "intro2_bloom_settle");
+addFx("bloom-swell", 30, 36, { mode: "peak-decay", color: "#ffe0f7", peakOpacity: 0.68, brightnessBoost: 0.45 }, "intro2_bloom_settle");
 
 // === 4 ESCALATING CYCLES (f=60..530) ===
 const CYCLE_BASES = [60, 178, 296, 414];
 const SLOTS_LAYOUT = [
-  { key: "A", offset: 0, len: 13, zoom: [1.0, 1.06], punch: 0.09, shake: 8 },
-  { key: "B", offset: 13, len: 21, zoom: [1.0, 1.08], punch: 0.04, shake: 0 },
-  { key: "C", offset: 34, len: 9, zoom: [1.04, 1.0], punch: 0.06, shake: 0, mono: true },
-  { key: "D", offset: 43, len: 15, zoom: [1.0, 1.07], punch: 0.09, shake: 10 },
-  { key: "E", offset: 58, len: 15, zoom: [1.0, 1.05], punch: 0.07, shake: 6 },
-  { key: "F", offset: 73, len: 11, zoom: [1.0, 1.06], punch: 0.06, shake: 0 },
-  { key: "G", offset: 84, len: 9, zoom: [1.02, 1.09], punch: 0.08, shake: 8 },
-  { key: "H", offset: 93, len: 13, zoom: [1.0, 1.06], punch: 0.06, shake: 0 },
-  { key: "I", offset: 106, len: 12, zoom: [1.0, 1.07], punch: 0.09, shake: 9 },
+  { key: "A", offset: 0, len: 13, zoom: [1.14, 1.0], rot: [-1.6, 0.6], punch: 0.11, shake: 9 },
+  { key: "B", offset: 13, len: 21, zoom: [1.0, 1.12], rot: [0.8, -0.8], punch: 0.05, shake: 0, dark: true },
+  { key: "C", offset: 34, len: 9, zoom: [1.12, 1.0], rot: [-1.0, 0.4], punch: 0.08, shake: 0, mono: true },
+  { key: "D", offset: 43, len: 15, zoom: [1.15, 1.0], rot: [1.8, -0.8], punch: 0.11, shake: 11 },
+  { key: "E", offset: 58, len: 15, zoom: [1.12, 1.0], rot: [-1.4, 0.6], punch: 0.09, shake: 7 },
+  { key: "F", offset: 73, len: 11, zoom: [1.13, 1.0], rot: [1.2, -0.6], punch: 0.08, shake: 0 },
+  { key: "G", offset: 84, len: 9, zoom: [1.14, 1.02], rot: [-1.5, 0.8], punch: 0.1, shake: 9 },
+  { key: "H", offset: 93, len: 13, zoom: [1.02, 1.13], rot: [1.0, -1.0], punch: 0.08, shake: 0 },
+  { key: "I", offset: 106, len: 12, zoom: [1.14, 1.0], rot: [-1.6, 0.8], punch: 0.11, shake: 10 },
 ];
 
 for (let c = 0; c < 4; c++) {
@@ -200,20 +277,14 @@ for (let c = 0; c < 4; c++) {
   const isShutterCycle = cycleNum === 1 || cycleNum === 3;
   const isChromaCycle = cycleNum === 3 || cycleNum === 4;
   const shutterColor = cycleNum === 1 ? "#000000" : "#1C0830";
-
-  const cycleGrade =
-    cycleNum === 3
-      ? { contrast: 1.18, saturation: 1.32, brightness: 1.05 }
-      : cycleNum === 4
-        ? { contrast: 1.24, saturation: 1.4, brightness: 1.06 }
-        : { contrast: 1.1, saturation: 1.18, brightness: 1.03 };
+  const cycleGrade = CYCLE_CC[cycleNum];
 
   if (cycleNum === 3) {
     addFx(
       "rgb-split",
       base,
       base + 118,
-      { mode: "persistent", offsetPx: 7.5, offsetYPx: 1.5, fullFrame: true },
+      { mode: "persistent", offsetPx: 8.5, offsetYPx: 1.8, fullFrame: true },
       "c3_chroma",
     );
   } else if (cycleNum === 4) {
@@ -221,7 +292,7 @@ for (let c = 0; c < 4; c++) {
       "rgb-split",
       base,
       530,
-      { mode: "persistent", offsetPx: 11.5, offsetYPx: 2.5, fullFrame: true },
+      { mode: "persistent", offsetPx: 12.5, offsetYPx: 2.8, fullFrame: true },
       "c4_chroma",
     );
   }
@@ -253,11 +324,29 @@ for (let c = 0; c < 4; c++) {
       ? {
           ...cycleGrade,
           grayscale: 1,
-          contrast: 1.55,
-          brightness: 1.18,
+          contrast: 1.85,
+          brightness: 1.06,
           saturation: 0,
+          shadowCrush: 0.45,
+          glow: 0.9,
+          glowRadius: 18,
+          vignette: 0.65,
+          tintOpacity: 0,
+          highlightTintOpacity: 0,
         }
-      : cycleGrade;
+      : slot.dark
+        ? {
+            ...cycleGrade,
+            contrast: 1.48,
+            saturation: 1.5,
+            brightness: 0.9,
+            shadowCrush: 0.55,
+            glow: 0.7,
+            vignette: 0.62,
+            tintColor: "#c40044",
+            tintOpacity: 0.25,
+          }
+        : cycleGrade;
 
     const shakeIntensity = isChromaCycle
       ? Math.round(slot.shake * 1.25)
@@ -266,6 +355,7 @@ for (let c = 0; c < 4; c++) {
     addShot(slot.key, startFrame, endFrame, {
       tag: `c${cycleNum}_${slot.key}`,
       zoom: slot.zoom,
+      rotateDeg: slot.rot,
       camera: {
         punchOnStart: slot.punch,
         ...(shakeIntensity > 0
@@ -282,14 +372,14 @@ for (let c = 0; c < 4; c++) {
     "bloom-swell",
     base + 32,
     base + 38,
-    { mode: "bell", color: "#ffffff", peakOpacity: 0.72, brightnessBoost: 0.6 },
+    { mode: "bell", color: "#ffffff", peakOpacity: 0.78, brightnessBoost: 0.65 },
     `c${cycleNum}_bc_bloom`,
   );
   addFx(
     "bloom-swell",
     base + 83,
     base + 87,
-    { mode: "bell", color: "#ff88cc", peakOpacity: 0.58, brightnessBoost: 0.45 },
+    { mode: "bell", color: "#ff77cc", peakOpacity: 0.62, brightnessBoost: 0.5 },
     `c${cycleNum}_fg_bloom`,
   );
 
@@ -314,7 +404,7 @@ for (let c = 0; c < 4; c++) {
       "rgb-split",
       base + 112,
       base + 118,
-      { mode: "persistent", offsetPx: 8, offsetYPx: 1, fullFrame: true },
+      { mode: "persistent", offsetPx: 8.5, offsetYPx: 1.5, fullFrame: true },
       "c2_to_c3_chroma_ramp",
     );
   }
@@ -325,7 +415,7 @@ addFx("impact-frame", 529, 530, { variant: "bw-high-contrast" }, "finale_hit");
 const timeline = {
   meta: {
     slug: "bocchi-ref1",
-    title: "Bocchi Solo Ref 1",
+    title: "Bocchi Solo Ref 1 CC",
     style: "velocity-flow",
     aspect: "1:1",
     width: 1080,
@@ -349,5 +439,5 @@ const timeline = {
 mkdirSync(path.dirname(OUT_EDIT), { recursive: true });
 writeFileSync(OUT_EDIT, `${JSON.stringify(timeline, null, 2)}\n`, "utf8");
 console.log(
-  `Wrote ${OUT_EDIT} (${shots.length} cohesive solo-Bocchi shots, ${fxTrack.length} FX events, ${TOTAL_FRAMES}f @ ${FPS}fps, 1080x1080)`,
+  `Wrote ${OUT_EDIT} (${shots.length} CC+DeepGlow solo-Bocchi shots, ${fxTrack.length} FX events, ${TOTAL_FRAMES}f @ ${FPS}fps)`,
 );

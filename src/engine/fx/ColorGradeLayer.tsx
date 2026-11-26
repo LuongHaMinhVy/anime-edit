@@ -40,6 +40,19 @@ export const ColorGradeLayer: React.FC<ColorGradeLayerProps> = ({
         }}
       />
 
+      {merged.shadowTintColor && (merged.shadowTintOpacity ?? 0) > 0 ? (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            pointerEvents: "none",
+            background: `radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 28%, ${merged.shadowTintColor} 100%)`,
+            opacity: Math.min(0.75, Math.max(0, merged.shadowTintOpacity ?? 0)),
+            mixBlendMode: "multiply",
+          }}
+        />
+      ) : null}
+
       {merged.tintColor && (merged.tintOpacity ?? 0) > 0 ? (
         <div
           style={{
@@ -47,8 +60,21 @@ export const ColorGradeLayer: React.FC<ColorGradeLayerProps> = ({
             inset: 0,
             pointerEvents: "none",
             backgroundColor: merged.tintColor,
-            opacity: Math.min(0.6, Math.max(0, merged.tintOpacity ?? 0)),
+            opacity: Math.min(0.65, Math.max(0, merged.tintOpacity ?? 0)),
             mixBlendMode: "soft-light",
+          }}
+        />
+      ) : null}
+
+      {merged.highlightTintColor && (merged.highlightTintOpacity ?? 0) > 0 ? (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            pointerEvents: "none",
+            background: `radial-gradient(ellipse at 50% 35%, ${merged.highlightTintColor} 0%, rgba(0,0,0,0) 75%)`,
+            opacity: Math.min(0.55, Math.max(0, merged.highlightTintOpacity ?? 0)),
+            mixBlendMode: "screen",
           }}
         />
       ) : null}

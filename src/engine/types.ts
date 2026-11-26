@@ -81,8 +81,17 @@ export interface ColorGradeTokens {
   filmGrain: number;
   letterbox: number;
   grayscale?: number;
+  glow?: number;
+  glowIntensity?: number;
+  glowRadius?: number;
+  shadowCrush?: number;
+  sharpen?: number;
+  shadowTintColor?: string;
+  shadowTintOpacity?: number;
   tintColor?: string;
   tintOpacity?: number;
+  highlightTintColor?: string;
+  highlightTintOpacity?: number;
 }
 
 export type TransitionType =
