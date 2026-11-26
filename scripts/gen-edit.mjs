@@ -217,7 +217,28 @@ function selectClip(clips, prevClipId, isDrop, rng) {
   return candidates[idx];
 }
 
-function selectTransition(index, shotLen, prevShotLen, isDrop, hasBeatAtCut, stylePack, fps, rng) {
+function canAddStrobe(strobeStarts, frame, fps, maxPerSecond = 2) {
+  const candidate = [...strobeStarts, frame].sort((a, b) => a - b);
+  for (let i = 0; i <= candidate.length - (maxPerSecond + 1); i++) {
+    if (candidate[i + maxPerSecond] - candidate[i] < fps) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function selectTransition(
+  index,
+  startFrame,
+  shotLen,
+  prevShotLen,
+  isDrop,
+  hasBeatAtCut,
+  stylePack,
+  fps,
+  rng,
+  transitionFlashStarts,
+) {
   if (index === 0) {
     return { type: "hard-cut", durationFrames: 0 };
   }
@@ -232,12 +253,23 @@ function selectTransition(index, shotLen, prevShotLen, isDrop, hasBeatAtCut, sty
     }
   }
 
+  if (
+    chosen.type === "flash" &&
+    !canAddStrobe(transitionFlashStarts, startFrame, fps, 2)
+  ) {
+    chosen = { type: "hard-cut", durationAt30: 0 };
+  }
+
   const maxAllowedAt30 = Math.floor(
     (Math.min(shotLen, prevShotLen) / (fps / 30)) * 0.4,
   );
   const clampedAt30 = Math.min(chosen.durationAt30, maxAllowedAt30);
   if (clampedAt30 <= 0 || chosen.type === "hard-cut") {
     return { type: "hard-cut", durationFrames: 0 };
+  }
+
+  if (chosen.type === "flash") {
+    transitionFlashStarts.push(startFrame);
   }
 
   return {
@@ -287,20 +319,19 @@ function computeSourceAndRetime(clip, requiredFrames, fps, defaultRetime, rng) {
   };
 }
 
-function buildFxTrack({ beatsList, sections, stylePack, fps, totalFrames }) {
+function buildFxTrack({
+  beatsList,
+  sections,
+  stylePack,
+  fps,
+  totalFrames,
+  initialStrobeStarts = [],
+}) {
   const fxTrack = [];
-  const strobeStarts = [];
+  const strobeStarts = [...initialStrobeStarts];
   let fxIdx = 1;
 
-  const canEmitStrobe = (frame) => {
-    const candidate = [...strobeStarts, frame].sort((a, b) => a - b);
-    for (let i = 0; i <= candidate.length - 3; i++) {
-      if (candidate[i + 2] - candidate[i] < fps) {
-        return false;
-      }
-    }
-    return true;
-  };
+  const canEmitStrobe = (frame) => canAddStrobe(strobeStarts, frame, fps, 2);
 
   const nextFxId = () => `fx_${String(fxIdx++).padStart(3, "0")}`;
 
@@ -310,7 +341,7 @@ function buildFxTrack({ beatsList, sections, stylePack, fps, totalFrames }) {
       startFrame: 0,
       endFrame: totalFrames,
       type: "letterbox",
-      params: { ratio: stylePack.grade.letterbox || 0.1 },
+      params: { barRatio: stylePack.grade.letterbox || 0.1 },
     });
     return fxTrack;
   }
@@ -433,7 +464,7 @@ function buildFxTrack({ beatsList, sections, stylePack, fps, totalFrames }) {
           startFrame: b.frame,
           endFrame: Math.min(totalFrames, b.frame + pulseDur),
           type: "vignette-pulse",
-          params: { amount: 0.25 },
+          params: { intensity: 0.25 },
         });
       }
       if (
@@ -626,6 +657,7 @@ export function generateEditTimeline({
 
   const beatFrameSet = new Set(beatsList.map((b) => b.frame));
   const draftShots = [];
+  const transitionFlashStarts = [];
   let prevClipId = null;
 
   for (let i = 0; i < cuts.length - 1; i++) {
@@ -642,6 +674,7 @@ export function generateEditTimeline({
     const hasBeatAtCut = beatFrameSet.has(startFrame);
     const transitionIn = selectTransition(
       i,
+      startFrame,
       shotLen,
       prevShotLen,
       isDrop,
@@ -649,6 +682,7 @@ export function generateEditTimeline({
       stylePack,
       targetFps,
       rng,
+      transitionFlashStarts,
     );
 
     const hasKickOrDropNearStart = beatsList.some(
@@ -748,6 +782,7 @@ export function generateEditTimeline({
     stylePack,
     fps: targetFps,
     totalFrames,
+    initialStrobeStarts: transitionFlashStarts,
   });
 
   const textTrack = buildTextTrack({

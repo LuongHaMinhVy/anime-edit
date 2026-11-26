@@ -110,8 +110,36 @@ describe("BeatCameraRig sampleBeatCamera", () => {
     const start = sampleBeatCamera({ ...base, localFrame: 0 });
     const settled = sampleBeatCamera({ ...base, localFrame: 10 });
 
-    expect(start.scale).not.toBe(1);
+    expect(start.scale).toBeGreaterThan(1);
     expect(settled.scale).toBe(1);
     expect(settled.blurPx).toBe(0);
+  });
+
+  it("never shrinks below scale 1 on punch rebound and keeps outgoing whip opaque", () => {
+    for (let f = 0; f < 10; f++) {
+      const sample = sampleBeatCamera({
+        localFrame: f,
+        durationFrames: 30,
+        fps: 30,
+        seed: 9,
+        width: 1080,
+        camera: { punchOnStart: 0.12 },
+        transitionIn: { type: "zoom-in", durationFrames: 6 },
+      });
+      expect(sample.scale).toBeGreaterThanOrEqual(1);
+    }
+
+    const outgoingWhip = sampleBeatCamera({
+      localFrame: 25,
+      durationFrames: 30,
+      fps: 30,
+      seed: 9,
+      width: 1080,
+      transitionIn: { type: "hard-cut", durationFrames: 0 },
+      outgoingTransition: { type: "whip-left", durationFrames: 6 },
+      outgoingLocalFrame: 3,
+    });
+    expect(outgoingWhip.opacity).toBe(1);
+    expect(outgoingWhip.translateX).toBeLessThan(0);
   });
 });

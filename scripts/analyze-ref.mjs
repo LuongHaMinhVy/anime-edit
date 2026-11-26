@@ -168,11 +168,30 @@ function resolveWindow(windowSpec, topPeaks, totalFrames) {
   return { start, end };
 }
 
+function resolveMonospaceFont() {
+  const candidates = [
+    "C:/Windows/Fonts/consola.ttf",
+    "C:/Windows/Fonts/arial.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+    "/System/Library/Fonts/Menlo.ttc",
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      return candidate.replace(/\\/g, "/").replace(":", "\\:");
+    }
+  }
+  return null;
+}
+
 function renderOneFrameSheet(inputPath, outPngPath, start, end) {
   const count = end - start + 1;
-  const cols = Math.min(8, count);
+  const cols = Math.min(10, count);
   const rows = Math.ceil(count / cols);
-  const filter = `drawtext=fontfile='C\\:/Windows/Fonts/consola.ttf':text='f=%{n}':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.85,select='between(n\\,${start}\\,${end})',scale=240:-1,tile=${cols}x${rows}`;
+  const fontFile = resolveMonospaceFont();
+  const drawPrefix = fontFile
+    ? `drawtext=fontfile='${fontFile}':text='f=%{n}':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.85,`
+    : "";
+  const filter = `${drawPrefix}select='between(n\\,${start}\\,${end})',scale=240:-2,tile=${cols}x${rows}`;
 
   execFileSync(
     "ffmpeg",
@@ -225,26 +244,39 @@ function main() {
   const scores = computeFrameMotion(inputPath);
   const totalFrames = Math.max(meta.totalFrames, scores.length);
   const topPeaks = selectTopPeaks(scores, meta.fps, opts.topCuts);
-  const win = resolveWindow(opts.windowSpec, topPeaks, totalFrames);
+  const sheets = [];
 
-  const profilePath = path.join(outDir, "motion-profile.json");
-  const sheetPath = path.join(outDir, `window_${win.start}_${win.end}_1f.png`);
+  if (opts.windowSpec) {
+    const win = resolveWindow(opts.windowSpec, topPeaks, totalFrames);
+    const sheetName = `frames_${String(win.start).padStart(4, "0")}_${String(win.end).padStart(4, "0")}.png`;
+    const sheetPath = path.join(outDir, sheetName);
+    renderOneFrameSheet(inputPath, sheetPath, win.start, win.end);
+    sheets.push(sheetName);
+  } else {
+    const pageSize = MAX_WINDOW_FRAMES;
+    for (let start = 0; start < totalFrames; start += pageSize) {
+      const end = Math.min(totalFrames - 1, start + pageSize - 1);
+      const sheetName = `frames_${String(start).padStart(4, "0")}_${String(end).padStart(4, "0")}.png`;
+      const sheetPath = path.join(outDir, sheetName);
+      renderOneFrameSheet(inputPath, sheetPath, start, end);
+      sheets.push(sheetName);
+    }
+  }
 
-  renderOneFrameSheet(inputPath, sheetPath, win.start, win.end);
-
+  const metricsPath = path.join(outDir, "metrics.json");
   const profile = {
     input: path.relative(process.cwd(), inputPath).replace(/\\/g, "/"),
     fps: Number(meta.fps.toFixed(3)),
     totalFrames,
     durationSec: Number(meta.durationSec.toFixed(3)),
-    window: win,
+    sheets,
     topPeaks,
   };
-  fs.writeFileSync(profilePath, `${JSON.stringify(profile, null, 2)}\n`, "utf8");
+  fs.writeFileSync(metricsPath, `${JSON.stringify(profile, null, 2)}\n`, "utf8");
 
   console.log(`Analyzed ${inputPath} (${totalFrames}f @ ${profile.fps}fps)`);
-  console.log(`- profile: ${profilePath}`);
-  console.log(`- strip:   ${sheetPath}`);
+  console.log(`- metrics: ${metricsPath}`);
+  console.log(`- sheets:  ${sheets.length} file(s) (${sheets[0] ?? "none"} .. ${sheets[sheets.length - 1] ?? "none"})`);
 }
 
 try {

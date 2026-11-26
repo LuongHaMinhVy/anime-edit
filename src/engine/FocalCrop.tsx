@@ -96,8 +96,6 @@ export const FocalCrop: React.FC<FocalCropProps> = ({
       style={{
         position: "absolute",
         inset: 0,
-        overflow: "hidden",
-        backgroundColor: "#000000",
       }}
     >
       <OffthreadVideo

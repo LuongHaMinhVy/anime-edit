@@ -1,5 +1,5 @@
 import type React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Sequence } from "remotion";
 import type {
   ColorGradeTokens,
   FxEvent,
@@ -27,6 +27,7 @@ export const FxStack: React.FC<FxStackProps> = ({
   const activeEvents = fxTrack.filter(
     (ev) => frame >= ev.startFrame && frame < ev.endFrame,
   );
+  const hasActiveLetterboxFx = activeEvents.some((ev) => ev.type === "letterbox");
 
   return (
     <AbsoluteFill style={{ zIndex: 20, pointerEvents: "none" }}>
@@ -34,22 +35,29 @@ export const FxStack: React.FC<FxStackProps> = ({
         grade={style.grade}
         override={activeGradeOverride}
         frame={frame}
+        suppressLetterbox={hasActiveLetterboxFx}
       />
       {activeEvents.map((ev) => {
         const PassComponent = getFxPass(ev.type);
         if (!PassComponent) {
           return null;
         }
+        const durationFrames = Math.max(1, ev.endFrame - ev.startFrame);
         return (
-          <PassComponent
+          <Sequence
             key={ev.id}
-            frame={frame}
-            localFrame={frame - ev.startFrame}
-            durationFrames={Math.max(1, ev.endFrame - ev.startFrame)}
-            fps={fps}
-            params={ev.params ?? {}}
-            style={style}
-          />
+            from={ev.startFrame}
+            durationInFrames={durationFrames}
+          >
+            <PassComponent
+              frame={frame}
+              localFrame={frame - ev.startFrame}
+              durationFrames={durationFrames}
+              fps={fps}
+              params={ev.params ?? {}}
+              style={style}
+            />
+          </Sequence>
         );
       })}
     </AbsoluteFill>

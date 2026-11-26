@@ -7,7 +7,12 @@ export const VignettePulseFX: FxPassComponent = ({
   durationFrames,
   params,
 }) => {
-  const peak = typeof params.intensity === "number" ? params.intensity : 0.45;
+  const peak =
+    typeof params.intensity === "number"
+      ? params.intensity
+      : typeof params.amount === "number"
+        ? params.amount
+        : 0.45;
   const progress =
     durationFrames > 1 ? localFrame / (durationFrames - 1) : 0;
   const alpha = Math.max(0, peak * (1 - applyEasing(progress, "cubicOut")));
@@ -27,10 +32,13 @@ export const VignettePulseFX: FxPassComponent = ({
 };
 
 export const LetterboxFX: FxPassComponent = ({ params }) => {
-  const barRatio =
+  const rawRatio =
     typeof params.barRatio === "number"
-      ? Math.min(0.28, Math.max(0, params.barRatio))
-      : 0.11;
+      ? params.barRatio
+      : typeof params.ratio === "number"
+        ? params.ratio
+        : 0.11;
+  const barRatio = Math.min(0.28, Math.max(0, rawRatio));
   const pct = (barRatio * 100).toFixed(2);
   if (barRatio <= 0) {
     return null;

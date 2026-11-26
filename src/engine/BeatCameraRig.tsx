@@ -43,14 +43,14 @@ export function sampleBeatCamera(
   let blurPx = 0;
   let opacity = 1;
 
-  // 1. Beat zoom-punch on shot entrance
+  // 1. Beat zoom-punch on shot entrance (never dips below 1.0 to protect overscan)
   const punch = camera?.punchOnStart ?? 0;
   const punchDuration = scaleFrames(8, fps);
   if (punch > 0 && localFrame >= 0 && localFrame < punchDuration) {
     const t = localFrame / Math.max(1, punchDuration);
     const decay = Math.exp(-5.2 * t);
     const rebound = Math.cos(t * Math.PI * 1.25);
-    scale *= 1 + punch * decay * Math.max(-0.2, rebound);
+    scale *= 1 + punch * decay * Math.max(0, rebound);
   }
 
   // 2. Damped seeded camera shake
@@ -107,10 +107,10 @@ export function sampleBeatCamera(
       translateY += lerp(whipDist, 0, eased);
       blurPx = Math.max(blurPx, blurEnvelope * 14);
     } else if (transitionIn.type === "zoom-in") {
-      scale *= lerp(0.84, 1, eased);
+      scale *= lerp(1.24, 1, eased);
       blurPx = Math.max(blurPx, (1 - eased) * 6);
     } else if (transitionIn.type === "zoom-out") {
-      scale *= lerp(1.22, 1, eased);
+      scale *= lerp(1.16, 1, eased);
       blurPx = Math.max(blurPx, (1 - eased) * 6);
     } else if (transitionIn.type === "crossfade") {
       opacity *= applyEasing(p, "cubicOut");
@@ -145,10 +145,11 @@ export function sampleBeatCamera(
       scale *= lerp(1, 1.18, eased);
       blurPx = Math.max(blurPx, eased * 5);
     } else if (outTr.type === "zoom-out") {
-      scale *= lerp(1, 0.88, eased);
+      scale *= lerp(1, 1.08, eased);
       blurPx = Math.max(blurPx, eased * 5);
+    } else if (outTr.type === "crossfade") {
+      opacity *= 1 - applyEasing(p, "cubicOut");
     }
-    opacity *= 1 - applyEasing(p, "cubicOut");
   }
 
   return {
@@ -180,13 +181,20 @@ export const BeatCameraRig: React.FC<BeatCameraRigProps> = ({
         zIndex,
         overflow: "hidden",
         opacity: sample.opacity,
-        transformOrigin: "50% 50%",
-        transform: `translate3d(${sample.translateX.toFixed(2)}px, ${sample.translateY.toFixed(2)}px, 0) scale(${sample.scale.toFixed(4)}) rotate(${sample.rotateDeg.toFixed(3)}deg)`,
-        filter: sample.blurPx > 0.1 ? `blur(${sample.blurPx.toFixed(2)}px)` : undefined,
-        willChange: "transform, opacity",
       }}
     >
-      {children}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          transformOrigin: "50% 50%",
+          transform: `translate3d(${sample.translateX.toFixed(2)}px, ${sample.translateY.toFixed(2)}px, 0) scale(${sample.scale.toFixed(4)}) rotate(${sample.rotateDeg.toFixed(3)}deg)`,
+          filter: sample.blurPx > 0.1 ? `blur(${sample.blurPx.toFixed(2)}px)` : undefined,
+          willChange: "transform",
+        }}
+      >
+        {children}
+      </div>
     </div>
   );
 };

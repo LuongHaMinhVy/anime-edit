@@ -663,4 +663,54 @@ describe("CLI smoke tests", () => {
     expect(synced.words[0].startFrame).toBe(3);
     expect(synced.words[0].endFrame).toBe(18);
   });
+
+  it("coordinates shot transitionIn flash with fxTrack strobes and uses canonical FX param keys", () => {
+    const beats = makeSyntheticBeats({ fps: 30, denseKicksInDrop: true });
+    const catalog = makeSyntheticCatalog();
+
+    for (let seed = 1; seed <= 12; seed++) {
+      const edit = generateEditTimeline({
+        beats,
+        catalog,
+        style: "hard-beat-impact",
+        aspect: "9:16",
+        fps: 30,
+        seed,
+      });
+      const allStrobes = [
+        ...edit.fxTrack
+          .filter((f) => f.type === "flash" || f.type === "impact-frame")
+          .map((f) => f.startFrame),
+        ...edit.shots
+          .filter((s) => s.transitionIn.type === "flash")
+          .map((s) => s.startFrame),
+      ].sort((a, b) => a - b);
+
+      for (let i = 0; i <= allStrobes.length - 3; i++) {
+        expect(allStrobes[i + 2] - allStrobes[i]).toBeGreaterThanOrEqual(30);
+      }
+    }
+
+    const cine = generateEditTimeline({
+      beats,
+      catalog,
+      style: "cinematic-typo",
+      aspect: "9:16",
+      fps: 30,
+      seed: 1,
+    });
+    const letterbox = cine.fxTrack.find((f) => f.type === "letterbox");
+    expect(letterbox?.params.barRatio).toBeGreaterThan(0);
+
+    const vel = generateEditTimeline({
+      beats,
+      catalog,
+      style: "velocity-flow",
+      aspect: "9:16",
+      fps: 30,
+      seed: 1,
+    });
+    const pulse = vel.fxTrack.find((f) => f.type === "vignette-pulse");
+    expect(pulse?.params.intensity).toBeGreaterThan(0);
+  });
 });

@@ -5,12 +5,14 @@ export interface ColorGradeLayerProps {
   grade: ColorGradeTokens;
   override?: Partial<ColorGradeTokens>;
   frame: number;
+  suppressLetterbox?: boolean;
 }
 
 export const ColorGradeLayer: React.FC<ColorGradeLayerProps> = ({
   grade,
   override,
   frame,
+  suppressLetterbox = false,
 }) => {
   const merged: ColorGradeTokens = { ...grade, ...(override ?? {}) };
   const filterParts = [
@@ -19,7 +21,9 @@ export const ColorGradeLayer: React.FC<ColorGradeLayerProps> = ({
     `brightness(${merged.brightness.toFixed(3)})`,
   ];
 
-  const letterboxPct = Math.min(25, Math.max(0, merged.letterbox * 100));
+  const letterboxPct = suppressLetterbox
+    ? 0
+    : Math.min(25, Math.max(0, merged.letterbox * 100));
 
   return (
     <>
