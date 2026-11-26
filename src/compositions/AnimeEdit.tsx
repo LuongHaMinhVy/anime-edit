@@ -8,7 +8,10 @@ import {
 } from "remotion";
 import { BeatCameraRig, sampleBeatCamera } from "../engine/BeatCameraRig.tsx";
 import { FocalCrop } from "../engine/FocalCrop.tsx";
-import type { EditShot, EditTimeline } from "../engine/types.ts";
+import { FxStack } from "../engine/fx/FxStack.tsx";
+import { TextOverlayLayer } from "../engine/text/TextOverlayLayer.tsx";
+import type { EditShot, EditTimeline, FxEvent } from "../engine/types.ts";
+import { getStylePack } from "../styles/index.ts";
 
 function shotSeed(baseSeed: number, shotId: string): number {
   let acc = baseSeed >>> 0;
@@ -20,7 +23,8 @@ function shotSeed(baseSeed: number, shotId: string): number {
 
 export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
   const frame = useCurrentFrame();
-  const { meta, audio, shots } = timeline;
+  const { meta, audio, shots, fxTrack, textTrack } = timeline;
+  const stylePack = getStylePack(meta.style);
   const sortedShots = [...shots].sort((a, b) => a.startFrame - b.startFrame);
 
   const audioVolume = (f: number): number => {
@@ -56,6 +60,21 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
       frame - activeShot.startFrame < activeShot.transitionIn.durationFrames,
   );
 
+  // Include implicit flash FX for shots whose transitionIn.type === "flash"
+  const transitionFlashEvents: FxEvent[] = sortedShots
+    .filter(
+      (s) => s.transitionIn.type === "flash" && s.transitionIn.durationFrames > 0,
+    )
+    .map((s) => ({
+      id: `tr-flash-${s.id}`,
+      startFrame: s.startFrame,
+      endFrame: s.startFrame + s.transitionIn.durationFrames,
+      type: "flash",
+      params: { opacity: 0.78, color: "#ffffff" },
+    }));
+
+  const combinedFxTrack = [...(fxTrack ?? []), ...transitionFlashEvents];
+
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000", overflow: "hidden" }}>
       {/* Layer 1: Audio & SFX */}
@@ -72,7 +91,7 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
         </Sequence>
       ))}
 
-      {/* Layer 2 & 3: Video Shot Stack + BeatCameraRig */}
+      {/* Layers 2 & 3: Video Shot Stack + BeatCameraRig */}
       <AbsoluteFill style={{ zIndex: 10 }}>
         {isInOverlapTransition && prevShot && activeShot ? (
           <Sequence
@@ -134,6 +153,26 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
           </Sequence>
         ) : null}
       </AbsoluteFill>
+
+      {/* Layer 4: FX & Color Grade */}
+      <FxStack
+        frame={frame}
+        fps={meta.fps}
+        style={stylePack}
+        fxTrack={combinedFxTrack}
+        activeGradeOverride={activeShot?.gradeOverride}
+      />
+
+      {/* Layer 5: Kinetic Text Overlay */}
+      <TextOverlayLayer
+        frame={frame}
+        fps={meta.fps}
+        aspect={meta.aspect}
+        width={meta.width}
+        height={meta.height}
+        style={stylePack}
+        textTrack={textTrack ?? []}
+      />
     </AbsoluteFill>
   );
 };
