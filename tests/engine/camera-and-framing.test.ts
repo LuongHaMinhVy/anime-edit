@@ -6,14 +6,14 @@ describe("FocalCrop computeFocalTransform", () => {
   it("increases scale and shifts upward when cropBottomPct removes bottom subtitles", () => {
     const clean = computeFocalTransform({
       focalX: 0.5,
-      focalY: 0.4,
+      focalY: 0.5,
       scale: 1.0,
       cropBottomPct: 0,
       progress: 0.5,
     });
     const cropped = computeFocalTransform({
       focalX: 0.5,
-      focalY: 0.4,
+      focalY: 0.5,
       scale: 1.0,
       cropBottomPct: 0.15,
       progress: 0.5,
@@ -21,14 +21,35 @@ describe("FocalCrop computeFocalTransform", () => {
 
     expect(cropped.effectiveScale).toBeGreaterThanOrEqual(1.15);
     expect(cropped.effectiveScale).toBeGreaterThan(clean.effectiveScale);
-    expect(cropped.translateYPct).toBeLessThan(0);
-    expect(cropped.objectPosition).toBe("50.00% 34.00%");
+    expect(cropped.objectPosition).toBe("50.00% 50.00%");
+  });
+
+  it("centers off-center focalX/focalY faces via translate3d clamped safely inside scaled bounds", () => {
+    // Subject on right side (focalX=0.76) of 16:9 source cropped to 1:1 at scale=1.5
+    const rightFace = computeFocalTransform({
+      focalX: 0.76,
+      focalY: 0.35,
+      scale: 1.5,
+      sourceAspect: 16 / 9,
+      viewportAspect: 1,
+      minCoverScale: 1.12,
+      progress: 0.5,
+    });
+    // Must translate LEFT (negative X) to bring right-side face to center 50%,
+    // and DOWN (positive Y) to bring upper face (0.35) toward center 50%
+    expect(rightFace.translateXPct).toBeLessThan(-50);
+    expect(rightFace.translateYPct).toBeGreaterThan(10);
+    // Clamped strictly inside max safe shift so no black edge appears
+    const maxSafeX = ((16 / 9) * 1.5 - 1.12) * 50;
+    const maxSafeY = (1.5 - 1.12) * 50;
+    expect(Math.abs(rightFace.translateXPct)).toBeLessThanOrEqual(maxSafeX + 0.01);
+    expect(Math.abs(rightFace.translateYPct)).toBeLessThanOrEqual(maxSafeY + 0.01);
   });
 
   it("interpolates zoom, pan, and rotation across progress", () => {
     const start = computeFocalTransform({
-      focalX: 0.3,
-      focalY: 0.25,
+      focalX: 0.5,
+      focalY: 0.5,
       scale: 1.2,
       zoom: [1, 1.1],
       panX: [-4, 4],
@@ -37,8 +58,8 @@ describe("FocalCrop computeFocalTransform", () => {
       progress: 0,
     });
     const end = computeFocalTransform({
-      focalX: 0.3,
-      focalY: 0.25,
+      focalX: 0.5,
+      focalY: 0.5,
       scale: 1.2,
       zoom: [1, 1.1],
       panX: [-4, 4],

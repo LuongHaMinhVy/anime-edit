@@ -13,11 +13,16 @@ export interface FocalTransformInput {
   panY?: [number, number];
   rotateDeg?: [number, number];
   easing?: EasingName;
+  sourceAspect?: number;
+  viewportAspect?: number;
+  minCoverScale?: number;
   progress: number;
 }
 
 export interface FocalTransformResult {
   objectPosition: string;
+  coverWidthPct: number;
+  coverHeightPct: number;
   effectiveScale: number;
   translateXPct: number;
   translateYPct: number;
@@ -28,10 +33,15 @@ function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
+function clamp(value: number, lo: number, hi: number): number {
+  return Math.min(hi, Math.max(lo, value));
+}
+
 /**
- * Computes deterministic framing transform for cropping anime footage (often 16:9)
- * into target viewports (9:16, 16:9, 4:3, 1:1) while preserving focalPoint and
- * pushing optional hardcoded bottom subtitles out of frame without black bars.
+ * Computes deterministic framing transform that preserves the full unclipped source
+ * aspect box (`coverWidthPct` x `coverHeightPct`) and translates source point
+ * `(focalX, focalY)` to the exact center `(50%, 50%)` of the target viewport,
+ * clamped safely so edges never expose black bars during shake/whip/rotate.
  */
 export function computeFocalTransform(
   input: FocalTransformInput,
@@ -51,15 +61,42 @@ export function computeFocalTransform(
 
   const cropScale = cropBottomPct > 0 ? 1 / (1 - cropBottomPct) : 1;
   const effectiveScale = Math.max(1, input.scale) * cropScale * zoomAtT;
-  const cropShiftYPct = cropBottomPct > 0 ? -(cropBottomPct * 50) : 0;
+
+  const srcAspect =
+    input.sourceAspect && input.sourceAspect > 0 ? input.sourceAspect : 16 / 9;
+  const dstAspect =
+    input.viewportAspect && input.viewportAspect > 0 ? input.viewportAspect : 1;
+
+  // Full unclipped cover dimensions in viewport units BEFORE transform scale
+  const coverW = srcAspect >= dstAspect ? srcAspect / dstAspect : 1;
+  const coverH = srcAspect >= dstAspect ? 1 : dstAspect / srcAspect;
+
+  const scaledW = coverW * effectiveScale;
+  const scaledH = coverH * effectiveScale;
+
+  // Reserve safety margin for shake/whip so clamping never exposes black borders
+  const minCover = Math.min(effectiveScale, Math.max(1.0, input.minCoverScale ?? 1.14));
+  const maxShiftX = Math.max(0, (scaledW - minCover) * 0.5);
+  const maxShiftY = Math.max(0, (scaledH - minCover) * 0.5);
+
   const adjustedFocalY =
     cropBottomPct > 0 ? clamp01(focalY * (1 - cropBottomPct)) : focalY;
 
+  // Translate required (in viewport units) to bring (focalX, adjustedFocalY) to center (0.5, 0.5)
+  const desiredShiftX = -(focalX - 0.5) * scaledW;
+  const desiredShiftY = -(adjustedFocalY - 0.5) * scaledH;
+  const cropShiftY = cropBottomPct > 0 ? -(cropBottomPct * 0.5) : 0;
+
+  const clampedShiftX = clamp(desiredShiftX, -maxShiftX, maxShiftX);
+  const clampedShiftY = clamp(desiredShiftY + cropShiftY, -maxShiftY, maxShiftY);
+
   return {
-    objectPosition: `${(focalX * 100).toFixed(2)}% ${(adjustedFocalY * 100).toFixed(2)}%`,
+    objectPosition: "50.00% 50.00%",
+    coverWidthPct: Number((coverW * 100).toFixed(3)),
+    coverHeightPct: Number((coverH * 100).toFixed(3)),
     effectiveScale,
-    translateXPct: basePanX,
-    translateYPct: basePanY + cropShiftYPct,
+    translateXPct: Number((basePanX + clampedShiftX * 100).toFixed(3)),
+    translateYPct: Number((basePanY + clampedShiftY * 100).toFixed(3)),
     rotateDeg,
   };
 }
@@ -68,12 +105,18 @@ export interface FocalCropProps {
   shot: EditShot;
   localFrame: number;
   durationFrames: number;
+  viewportWidth?: number;
+  viewportHeight?: number;
+  sourceAspect?: number;
 }
 
 export const FocalCrop: React.FC<FocalCropProps> = ({
   shot,
   localFrame,
   durationFrames,
+  viewportWidth = 1080,
+  viewportHeight = 1080,
+  sourceAspect = 16 / 9,
 }) => {
   const progress =
     durationFrames > 1 ? clamp01(localFrame / (durationFrames - 1)) : 0;
@@ -86,7 +129,9 @@ export const FocalCrop: React.FC<FocalCropProps> = ({
     panX: shot.framing.panX,
     panY: shot.framing.panY,
     rotateDeg: shot.framing.rotateDeg,
-    easing: shot.framing.zoom ? "cubicOut" : undefined,
+    easing: "cubicOut",
+    sourceAspect,
+    viewportAspect: viewportWidth / Math.max(1, viewportHeight),
     progress,
   });
 
@@ -99,19 +144,23 @@ export const FocalCrop: React.FC<FocalCropProps> = ({
       style={{
         position: "absolute",
         inset: 0,
+        transformOrigin: "50% 50%",
+        transform: `translate3d(${tf.translateXPct.toFixed(3)}%, ${tf.translateYPct.toFixed(3)}%, 0) scale(${tf.effectiveScale.toFixed(4)}) rotate(${tf.rotateDeg.toFixed(3)}deg)`,
+        willChange: "transform",
       }}
     >
       <OffthreadVideo
         src={staticFile(shot.preparedSrc)}
         muted
         style={{
-          width: "100%",
-          height: "100%",
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          width: `${tf.coverWidthPct}%`,
+          height: `${tf.coverHeightPct}%`,
+          transform: "translate(-50%, -50%)",
           objectFit: "cover",
           objectPosition: tf.objectPosition,
-          transformOrigin: "50% 50%",
-          transform: `translate3d(${tf.translateXPct.toFixed(3)}%, ${tf.translateYPct.toFixed(3)}%, 0) scale(${tf.effectiveScale.toFixed(4)}) rotate(${tf.rotateDeg.toFixed(3)}deg)`,
-          willChange: "transform",
         }}
       />
     </div>

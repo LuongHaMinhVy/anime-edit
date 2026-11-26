@@ -299,6 +299,8 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
                 shot={prevShot}
                 localFrame={frame - prevShot.startFrame}
                 durationFrames={prevShot.endFrame - prevShot.startFrame}
+                viewportWidth={meta.width}
+                viewportHeight={meta.height}
               />
             </BeatCameraRig>
           </Sequence>
@@ -327,6 +329,8 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
                 shot={activeShot}
                 localFrame={frame - activeShot.startFrame}
                 durationFrames={activeShot.endFrame - activeShot.startFrame}
+                viewportWidth={meta.width}
+                viewportHeight={meta.height}
               />
             </BeatCameraRig>
           </Sequence>
