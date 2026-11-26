@@ -1,5 +1,6 @@
 import type React from "react";
 import { describe, expect, it } from "vitest";
+import { computeDesatPulseAmount } from "../../src/engine/fx/DesatPulseFX.tsx";
 import { computeFlashOpacity } from "../../src/engine/fx/FlashFX.tsx";
 import { computeFlickerBrightness } from "../../src/engine/fx/FlickerFX.tsx";
 import { computeImpactFrameFilter } from "../../src/engine/fx/ImpactFrameFX.tsx";
@@ -9,13 +10,15 @@ import {
   registerFxPass,
   type FxPassComponent,
 } from "../../src/engine/fx/registry.ts";
+import { computeSplitCurtainOpacities } from "../../src/engine/fx/SplitCurtainFX.tsx";
 import { computeTimeSliceBands } from "../../src/engine/fx/TimeSliceFX.tsx";
 import { resolveTimeWarpRgbParams } from "../../src/engine/fx/TimeWarpRgbFX.tsx";
 
 describe("FX registry and v1/AE passes", () => {
-  it("registers all spec, ref-1, and AE-parity FX pass types", () => {
+  it("registers all spec, ref-1/2/3, and AE-parity FX pass types", () => {
     expect(Object.keys(FX_REGISTRY).sort()).toEqual([
       "bloom-swell",
+      "desat-pulse",
       "flash",
       "flicker",
       "glitch-slice",
@@ -24,6 +27,7 @@ describe("FX registry and v1/AE passes", () => {
       "overlay-video",
       "rgb-split",
       "shutter-wipe",
+      "split-curtain",
       "time-slice",
       "time-warp-rgb",
       "vignette-pulse",
@@ -103,5 +107,16 @@ describe("FX registry and v1/AE passes", () => {
     const vert = computeTimeSliceBands("vertical", 2, 100, -2, 1);
     expect(vert[0].isDisplaced).toBe(true);
     expect(Math.abs(vert[0].offsetYPx)).toBe(24);
+  });
+
+  it("computes desat-pulse snap/release and split-curtain staggered halves", () => {
+    expect(computeDesatPulseAmount(0, 4, 0.9)).toBeCloseTo(0.9, 3);
+    expect(computeDesatPulseAmount(3, 4, 0.9)).toBe(0);
+    expect(computeDesatPulseAmount(0, 2, 0.92)).toBeCloseTo(0.92, 3);
+
+    const early = computeSplitCurtainOpacities(2, 10, 0.92);
+    const late = computeSplitCurtainOpacities(7, 10, 0.92);
+    expect(early.firstHalfOpacity).toBeGreaterThan(early.secondHalfOpacity);
+    expect(late.secondHalfOpacity).toBeGreaterThan(late.firstHalfOpacity);
   });
 });

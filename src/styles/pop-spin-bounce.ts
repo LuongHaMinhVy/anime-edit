@@ -1,0 +1,62 @@
+import type { StylePackConfig } from "../engine/types.ts";
+
+export const POP_SPIN_BOUNCE_STYLE: StylePackConfig = {
+  id: "pop-spin-bounce",
+  name: "Pop Spin Bounce",
+  defaultFps: 30,
+  shotDurationSec: {
+    buildup: [0.7, 1.25],
+    drop: [0.35, 0.72],
+  },
+  defaultRetime: {
+    mode: "constant",
+    rate: 1.0,
+    interpolation: "none",
+  },
+  transitions: [
+    { type: "spin-cw", durationAt30: 8 },
+    { type: "spin-ccw", durationAt30: 8 },
+    { type: "zoom-in", durationAt30: 5 },
+    { type: "zoom-out", durationAt30: 5 },
+    { type: "flash", durationAt30: 4 },
+  ],
+  camera: {
+    punchOnStart: 0.08,
+    shakeIntensity: 8,
+    shakeDecayAt30: 7,
+    zoomRange: [1.1, 1.0],
+    rotateRangeDeg: [-4.5, 4.5],
+  },
+  grade: {
+    contrast: 1.14,
+    saturation: 1.24,
+    brightness: 1.02,
+    vignette: 0.38,
+    filmGrain: 0.04,
+    letterbox: 0,
+    sharpen: 0.52,
+    unsharpRadius: 1.2,
+    shadowCrush: 1.1,
+    blackCrushOffset: 0.05,
+    glow: 0.14,
+    glowRadius: 9,
+    glowThreshold: 0.78,
+  },
+  fx: {
+    impactFrameEnabled: false,
+    impactFramesAt30: 0,
+    impactVariant: "bw-high-contrast",
+    rgbSplitOnKick: false,
+    flashOnDrop: true,
+    vignettePulse: true,
+    bloomSwellOnIntro: true,
+  },
+  text: {
+    defaultRoles: ["punch", "title"],
+    defaultEntrance: "pop-beat",
+    defaultExit: "cut",
+    accentColor: "#f59e0b",
+    textColor: "#ffffff",
+  },
+  beatSyncToleranceFramesAt30: 2,
+};

@@ -28,6 +28,8 @@ export interface BeatCameraSample {
   blurX: number;
   blurY: number;
   opacity: number;
+  brightnessBoost?: number;
+  filmStripPos?: number;
 }
 
 function hashSeed(baseSeed: number, frame: number): number {
@@ -62,6 +64,8 @@ export function sampleBeatCamera(
   let blurX = 0;
   let blurY = 0;
   let opacity = 1;
+  let brightnessBoost = 1;
+  let filmStripPos: number | undefined;
 
   // 1. Beat zoom-punch on shot entrance (never dips below 1.0 to protect overscan)
   const punch = camera?.punchOnStart ?? 0;
@@ -150,6 +154,27 @@ export function sampleBeatCamera(
       blurY = Math.max(blurY, (1 - zoomEased) * 10);
     } else if (transitionIn.type === "crossfade") {
       opacity *= applyEasing(p, "cubicOut");
+    } else if (transitionIn.type === "spin-cw" || transitionIn.type === "spin-ccw") {
+      const dir = transitionIn.type === "spin-cw" ? -1 : 1;
+      rotateDeg += dir * lerp(86, 0, eased);
+      scale *= lerp(1.44, 1, eased);
+      blurPx = Math.max(blurPx, inv * 18);
+      blurX = Math.max(blurX, inv * 18);
+      blurY = Math.max(blurY, inv * 18);
+    } else if (transitionIn.type === "film-strip") {
+      translateX += lerp(width * 0.24, 0, eased);
+      blurPx = Math.max(blurPx, inv * 14);
+      blurX = Math.max(blurX, inv * 28);
+      blurY = Math.max(blurY, inv * 2);
+      scale *= lerp(1.24, 1, eased);
+      filmStripPos = lerp(0.5, -0.18, eased);
+    } else if (transitionIn.type === "focus-rack") {
+      const focusInv = 1 - zoomEased;
+      scale *= lerp(1.07, 1, zoomEased);
+      blurPx = Math.max(blurPx, focusInv * 16);
+      blurX = Math.max(blurX, focusInv * 16);
+      blurY = Math.max(blurY, focusInv * 16);
+      brightnessBoost = Math.max(brightnessBoost, lerp(1.2, 1, zoomEased));
     }
   }
 
@@ -159,6 +184,7 @@ export function sampleBeatCamera(
     nextTransition.type !== "hard-cut" &&
     nextTransition.type !== "crossfade" &&
     nextTransition.type !== "flash" &&
+    nextTransition.type !== "focus-rack" &&
     nextTransition.durationFrames > 0 &&
     durationFrames >= 4
   ) {
@@ -202,6 +228,23 @@ export function sampleBeatCamera(
         blurPx = Math.max(blurPx, accel * 10);
         blurX = Math.max(blurX, accel * 10);
         blurY = Math.max(blurY, accel * 10);
+      } else if (
+        nextTransition.type === "spin-cw" ||
+        nextTransition.type === "spin-ccw"
+      ) {
+        const dir = nextTransition.type === "spin-cw" ? 1 : -1;
+        rotateDeg += dir * lerp(0, 86, accel);
+        scale *= lerp(1, 1.44, accel);
+        blurPx = Math.max(blurPx, accel * 18);
+        blurX = Math.max(blurX, accel * 18);
+        blurY = Math.max(blurY, accel * 18);
+      } else if (nextTransition.type === "film-strip") {
+        translateX += lerp(0, -width * 0.24, accel);
+        blurPx = Math.max(blurPx, accel * 14);
+        blurX = Math.max(blurX, accel * 28);
+        blurY = Math.max(blurY, accel * 2);
+        scale *= lerp(1, 1.24, accel);
+        filmStripPos = lerp(1.12, 0.5, accel);
       }
     }
   }
@@ -263,6 +306,12 @@ export function sampleBeatCamera(
     blurX: Math.max(0, Number(blurX.toFixed(3))),
     blurY: Math.max(0, Number(blurY.toFixed(3))),
     opacity: Math.min(1, Math.max(0, opacity)),
+    ...(brightnessBoost > 1.001
+      ? { brightnessBoost: Number(brightnessBoost.toFixed(3)) }
+      : {}),
+    ...(filmStripPos !== undefined
+      ? { filmStripPos: Number(filmStripPos.toFixed(4)) }
+      : {}),
   };
 }
 
@@ -283,11 +332,16 @@ export const BeatCameraRig: React.FC<BeatCameraRigProps> = ({
     (sample.blurX > 0.2 || sample.blurY > 0.2) &&
     Math.abs(sample.blurX - sample.blurY) > 1.0;
   const filterId = `dir-blur-${filterKey}`;
-  const filterCss = hasDirectionalBlur
-    ? `url(#${filterId})`
-    : sample.blurPx > 0.1
-      ? `blur(${sample.blurPx.toFixed(2)}px)`
-      : undefined;
+  const filterParts: string[] = [];
+  if (hasDirectionalBlur) {
+    filterParts.push(`url(#${filterId})`);
+  } else if (sample.blurPx > 0.1) {
+    filterParts.push(`blur(${sample.blurPx.toFixed(2)}px)`);
+  }
+  if (sample.brightnessBoost && sample.brightnessBoost > 1.001) {
+    filterParts.push(`brightness(${sample.brightnessBoost.toFixed(3)})`);
+  }
+  const filterCss = filterParts.length > 0 ? filterParts.join(" ") : undefined;
 
   return (
     <div
@@ -327,6 +381,21 @@ export const BeatCameraRig: React.FC<BeatCameraRigProps> = ({
       >
         {children}
       </div>
+      {sample.filmStripPos !== undefined ? (
+        <div
+          style={{
+            position: "absolute",
+            top: "-5%",
+            bottom: "-5%",
+            left: `${(sample.filmStripPos * 100 - 7).toFixed(2)}%`,
+            width: "14%",
+            background:
+              "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.94) 28%, rgba(255,255,255,1) 50%, rgba(255,255,255,0.94) 72%, rgba(255,255,255,0) 100%)",
+            boxShadow: "0 0 28px rgba(255,255,255,0.85)",
+            pointerEvents: "none",
+          }}
+        />
+      ) : null}
     </div>
   );
 };

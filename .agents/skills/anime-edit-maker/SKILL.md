@@ -5,11 +5,13 @@ description: >-
   (either a folder of pre-cut clips/scenepacks or a full anime episode): extracting audio beats,
   bass, and drops, indexing clips or detecting scenes, dissecting reference MP4s or After Effects
   `.aep` projects, curating dynamic scenes, generating or editing `edit.json` in one of the style
-  packs (`velocity-flow`, `hard-beat-impact`, `cinematic-typo`, `ae-flow-overdrive`), baking
-  retimed proxy clips, applying AE-grade FX (`time-warp-rgb`, `flicker`, `time-slice`,
-  `shutter-wipe`, `bloom-swell`, Unsharp Mask + Deep Glow CC), linting, and rendering stills/MP4
-  across 9:16, 16:9, 4:3, or 1:1 and 24/30/60 fps. Read `anime-qa-and-house-rules` before judging
-  any render and `anime-reference-analysis` when matching a TikTok or `.aep` reference edit.
+  packs (`velocity-flow`, `hard-beat-impact`, `cinematic-typo`, `ae-flow-overdrive`,
+  `soft-glaze-flow`, `pop-spin-bounce`), baking retimed proxy clips, applying AE-grade FX
+  (`time-warp-rgb`, `flicker`, `time-slice`, `shutter-wipe`, `split-curtain`, `desat-pulse`,
+  `bloom-swell`, `spin-cw`/`spin-ccw`, `film-strip`, `focus-rack`, Unsharp Mask + Deep Glow CC),
+  linting, and rendering stills/MP4 across 9:16, 16:9, 4:3, 1:1, or 4:5 and 24/30/60 fps. Read
+  `anime-qa-and-house-rules` before judging any render and `anime-reference-analysis` when
+  matching a TikTok or `.aep` reference edit.
 ---
 
 # Anime Edit Maker
@@ -25,7 +27,7 @@ and lightweight kinetic text overlays.
   `node --env-file=.env.local`. Always run `--dry-run` first before any live ElevenLabs call.
 - Zero emojis, emoticons, or decorative Unicode symbols in code, docs, timelines, logs, or replies.
 - Supported FPS: `24`, `30`, `60` only. Supported aspect presets: `9:16` (`1080x1920`), `16:9`
-  (`1920x1080`), `4:3` (`1440x1080`), `1:1` (`1080x1080`).
+  (`1920x1080`), `4:3` (`1440x1080`), `1:1` (`1080x1080`), `4:5` (`1080x1350`).
 - `pnpm run lint:edit` must report 0 errors before rendering.
 - Never silently downgrade `interpolation: "rife"` (not installed in v1); use `"none"` or
   `"minterpolate"`.
@@ -45,10 +47,10 @@ and lightweight kinetic text overlays.
 | Core types, timing, safe areas | `src/engine/types.ts`, `timing.ts`, `safeArea.ts` |
 | Video framing & camera/transitions | `src/engine/FocalCrop.tsx`, `BeatCameraRig.tsx` |
 | Optical CC (Unsharp Mask, Shadow Crush, Deep Glow) | `src/engine/fx/AnimeCCFilter.tsx`, `ColorGradeLayer.tsx` |
-| Extensible FX registry & AE-parity passes (`time-warp-rgb`, `flicker`, `time-slice`, `shutter-wipe`, `bloom-swell`, `impact-frame`, `flash`, `rgb-split`, `glitch-slice`, `vignette-pulse`, `letterbox`, `overlay-video`) | `src/engine/fx/` |
+| Extensible FX registry & AE-parity passes (`time-warp-rgb`, `flicker`, `time-slice`, `shutter-wipe`, `split-curtain`, `desat-pulse`, `bloom-swell`, `impact-frame`, `flash`, `rgb-split`, `glitch-slice`, `vignette-pulse`, `letterbox`, `overlay-video`) | `src/engine/fx/` |
 | Lightweight kinetic text overlays | `src/engine/text/`, `src/engine/fonts.ts` |
-| 5-layer composition & 4 aspect roots | `src/compositions/AnimeEdit.tsx`, `src/Root.tsx` |
-| Style packs (`velocity-flow`, `hard-beat-impact`, `cinematic-typo`, `ae-flow-overdrive`) | `src/styles/` |
+| 5-layer composition & 5 aspect roots | `src/compositions/AnimeEdit.tsx`, `src/Root.tsx` |
+| Style packs (`velocity-flow`, `hard-beat-impact`, `cinematic-typo`, `ae-flow-overdrive`, `soft-glaze-flow`, `pop-spin-bounce`) | `src/styles/` |
 | FFmpeg prep, `.aep` analyzer, ref analyzer & QA scripts | `scripts/` |
 | Per-edit project data (`beats`, `catalog`, `edit`, `resolved`) | `edits/<slug>/` |
 | Baked proxy clips & normalized audio (git-ignored) | `public/prepared/` |
@@ -113,8 +115,8 @@ and lightweight kinetic text overlays.
    pnpm exec remotion still src/index.ts AnimeEditSquare out/<slug>-spot.png --frame=15 --props=edits/<slug>/edit.resolved.json
    pnpm exec remotion render src/index.ts AnimeEditSquare out/<slug>.mp4 --props=edits/<slug>/edit.resolved.json
    ```
-   Use `AnimeEditVertical` (`9:16`), `AnimeEditWide` (`16:9`), `AnimeEditClassic` (`4:3`), or
-   `AnimeEditSquare` (`1:1`).
+   Use `AnimeEditVertical` (`9:16`), `AnimeEditWide` (`16:9`), `AnimeEditClassic` (`4:3`),
+   `AnimeEditSquare` (`1:1`), or `AnimeEditPortrait` (`4:5`).
 
 8. **Verify with Visual QA and Critic Loop** (`anime-qa-and-house-rules`) before reporting done.
 

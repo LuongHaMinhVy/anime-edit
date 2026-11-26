@@ -164,7 +164,7 @@ function assertContiguousShots(timeline: EditTimeline): void {
 }
 
 describe("generateEditTimeline", () => {
-  it("produces contiguous shots covering [0, durationFrames] with zero gaps across all 4 styles", () => {
+  it("produces contiguous shots covering [0, durationFrames] with zero gaps across all 6 styles", () => {
     const beats = makeSyntheticBeats();
     const catalog = makeSyntheticCatalog();
     const styles: StylePackId[] = [
@@ -172,6 +172,8 @@ describe("generateEditTimeline", () => {
       "hard-beat-impact",
       "cinematic-typo",
       "ae-flow-overdrive",
+      "soft-glaze-flow",
+      "pop-spin-bounce",
     ];
 
     for (const style of styles) {
@@ -606,6 +608,38 @@ describe("generateEditTimeline", () => {
 
     const usedIds = new Set(timeline.shots.map((s) => s.clipId));
     expect(usedIds.size).toBe(taggedCatalog.clips.length);
+  });
+
+  it("soft-glaze-flow emits split-curtain and desat-pulse with zero auto-text, and pop-spin-bounce supports 4:5 (1080x1350)", () => {
+    const beats = makeSyntheticBeats({ fps: 30, denseKicksInDrop: true });
+    const catalog = makeSyntheticCatalog();
+
+    const glaze = generateEditTimeline({
+      beats,
+      catalog,
+      style: "soft-glaze-flow",
+      aspect: "1:1",
+      fps: 60,
+      seed: 3,
+    });
+    assertContiguousShots(glaze);
+    expect(glaze.textTrack).toEqual([]);
+    expect(glaze.fxTrack.some((fx) => fx.type === "desat-pulse")).toBe(true);
+    expect(glaze.fxTrack.some((fx) => fx.type === "split-curtain")).toBe(true);
+    expect(glaze.fxTrack.some((fx) => fx.type === "flash")).toBe(false);
+
+    const pop = generateEditTimeline({
+      beats,
+      catalog,
+      style: "pop-spin-bounce",
+      aspect: "4:5",
+      fps: 30,
+      seed: 14,
+    });
+    assertContiguousShots(pop);
+    expect(pop.meta.width).toBe(1080);
+    expect(pop.meta.height).toBe(1350);
+    expect(pop.shots.some((s) => s.framing.rotateDeg !== undefined)).toBe(true);
   });
 });
 

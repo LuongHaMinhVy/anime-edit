@@ -181,9 +181,16 @@ function checkShotsClipsAndOverscan(sortedShots, editMeta, repoRoot, skipFileChe
       Array.isArray(rotateDeg) && rotateDeg.length >= 2
         ? Math.max(Math.abs(rotateDeg[0] ?? 0), Math.abs(rotateDeg[1] ?? 0))
         : 0;
-    const hasIncomingWhip = Boolean(shot.transitionIn?.type?.startsWith("whip-"));
+    const isMotionTransition = (t) =>
+      Boolean(
+        t &&
+          (t.startsWith("whip-") ||
+            t.startsWith("spin-") ||
+            t === "film-strip"),
+      );
+    const hasIncomingWhip = isMotionTransition(shot.transitionIn?.type);
     const hasOutgoingWhip = Boolean(
-      isContiguousNext && nextShot.transitionIn?.type?.startsWith("whip-"),
+      isContiguousNext && isMotionTransition(nextShot.transitionIn?.type),
     );
     const minSafeScale = computeMinSafeScale(
       shot.camera?.shake?.intensity ?? 0,

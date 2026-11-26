@@ -474,6 +474,60 @@ function buildFxTrack({
     }
   }
 
+  if (stylePack.fx.splitCurtainOnDrop && shots.length > 2) {
+    const curtainDur = Math.max(4, scaleFrames(6, fps));
+    const minSpacing = Math.max(fps * 2, scaleFrames(60, fps));
+    let lastCurtain = -minSpacing;
+    let curtainCount = 0;
+
+    for (let i = 1; i < shots.length && curtainCount < 3; i++) {
+      const s = shots[i];
+      if (!isInDrop(s.startFrame)) continue;
+      if (s.startFrame - lastCurtain < minSpacing) continue;
+      if (s.endFrame - s.startFrame < curtainDur) continue;
+
+      fxTrack.push({
+        id: nextFxId(),
+        startFrame: s.startFrame,
+        endFrame: Math.min(totalFrames, s.startFrame + curtainDur),
+        type: "split-curtain",
+        params: {
+          color: curtainCount % 2 === 0 ? "#05070c" : "#ffffff",
+          orientation: "vertical",
+          opacity: curtainCount % 2 === 0 ? 0.92 : 0.78,
+        },
+      });
+      lastCurtain = s.startFrame;
+      curtainCount += 1;
+    }
+  }
+
+  if (stylePack.fx.desatPulseOnBeat && beatsList.length > 0) {
+    const desatDur = Math.max(1, scaleFrames(2, fps));
+    const minSpacing = Math.max(scaleFrames(18, fps), Math.round(fps * 0.6));
+    let lastDesat = -minSpacing;
+    let desatCount = 0;
+
+    for (const b of beatsList) {
+      if (desatCount >= 6 || b.frame >= totalFrames - desatDur) break;
+      if (!isInDrop(b.frame)) continue;
+      if (b.frame - lastDesat < minSpacing) continue;
+
+      fxTrack.push({
+        id: nextFxId(),
+        startFrame: b.frame,
+        endFrame: Math.min(totalFrames, b.frame + desatDur),
+        type: "desat-pulse",
+        params: {
+          amount: 0.9,
+          tint: "#c8d6e8",
+        },
+      });
+      lastDesat = b.frame;
+      desatCount += 1;
+    }
+  }
+
   if (stylePack.id === "hard-beat-impact") {
     const impactDur = Math.max(1, scaleFrames(stylePack.fx.impactFramesAt30 || 2, fps));
     const rgbDur = scaleFrames(4, fps);
@@ -879,9 +933,16 @@ export function generateEditTimeline({
       rng,
     );
 
+    const isMotionTransition = (t) =>
+      Boolean(
+        t &&
+          (t.startsWith("whip-") ||
+            t.startsWith("spin-") ||
+            t === "film-strip"),
+      );
     const hasWhip =
-      draft.transitionIn.type.startsWith("whip-") ||
-      Boolean(nextDraft && nextDraft.transitionIn.type.startsWith("whip-"));
+      isMotionTransition(draft.transitionIn.type) ||
+      Boolean(nextDraft && isMotionTransition(nextDraft.transitionIn.type));
     const shakeIntensity = draft.camera?.shake?.intensity ?? 0;
 
     let rotateDeg;
@@ -1038,12 +1099,12 @@ export function genEdit({
 
 function printUsage() {
   console.log(`Usage:
-  pnpm run gen:edit -- --slug <slug> --style <velocity-flow|hard-beat-impact|cinematic-typo|ae-flow-overdrive> [options]
+  pnpm run gen:edit -- --slug <slug> --style <velocity-flow|hard-beat-impact|cinematic-typo|ae-flow-overdrive|soft-glaze-flow|pop-spin-bounce> [options]
 
 Options:
   --slug <slug>         Edit slug under edits/<slug>/ (required)
-  --style <id>          Style pack: velocity-flow | hard-beat-impact | cinematic-typo | ae-flow-overdrive (required)
-  --aspect <preset>     Aspect preset: 9:16 | 16:9 | 4:3 | 1:1 (default: 9:16)
+  --style <id>          Style pack: velocity-flow | hard-beat-impact | cinematic-typo | ae-flow-overdrive | soft-glaze-flow | pop-spin-bounce (required)
+  --aspect <preset>     Aspect preset: 9:16 | 16:9 | 4:3 | 1:1 | 4:5 (default: 9:16)
   --fps <number>        Target FPS: 24 | 30 | 60 (default: beats.fps)
   --title "<text>"      Timeline title (default: slug)
   --no-text             Disable all auto-generated text overlays

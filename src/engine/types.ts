@@ -1,12 +1,14 @@
 export type SupportedFps = 24 | 30 | 60;
 
-export type AspectPreset = "9:16" | "16:9" | "4:3" | "1:1";
+export type AspectPreset = "9:16" | "16:9" | "4:3" | "1:1" | "4:5";
 
 export type StylePackId =
   | "velocity-flow"
   | "hard-beat-impact"
   | "cinematic-typo"
-  | "ae-flow-overdrive";
+  | "ae-flow-overdrive"
+  | "soft-glaze-flow"
+  | "pop-spin-bounce";
 
 export type ShotSize = "wide" | "medium" | "closeup" | "detail";
 
@@ -113,7 +115,11 @@ export type TransitionType =
   | "zoom-in"
   | "zoom-out"
   | "flash"
-  | "crossfade";
+  | "crossfade"
+  | "spin-cw"
+  | "spin-ccw"
+  | "film-strip"
+  | "focus-rack";
 
 export interface ShotTransition {
   type: TransitionType;
@@ -165,7 +171,9 @@ export type FxEventType =
   | "bloom-swell"
   | "flicker"
   | "time-warp-rgb"
-  | "time-slice";
+  | "time-slice"
+  | "desat-pulse"
+  | "split-curtain";
 
 export interface FxEvent {
   id: string;
@@ -259,6 +267,8 @@ export interface StylePackConfig {
     bloomSwellOnIntro?: boolean;
     timeWarpRgbOnLateDrop?: boolean;
     timeSliceOnDrop?: boolean;
+    desatPulseOnBeat?: boolean;
+    splitCurtainOnDrop?: boolean;
   };
   text: {
     defaultRoles: Array<TextOverlayItem["role"]>;

@@ -13,6 +13,7 @@ export const ASPECT_DIMENSIONS: Record<
   "16:9": { width: 1920, height: 1080 },
   "4:3": { width: 1440, height: 1080 },
   "1:1": { width: 1080, height: 1080 },
+  "4:5": { width: 1080, height: 1350 },
 };
 
 /**

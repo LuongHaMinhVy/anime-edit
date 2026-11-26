@@ -19,6 +19,7 @@ describe("timing and aspect utilities", () => {
       "16:9": { width: 1920, height: 1080 },
       "4:3": { width: 1440, height: 1080 },
       "1:1": { width: 1080, height: 1080 },
+      "4:5": { width: 1080, height: 1350 },
     });
   });
 
@@ -127,6 +128,12 @@ describe("safe areas", () => {
     expect(getSafeArea("16:9")).toEqual(wide);
     expect(getSafeArea("4:3")).toEqual(wide);
     expect(getSafeArea("1:1")).toEqual(wide);
+    expect(getSafeArea("4:5")).toEqual({
+      left: 0.06,
+      right: 0.94,
+      top: 0.08,
+      bottom: 0.88,
+    });
   });
 
   it("checks point containment within aspect safe area", () => {
@@ -148,11 +155,13 @@ describe("safe areas", () => {
 });
 
 describe("style packs", () => {
-  it("registers all 4 style packs and resolves them via getStylePack", () => {
+  it("registers all 6 style packs and resolves them via getStylePack", () => {
     expect(Object.keys(STYLE_PACKS).sort()).toEqual([
       "ae-flow-overdrive",
       "cinematic-typo",
       "hard-beat-impact",
+      "pop-spin-bounce",
+      "soft-glaze-flow",
       "velocity-flow",
     ]);
 
@@ -160,6 +169,8 @@ describe("style packs", () => {
     expect(getStylePack("hard-beat-impact")).toBe(STYLE_PACKS["hard-beat-impact"]);
     expect(getStylePack("cinematic-typo")).toBe(STYLE_PACKS["cinematic-typo"]);
     expect(getStylePack("ae-flow-overdrive")).toBe(STYLE_PACKS["ae-flow-overdrive"]);
+    expect(getStylePack("soft-glaze-flow")).toBe(STYLE_PACKS["soft-glaze-flow"]);
+    expect(getStylePack("pop-spin-bounce")).toBe(STYLE_PACKS["pop-spin-bounce"]);
   });
 
   it("throws an explicit error for unknown style pack ids", () => {
@@ -247,5 +258,25 @@ describe("style packs", () => {
     expect(style.fx.timeSliceOnDrop).toBe(true);
     expect(style.text.noAutoText).toBe(true);
     expect(style.beatSyncToleranceFramesAt30).toBe(2);
+  });
+
+  it("configures soft-glaze-flow (ref2) and pop-spin-bounce (ref3) with their signature transitions and FX", () => {
+    const glaze = getStylePack("soft-glaze-flow");
+    expect(glaze.defaultFps).toBe(60);
+    expect(glaze.transitions.map((t) => t.type)).toEqual(
+      expect.arrayContaining(["film-strip", "focus-rack", "crossfade"]),
+    );
+    expect(glaze.fx.desatPulseOnBeat).toBe(true);
+    expect(glaze.fx.splitCurtainOnDrop).toBe(true);
+    expect(glaze.fx.flashOnDrop).toBe(false);
+    expect(glaze.text.noAutoText).toBe(true);
+
+    const pop = getStylePack("pop-spin-bounce");
+    expect(pop.defaultFps).toBe(30);
+    expect(pop.transitions.map((t) => t.type)).toEqual(
+      expect.arrayContaining(["spin-cw", "spin-ccw", "zoom-in", "zoom-out"]),
+    );
+    expect(pop.camera.rotateRangeDeg).toBeDefined();
+    expect(pop.grade.saturation).toBeGreaterThanOrEqual(1.2);
   });
 });

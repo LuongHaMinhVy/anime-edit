@@ -86,6 +86,16 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={createDefaultTimeline("1:1") as unknown as Record<string, unknown>}
         calculateMetadata={resolveMetadata("1:1") as unknown as never}
       />
+      <Composition
+        id="AnimeEditPortrait"
+        component={AnimeEdit as unknown as React.FC<Record<string, unknown>>}
+        durationInFrames={90}
+        fps={30}
+        width={1080}
+        height={1350}
+        defaultProps={createDefaultTimeline("4:5") as unknown as Record<string, unknown>}
+        calculateMetadata={resolveMetadata("4:5") as unknown as never}
+      />
     </>
   );
 };

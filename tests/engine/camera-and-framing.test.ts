@@ -191,4 +191,52 @@ describe("BeatCameraRig sampleBeatCamera", () => {
     expect(incoming.translateX).toBeGreaterThan(200);
     expect(incoming.scale).toBeGreaterThan(1.2);
   });
+
+  it("supports ref2/ref3 transitions: spin-cw, film-strip, and focus-rack with safe overscan", () => {
+    const spinTail = sampleBeatCamera({
+      localFrame: 29,
+      durationFrames: 30,
+      fps: 30,
+      seed: 4,
+      width: 1080,
+      transitionIn: { type: "hard-cut", durationFrames: 0 },
+      nextTransition: { type: "spin-cw", durationFrames: 8 },
+    });
+    expect(spinTail.rotateDeg).toBeGreaterThan(40);
+    expect(spinTail.scale).toBeGreaterThan(1.3);
+    expect(spinTail.opacity).toBe(1);
+
+    const spinIn = sampleBeatCamera({
+      localFrame: 0,
+      durationFrames: 24,
+      fps: 30,
+      seed: 4,
+      width: 1080,
+      transitionIn: { type: "spin-cw", durationFrames: 8 },
+    });
+    expect(spinIn.rotateDeg).toBeLessThan(-40);
+    expect(spinIn.scale).toBeGreaterThan(1.35);
+
+    const filmIn = sampleBeatCamera({
+      localFrame: 0,
+      durationFrames: 24,
+      fps: 30,
+      seed: 4,
+      width: 1080,
+      transitionIn: { type: "film-strip", durationFrames: 5 },
+    });
+    expect(filmIn.filmStripPos).toBeCloseTo(0.5, 2);
+    expect(filmIn.blurX).toBeGreaterThan(15);
+
+    const focusIn = sampleBeatCamera({
+      localFrame: 0,
+      durationFrames: 24,
+      fps: 30,
+      seed: 4,
+      width: 1080,
+      transitionIn: { type: "focus-rack", durationFrames: 5 },
+    });
+    expect(focusIn.blurPx).toBeGreaterThan(10);
+    expect(focusIn.brightnessBoost).toBeGreaterThan(1.1);
+  });
 });
