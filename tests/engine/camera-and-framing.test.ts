@@ -1,0 +1,117 @@
+import { describe, expect, it } from "vitest";
+import { sampleBeatCamera } from "../../src/engine/BeatCameraRig.tsx";
+import { computeFocalTransform } from "../../src/engine/FocalCrop.tsx";
+
+describe("FocalCrop computeFocalTransform", () => {
+  it("increases scale and shifts upward when cropBottomPct removes bottom subtitles", () => {
+    const clean = computeFocalTransform({
+      focalX: 0.5,
+      focalY: 0.4,
+      scale: 1.0,
+      cropBottomPct: 0,
+      progress: 0.5,
+    });
+    const cropped = computeFocalTransform({
+      focalX: 0.5,
+      focalY: 0.4,
+      scale: 1.0,
+      cropBottomPct: 0.15,
+      progress: 0.5,
+    });
+
+    expect(cropped.effectiveScale).toBeGreaterThanOrEqual(1.15);
+    expect(cropped.effectiveScale).toBeGreaterThan(clean.effectiveScale);
+    expect(cropped.translateYPct).toBeLessThan(0);
+    expect(cropped.objectPosition).toBe("50.00% 34.00%");
+  });
+
+  it("interpolates zoom, pan, and rotation across progress", () => {
+    const start = computeFocalTransform({
+      focalX: 0.3,
+      focalY: 0.25,
+      scale: 1.2,
+      zoom: [1, 1.1],
+      panX: [-4, 4],
+      panY: [2, -2],
+      rotateDeg: [-2, 2],
+      progress: 0,
+    });
+    const end = computeFocalTransform({
+      focalX: 0.3,
+      focalY: 0.25,
+      scale: 1.2,
+      zoom: [1, 1.1],
+      panX: [-4, 4],
+      panY: [2, -2],
+      rotateDeg: [-2, 2],
+      progress: 1,
+    });
+
+    expect(start.effectiveScale).toBeCloseTo(1.2, 4);
+    expect(end.effectiveScale).toBeCloseTo(1.32, 4);
+    expect(start.translateXPct).toBe(-4);
+    expect(end.translateXPct).toBe(4);
+    expect(start.rotateDeg).toBe(-2);
+    expect(end.rotateDeg).toBe(2);
+  });
+});
+
+describe("BeatCameraRig sampleBeatCamera", () => {
+  it("produces deterministic camera shake that decays to zero after decayFrames", () => {
+    const base = {
+      durationFrames: 30,
+      fps: 30 as const,
+      seed: 1337,
+      width: 1080,
+      camera: { shake: { intensity: 18, decayFrames: 8, axis: "xy" as const } },
+      transitionIn: { type: "hard-cut" as const, durationFrames: 0 },
+    };
+
+    const f1a = sampleBeatCamera({ ...base, localFrame: 1 });
+    const f1b = sampleBeatCamera({ ...base, localFrame: 1 });
+    const f8 = sampleBeatCamera({ ...base, localFrame: 8 });
+
+    expect(f1a).toEqual(f1b);
+    expect(Math.hypot(f1a.translateX, f1a.translateY)).toBeGreaterThan(0);
+    expect(f8.translateX).toBe(0);
+    expect(f8.translateY).toBe(0);
+    expect(f8.rotateDeg).toBe(0);
+  });
+
+  it("applies horizontal displacement and motion blur for whip-left and settles cleanly", () => {
+    const base = {
+      durationFrames: 30,
+      fps: 30 as const,
+      seed: 7,
+      width: 1080,
+      transitionIn: { type: "whip-left" as const, durationFrames: 6 },
+    };
+
+    const start = sampleBeatCamera({ ...base, localFrame: 0 });
+    const mid = sampleBeatCamera({ ...base, localFrame: 2 });
+    const settled = sampleBeatCamera({ ...base, localFrame: 6 });
+
+    expect(start.translateX).toBeGreaterThan(200);
+    expect(mid.blurPx).toBeGreaterThan(0);
+    expect(settled.translateX).toBe(0);
+    expect(settled.blurPx).toBe(0);
+  });
+
+  it("settles zoom-in and punchOnStart back to scale 1 after transition/punch decay", () => {
+    const base = {
+      durationFrames: 30,
+      fps: 30 as const,
+      seed: 9,
+      width: 1080,
+      camera: { punchOnStart: 0.1 },
+      transitionIn: { type: "zoom-in" as const, durationFrames: 6 },
+    };
+
+    const start = sampleBeatCamera({ ...base, localFrame: 0 });
+    const settled = sampleBeatCamera({ ...base, localFrame: 10 });
+
+    expect(start.scale).not.toBe(1);
+    expect(settled.scale).toBe(1);
+    expect(settled.blurPx).toBe(0);
+  });
+});
