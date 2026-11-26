@@ -14,7 +14,8 @@
     "gen:edit": "node scripts/gen-edit.mjs",
     "prep:clips": "node scripts/prep-clips.mjs",
     "lint:edit": "node scripts/lint-edit.mjs",
-    "analyze:ref": "node scripts/analyze-ref.mjs"
+    "analyze:ref": "node scripts/analyze-ref.mjs",
+    "analyze:aep": "node scripts/analyze-aep.mjs"
   },
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "^2.79.0",

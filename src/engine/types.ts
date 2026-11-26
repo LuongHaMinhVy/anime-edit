@@ -9,6 +9,7 @@ export type StylePackId =
 
 export type EasingName =
   | "linear"
+  | "expoIn"
   | "expoOut"
   | "expoInOut"
   | "backOut"
@@ -84,8 +85,11 @@ export interface ColorGradeTokens {
   glow?: number;
   glowIntensity?: number;
   glowRadius?: number;
+  glowThreshold?: number;
   shadowCrush?: number;
+  blackCrushOffset?: number;
   sharpen?: number;
+  unsharpRadius?: number;
   shadowTintColor?: string;
   shadowTintOpacity?: number;
   tintColor?: string;
@@ -151,7 +155,10 @@ export type FxEventType =
   | "glitch-slice"
   | "overlay-video"
   | "shutter-wipe"
-  | "bloom-swell";
+  | "bloom-swell"
+  | "flicker"
+  | "time-warp-rgb"
+  | "time-slice";
 
 export interface FxEvent {
   id: string;

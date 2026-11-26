@@ -10,6 +10,11 @@ import { BeatCameraRig, sampleBeatCamera } from "../engine/BeatCameraRig.tsx";
 import { FocalCrop } from "../engine/FocalCrop.tsx";
 import { AnimeCCSvgDefs } from "../engine/fx/AnimeCCFilter.tsx";
 import { FxStack } from "../engine/fx/FxStack.tsx";
+import {
+  computeTimeSliceBands,
+  type TimeSliceOrientation,
+} from "../engine/fx/TimeSliceFX.tsx";
+import { resolveTimeWarpRgbParams } from "../engine/fx/TimeWarpRgbFX.tsx";
 import { TextOverlayLayer } from "../engine/text/TextOverlayLayer.tsx";
 import { applyEasing } from "../engine/timing.ts";
 import type {
@@ -55,17 +60,125 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
   );
   const activeShot: EditShot | null =
     activeIndex >= 0 ? sortedShots[activeIndex] : null;
-  const prevShot: EditShot | null =
-    activeIndex > 0 ? sortedShots[activeIndex - 1] : null;
 
-  const isInOverlapTransition = Boolean(
-    activeShot &&
-      prevShot &&
-      prevShot.endFrame === activeShot.startFrame &&
-      activeShot.transitionIn.type !== "hard-cut" &&
-      activeShot.transitionIn.durationFrames > 0 &&
-      frame - activeShot.startFrame < activeShot.transitionIn.durationFrames,
-  );
+  const renderShotStackAtFrame = (
+    rawSampleFrame: number,
+    keyPrefix: string,
+    isTemporalSample: boolean,
+  ): React.ReactNode => {
+    const sampleFrame = Math.max(
+      0,
+      Math.min(meta.durationFrames - 1, Math.round(rawSampleFrame)),
+    );
+    let idx = sortedShots.findIndex(
+      (s) => sampleFrame >= s.startFrame && sampleFrame < s.endFrame,
+    );
+    let effectiveFrame = sampleFrame;
+    if (idx < 0 && isTemporalSample && activeIndex >= 0) {
+      // Never drop a temporal RGB/TimeSlice channel to black when stepping into an outro gap
+      idx = activeIndex;
+      effectiveFrame = frame;
+    }
+    const shot: EditShot | null = idx >= 0 ? sortedShots[idx] : null;
+    const prev: EditShot | null = idx > 0 ? sortedShots[idx - 1] : null;
+    const next: EditShot | null =
+      idx >= 0 && idx + 1 < sortedShots.length ? sortedShots[idx + 1] : null;
+
+    if (!shot) {
+      return null;
+    }
+
+    const nextContiguousTransition =
+      next && next.startFrame === shot.endFrame ? next.transitionIn : undefined;
+
+    // Only keep prevShot underneath for transparent crossfades; whip/zoom use opaque S_BlurMoCurves handoff
+    const inOverlap = Boolean(
+      prev &&
+        prev.endFrame === shot.startFrame &&
+        shot.transitionIn.type === "crossfade" &&
+        shot.transitionIn.durationFrames > 0 &&
+        effectiveFrame - shot.startFrame < shot.transitionIn.durationFrames,
+    );
+
+    return (
+      <>
+        {inOverlap && prev ? (
+          <Sequence
+            key={`${keyPrefix}-out-${prev.id}`}
+            from={isTemporalSample ? frame : prev.startFrame}
+            durationInFrames={
+              isTemporalSample
+                ? 1
+                : prev.endFrame -
+                  prev.startFrame +
+                  shot.transitionIn.durationFrames
+            }
+          >
+            <BeatCameraRig
+              zIndex={1}
+              filterKey={`${keyPrefix}-out-${prev.id}-${effectiveFrame}`}
+              sample={sampleBeatCamera({
+                localFrame: effectiveFrame - prev.startFrame,
+                durationFrames: prev.endFrame - prev.startFrame,
+                fps: meta.fps,
+                seed: shotSeed(meta.seed, prev.id),
+                width: meta.width,
+                camera: prev.camera,
+                transitionIn: prev.transitionIn,
+                outgoingTransition: shot.transitionIn,
+                outgoingLocalFrame: effectiveFrame - shot.startFrame,
+              })}
+            >
+              <FocalCrop
+                shot={prev}
+                localFrame={effectiveFrame - prev.startFrame}
+                durationFrames={prev.endFrame - prev.startFrame}
+                viewportWidth={meta.width}
+                viewportHeight={meta.height}
+                explicitClipFrame={
+                  isTemporalSample ? effectiveFrame - prev.startFrame : undefined
+                }
+              />
+            </BeatCameraRig>
+          </Sequence>
+        ) : null}
+
+        <Sequence
+          key={`${keyPrefix}-in-${shot.id}`}
+          from={isTemporalSample ? frame : shot.startFrame}
+          durationInFrames={
+            isTemporalSample ? 1 : shot.endFrame - shot.startFrame
+          }
+        >
+          <BeatCameraRig
+            zIndex={2}
+            filterKey={`${keyPrefix}-in-${shot.id}-${effectiveFrame}`}
+            sample={sampleBeatCamera({
+              localFrame: effectiveFrame - shot.startFrame,
+              durationFrames: shot.endFrame - shot.startFrame,
+              fps: meta.fps,
+              seed: shotSeed(meta.seed, shot.id),
+              width: meta.width,
+              camera: shot.camera,
+              transitionIn: shot.transitionIn,
+              nextTransition: nextContiguousTransition,
+            })}
+          >
+            <FocalCrop
+              shot={shot}
+              localFrame={effectiveFrame - shot.startFrame}
+              durationFrames={shot.endFrame - shot.startFrame}
+              viewportWidth={meta.width}
+              viewportHeight={meta.height}
+              explicitClipFrame={
+                isTemporalSample ? effectiveFrame - shot.startFrame : undefined
+              }
+            />
+          </BeatCameraRig>
+        </Sequence>
+      </>
+    );
+  };
 
   // Include implicit flash FX for shots whose transitionIn.type === "flash"
   const transitionFlashEvents: FxEvent[] = sortedShots
@@ -82,7 +195,7 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
 
   const combinedFxTrack = [...(fxTrack ?? []), ...transitionFlashEvents];
 
-  // Full-frame SVG RGB chromatic aberration when any active rgb-split event requests it
+  // Legacy spatial full-frame RGB split (when not superseded by time-warp-rgb)
   const activeChroma = combinedFxTrack
     .filter(
       (ev) =>
@@ -112,92 +225,122 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
       },
       { x: 0, y: 0 },
     );
-  const hasFullChroma = activeChroma.x > 0.3 || activeChroma.y > 0.3;
-  const chromaFilterId = `chroma-split-${frame}`;
 
-  const activeGrayscale = activeShot?.gradeOverride?.grayscale ?? 0;
-  const activeGlow = Math.min(
-    1,
-    Math.max(0, activeShot?.gradeOverride?.glow ?? stylePack.grade.glow ?? 0),
+  // Active S_TimeWarpRGB event (temporal RGB channel offset + optional BCC4Prism)
+  const activeTimeWarpEvent = combinedFxTrack.find(
+    (ev) =>
+      ev.type === "time-warp-rgb" &&
+      frame >= ev.startFrame &&
+      frame < ev.endFrame,
   );
-  const activeShadowCrush = Math.min(
-    0.7,
-    Math.max(0, activeShot?.gradeOverride?.shadowCrush ?? stylePack.grade.shadowCrush ?? 0),
-  );
-  const hasOpticalCC = activeGlow > 0.02 || activeShadowCrush > 0.02;
-  const glowFilterId = `deep-glow-${frame}`;
-  const shotLayerFilters = [
-    ...(hasOpticalCC ? [`url(#${glowFilterId})`] : []),
-    ...(hasFullChroma ? [`url(#${chromaFilterId})`] : []),
-    ...(activeGrayscale > 0
-      ? [`grayscale(${Math.min(1, activeGrayscale).toFixed(2)})`]
-      : []),
-  ];
+  const timeWarp = activeTimeWarpEvent
+    ? resolveTimeWarpRgbParams(
+        activeTimeWarpEvent.params,
+        frame - activeTimeWarpEvent.startFrame,
+        Math.max(1, activeTimeWarpEvent.endFrame - activeTimeWarpEvent.startFrame),
+      )
+    : null;
+  const hasTimeWarpRgb = Boolean(timeWarp?.active && activeShot);
 
-  const gammaExp = (1 + activeShadowCrush * 0.72).toFixed(3);
-  const ccAmp = (1 + activeShadowCrush * 0.14).toFixed(3);
+  // Active S_TimeSlice event (temporal split-screen bands)
+  const activeTimeSliceEvent = combinedFxTrack.find(
+    (ev) =>
+      ev.type === "time-slice" &&
+      frame >= ev.startFrame &&
+      frame < ev.endFrame,
+  );
+  const timeSliceBands = activeTimeSliceEvent
+    ? computeTimeSliceBands(
+        (activeTimeSliceEvent.params?.orientation === "vertical"
+          ? "vertical"
+          : "horizontal") as TimeSliceOrientation,
+        typeof activeTimeSliceEvent.params?.slices === "number"
+          ? activeTimeSliceEvent.params.slices
+          : 2,
+        typeof activeTimeSliceEvent.params?.spatialShiftPx === "number"
+          ? activeTimeSliceEvent.params.spatialShiftPx
+          : 14,
+        typeof activeTimeSliceEvent.params?.frameOffset === "number"
+          ? activeTimeSliceEvent.params.frameOffset
+          : -3,
+        typeof activeTimeSliceEvent.params?.phase === "number"
+          ? activeTimeSliceEvent.params.phase
+          : 0,
+      ).filter((b) => b.isDisplaced)
+    : [];
+
+  // Unified optical Anime CC grade (Unsharp Mask -> Shadow Crush -> Grayscale -> Deep Glow -> optional spatial chroma)
+  const mergedGrade: ColorGradeTokens = {
+    ...stylePack.grade,
+    ...(activeShot?.gradeOverride ?? {}),
+  };
+  const hasOpticalCC =
+    (mergedGrade.sharpen ?? 0) > 0.01 ||
+    (mergedGrade.shadowCrush ?? 0) > 0.01 ||
+    (mergedGrade.grayscale ?? 0) > 0.01 ||
+    (mergedGrade.glow ?? mergedGrade.glowIntensity ?? 0) > 0.02 ||
+    (!hasTimeWarpRgb && (activeChroma.x > 0.3 || activeChroma.y > 0.3));
+
+  const ccFilterId = `anime-cc-${frame}`;
+  const twRedId = `tw-r-${frame}`;
+  const twGreenId = `tw-g-${frame}`;
+  const twBlueId = `tw-b-${frame}`;
+
+  const renderVideoComposite = (
+    sampleFrame: number,
+    prefix: string,
+    isTemporalBase: boolean,
+  ): React.ReactNode => {
+    if (!hasTimeWarpRgb || !timeWarp) {
+      return renderShotStackAtFrame(sampleFrame, prefix, isTemporalBase);
+    }
+    return (
+      <AbsoluteFill
+        style={{ backgroundColor: "#000000", isolation: "isolate" }}
+      >
+        <AbsoluteFill style={{ filter: `url(#${twGreenId})` }}>
+          {renderShotStackAtFrame(sampleFrame, `${prefix}-g`, isTemporalBase)}
+        </AbsoluteFill>
+        <AbsoluteFill
+          style={{
+            filter: `url(#${twRedId})`,
+            mixBlendMode: "screen",
+          }}
+        >
+          {renderShotStackAtFrame(
+            sampleFrame + timeWarp.redOffsetFrames,
+            `${prefix}-r`,
+            true,
+          )}
+        </AbsoluteFill>
+        <AbsoluteFill
+          style={{
+            filter: `url(#${twBlueId})`,
+            mixBlendMode: "screen",
+          }}
+        >
+          {renderShotStackAtFrame(
+            sampleFrame + timeWarp.blueOffsetFrames,
+            `${prefix}-b`,
+            true,
+          )}
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  };
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000", overflow: "hidden" }}>
       {hasOpticalCC ? (
-        <svg
-          width="0"
-          height="0"
-          style={{ position: "absolute", pointerEvents: "none" }}
-        >
-          <defs>
-            <filter
-              id={glowFilterId}
-              x="-12%"
-              y="-12%"
-              width="124%"
-              height="124%"
-              colorInterpolationFilters="sRGB"
-            >
-              {/* Glossy S-curve shadow crush so washed-out anime blacks turn deep ink */}
-              <feComponentTransfer in="SourceGraphic" result="graded">
-                <feFuncR type="gamma" amplitude={ccAmp} exponent={gammaExp} offset="0" />
-                <feFuncG type="gamma" amplitude={ccAmp} exponent={gammaExp} offset="0" />
-                <feFuncB type="gamma" amplitude={ccAmp} exponent={gammaExp} offset="0" />
-              </feComponentTransfer>
-              {activeGlow > 0.02 ? (
-                <>
-                  {/* Extract luminous highlights for optical Deep Glow */}
-                  <feComponentTransfer in="graded" result="highlights">
-                    <feFuncR
-                      type="linear"
-                      slope={(1.35 + activeGlow * 0.5).toFixed(2)}
-                      intercept={(-0.44).toFixed(2)}
-                    />
-                    <feFuncG
-                      type="linear"
-                      slope={(1.35 + activeGlow * 0.5).toFixed(2)}
-                      intercept={(-0.44).toFixed(2)}
-                    />
-                    <feFuncB
-                      type="linear"
-                      slope={(1.35 + activeGlow * 0.5).toFixed(2)}
-                      intercept={(-0.44).toFixed(2)}
-                    />
-                  </feComponentTransfer>
-                  <feGaussianBlur
-                    in="highlights"
-                    stdDeviation={(10 + activeGlow * 14).toFixed(1)}
-                    result="softHalo"
-                  />
-                  <feComponentTransfer in="softHalo" result="scaledHalo">
-                    <feFuncR type="linear" slope={(0.35 + activeGlow * 0.55).toFixed(2)} />
-                    <feFuncG type="linear" slope={(0.32 + activeGlow * 0.5).toFixed(2)} />
-                    <feFuncB type="linear" slope={(0.38 + activeGlow * 0.58).toFixed(2)} />
-                  </feComponentTransfer>
-                  <feBlend in="graded" in2="scaledHalo" mode="screen" />
-                </>
-              ) : null}
-            </filter>
-          </defs>
-        </svg>
+        <AnimeCCSvgDefs
+          filterId={ccFilterId}
+          grade={mergedGrade}
+          chromaX={hasTimeWarpRgb ? 0 : activeChroma.x}
+          chromaY={hasTimeWarpRgb ? 0 : activeChroma.y}
+        />
       ) : null}
-      {hasFullChroma ? (
+
+      {hasTimeWarpRgb && timeWarp ? (
         <svg
           width="0"
           height="0"
@@ -205,45 +348,57 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
         >
           <defs>
             <filter
-              id={chromaFilterId}
-              x="-10%"
-              y="-10%"
-              width="120%"
-              height="120%"
+              id={twRedId}
+              x="-6%"
+              y="-6%"
+              width="112%"
+              height="112%"
               colorInterpolationFilters="sRGB"
             >
               <feColorMatrix
                 in="SourceGraphic"
                 type="matrix"
                 values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
-                result="rChan"
+                result="rOnly"
               />
-              <feOffset
-                in="rChan"
-                dx={activeChroma.x.toFixed(2)}
-                dy={activeChroma.y.toFixed(2)}
-                result="rShift"
-              />
+              {Math.abs(timeWarp.prismPx) > 0.1 ||
+              Math.abs(timeWarp.prismYPx) > 0.1 ? (
+                <feOffset
+                  in="rOnly"
+                  dx={timeWarp.prismPx.toFixed(2)}
+                  dy={timeWarp.prismYPx.toFixed(2)}
+                />
+              ) : null}
+            </filter>
+            <filter id={twGreenId} colorInterpolationFilters="sRGB">
               <feColorMatrix
                 in="SourceGraphic"
                 type="matrix"
                 values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
-                result="gChan"
               />
+            </filter>
+            <filter
+              id={twBlueId}
+              x="-6%"
+              y="-6%"
+              width="112%"
+              height="112%"
+              colorInterpolationFilters="sRGB"
+            >
               <feColorMatrix
                 in="SourceGraphic"
                 type="matrix"
                 values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
-                result="bChan"
+                result="bOnly"
               />
-              <feOffset
-                in="bChan"
-                dx={(-activeChroma.x).toFixed(2)}
-                dy={(-activeChroma.y).toFixed(2)}
-                result="bShift"
-              />
-              <feBlend in="rShift" in2="gChan" mode="screen" result="rg" />
-              <feBlend in="rg" in2="bShift" mode="screen" />
+              {Math.abs(timeWarp.prismPx) > 0.1 ||
+              Math.abs(timeWarp.prismYPx) > 0.1 ? (
+                <feOffset
+                  in="bOnly"
+                  dx={(-timeWarp.prismPx).toFixed(2)}
+                  dy={(-timeWarp.prismYPx).toFixed(2)}
+                />
+              ) : null}
             </filter>
           </defs>
         </svg>
@@ -263,78 +418,38 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
         </Sequence>
       ))}
 
-      {/* Layers 2 & 3: Video Shot Stack + BeatCameraRig */}
+      {/* Layers 2 & 3: Video Shot Stack + BeatCameraRig + TimeWarpRGB + TimeSlice + Optical CC */}
       <AbsoluteFill
         style={{
           zIndex: 10,
-          filter: shotLayerFilters.length > 0 ? shotLayerFilters.join(" ") : undefined,
+          filter: hasOpticalCC ? `url(#${ccFilterId})` : undefined,
         }}
       >
-        {isInOverlapTransition && prevShot && activeShot ? (
-          <Sequence
-            key={`out-${prevShot.id}`}
-            from={prevShot.startFrame}
-            durationInFrames={
-              prevShot.endFrame -
-              prevShot.startFrame +
-              activeShot.transitionIn.durationFrames
-            }
-          >
-            <BeatCameraRig
-              zIndex={1}
-              filterKey={`out-${prevShot.id}-${frame}`}
-              sample={sampleBeatCamera({
-                localFrame: frame - prevShot.startFrame,
-                durationFrames: prevShot.endFrame - prevShot.startFrame,
-                fps: meta.fps,
-                seed: shotSeed(meta.seed, prevShot.id),
-                width: meta.width,
-                camera: prevShot.camera,
-                transitionIn: prevShot.transitionIn,
-                outgoingTransition: activeShot.transitionIn,
-                outgoingLocalFrame: frame - activeShot.startFrame,
-              })}
-            >
-              <FocalCrop
-                shot={prevShot}
-                localFrame={frame - prevShot.startFrame}
-                durationFrames={prevShot.endFrame - prevShot.startFrame}
-                viewportWidth={meta.width}
-                viewportHeight={meta.height}
-              />
-            </BeatCameraRig>
-          </Sequence>
-        ) : null}
+        {renderVideoComposite(frame, "main", false)}
 
-        {activeShot ? (
-          <Sequence
-            key={activeShot.id}
-            from={activeShot.startFrame}
-            durationInFrames={activeShot.endFrame - activeShot.startFrame}
+        {timeSliceBands.map((band) => (
+          <AbsoluteFill
+            key={`ts-${band.index}`}
+            style={{
+              zIndex: 4,
+              clipPath: band.clipPath,
+              overflow: "hidden",
+            }}
           >
-            <BeatCameraRig
-              zIndex={2}
-              filterKey={`in-${activeShot.id}-${frame}`}
-              sample={sampleBeatCamera({
-                localFrame: frame - activeShot.startFrame,
-                durationFrames: activeShot.endFrame - activeShot.startFrame,
-                fps: meta.fps,
-                seed: shotSeed(meta.seed, activeShot.id),
-                width: meta.width,
-                camera: activeShot.camera,
-                transitionIn: activeShot.transitionIn,
-              })}
+            <AbsoluteFill
+              style={{
+                transformOrigin: "50% 50%",
+                transform: `translate3d(${band.offsetXPx.toFixed(1)}px, ${band.offsetYPx.toFixed(1)}px, 0) scale(1.045)`,
+              }}
             >
-              <FocalCrop
-                shot={activeShot}
-                localFrame={frame - activeShot.startFrame}
-                durationFrames={activeShot.endFrame - activeShot.startFrame}
-                viewportWidth={meta.width}
-                viewportHeight={meta.height}
-              />
-            </BeatCameraRig>
-          </Sequence>
-        ) : null}
+              {renderVideoComposite(
+                frame + band.frameOffset,
+                `ts-${band.index}`,
+                true,
+              )}
+            </AbsoluteFill>
+          </AbsoluteFill>
+        ))}
       </AbsoluteFill>
 
       {/* Layer 4: FX & Color Grade */}

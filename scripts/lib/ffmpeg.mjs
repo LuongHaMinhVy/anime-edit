@@ -145,10 +145,11 @@ export function probeMedia(filePath, ffprobeBin = "ffprobe") {
  */
 export function runFfmpeg(args, opts = {}) {
   const ffmpegBin = opts.ffmpegBin ?? "ffmpeg";
-  const stdio = opts.stdio ?? "pipe";
+  const stdio = opts.stdio ?? ["ignore", "pipe", "pipe"];
+  const safeArgs = args.includes("-nostdin") ? args : ["-nostdin", ...args];
 
   try {
-    const out = execFileSync(ffmpegBin, args, {
+    const out = execFileSync(ffmpegBin, safeArgs, {
       stdio,
       maxBuffer: MAX_STDIO_BUFFER,
     });
@@ -156,7 +157,7 @@ export function runFfmpeg(args, opts = {}) {
   } catch (err) {
     const detail = extractStderr(err);
     throw new Error(
-      `FFmpeg execution failed (${ffmpegBin} ${args.join(" ")}): ${detail}`,
+      `FFmpeg execution failed (${ffmpegBin} ${safeArgs.join(" ")}): ${detail}`,
     );
   }
 }

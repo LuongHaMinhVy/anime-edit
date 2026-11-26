@@ -10,6 +10,11 @@ export interface SampleBeatCameraInput {
   width: number;
   camera?: EditShot["camera"];
   transitionIn: ShotTransition;
+  /**
+   * Transition type of the immediately following contiguous shot so this shot's
+   * final frames accelerate smoothly into the cut (S_BlurMoCurves expoIn tail).
+   */
+  nextTransition?: ShotTransition;
   outgoingTransition?: ShotTransition;
   outgoingLocalFrame?: number;
 }
@@ -30,14 +35,25 @@ function hashSeed(baseSeed: number, frame: number): number {
 }
 
 /**
- * Deterministic camera & transition sampler for beat-synced anime edits:
- * zoom-punch spring decay, damped seeded camera shake, whip-pan with motion blur,
- * zoom-in/zoom-out, and crossfade transitions.
+ * Deterministic S_BlurMoCurves-style camera & transition sampler for beat-synced anime edits:
+ * - Opaque elastic whip-pan and zoom-punch curves (expoIn pre-cut acceleration -> expoOut snap-in)
+ * - Damped seeded camera shake
+ * - Overscan-safe scale boosting so zero black edges ever appear
+ * - Crossfade opacity only for explicit crossfade transitions
  */
 export function sampleBeatCamera(
   input: SampleBeatCameraInput,
 ): BeatCameraSample {
-  const { localFrame, fps, seed, width, camera, transitionIn } = input;
+  const {
+    localFrame,
+    durationFrames,
+    fps,
+    seed,
+    width,
+    camera,
+    transitionIn,
+    nextTransition,
+  } = input;
   let translateX = 0;
   let translateY = 0;
   let scale = 1;
@@ -49,11 +65,11 @@ export function sampleBeatCamera(
 
   // 1. Beat zoom-punch on shot entrance (never dips below 1.0 to protect overscan)
   const punch = camera?.punchOnStart ?? 0;
-  const punchDuration = scaleFrames(8, fps);
+  const punchDuration = scaleFrames(7, fps);
   if (punch > 0 && localFrame >= 0 && localFrame < punchDuration) {
     const t = localFrame / Math.max(1, punchDuration);
-    const decay = Math.exp(-5.2 * t);
-    const rebound = Math.cos(t * Math.PI * 1.25);
+    const decay = Math.exp(-5.0 * t);
+    const rebound = Math.cos(t * Math.PI * 1.15);
     scale *= 1 + punch * decay * Math.max(0, rebound);
   }
 
@@ -67,7 +83,7 @@ export function sampleBeatCamera(
     localFrame < shake.decayFrames
   ) {
     const progress = localFrame / Math.max(1, shake.decayFrames);
-    const envelope = Math.pow(Math.max(0, 1 - progress), 1.65);
+    const envelope = Math.pow(Math.max(0, 1 - progress), 1.55);
     const scaledPx = shake.intensity * (width / 1080) * envelope;
     const rng = seededRandom(hashSeed(seed, localFrame));
     const axis = shake.axis ?? "xy";
@@ -84,11 +100,11 @@ export function sampleBeatCamera(
     if (axis === "rot") {
       rotateDeg += rr * Math.min(4.5, (shake.intensity / 18) * 2.5) * envelope;
     } else if (axis === "xy") {
-      rotateDeg += rr * Math.min(2.0, (shake.intensity / 24) * 1.2) * envelope;
+      rotateDeg += rr * Math.min(2.2, (shake.intensity / 22) * 1.3) * envelope;
     }
   }
 
-  // 3. Incoming transition
+  // 3. Incoming S_BlurMoCurves snap-in (opaque hard handoff for whip/zoom, smooth opacity only for crossfade)
   const inDur = transitionIn.durationFrames;
   if (
     transitionIn.type !== "hard-cut" &&
@@ -98,46 +114,99 @@ export function sampleBeatCamera(
   ) {
     const p = localFrame / inDur;
     const eased = applyEasing(p, "whipSnap");
-    const blurEnvelope = Math.sin(p * Math.PI) * 0.5 + (1 - eased) * 0.5;
+    const zoomEased = applyEasing(p, "expoOut");
+    const inv = 1 - eased;
     const whipDist = width * 0.42;
 
     if (transitionIn.type === "whip-left") {
-      translateX += lerp(whipDist * 0.68, 0, eased);
-      blurPx = Math.max(blurPx, blurEnvelope * 18);
-      blurX = Math.max(blurX, blurEnvelope * 42);
-      blurY = Math.max(blurY, blurEnvelope * 2.0);
-      scale *= lerp(1.14, 1, eased);
-      opacity *= applyEasing(Math.min(1, p * 1.65), "cubicOut");
+      translateX += lerp(whipDist * 0.56, 0, eased);
+      rotateDeg += lerp(-2.4, 0, eased);
+      blurPx = Math.max(blurPx, inv * 22);
+      blurX = Math.max(blurX, inv * 46);
+      blurY = Math.max(blurY, inv * 1.5);
+      scale *= lerp(1.32, 1, eased);
     } else if (transitionIn.type === "whip-right") {
-      translateX += lerp(-whipDist * 0.68, 0, eased);
-      blurPx = Math.max(blurPx, blurEnvelope * 18);
-      blurX = Math.max(blurX, blurEnvelope * 42);
-      blurY = Math.max(blurY, blurEnvelope * 2.0);
-      scale *= lerp(1.14, 1, eased);
-      opacity *= applyEasing(Math.min(1, p * 1.65), "cubicOut");
+      translateX += lerp(-whipDist * 0.56, 0, eased);
+      rotateDeg += lerp(2.4, 0, eased);
+      blurPx = Math.max(blurPx, inv * 22);
+      blurX = Math.max(blurX, inv * 46);
+      blurY = Math.max(blurY, inv * 1.5);
+      scale *= lerp(1.32, 1, eased);
     } else if (transitionIn.type === "whip-up") {
-      translateY += lerp(whipDist * 0.68, 0, eased);
-      blurPx = Math.max(blurPx, blurEnvelope * 18);
-      blurX = Math.max(blurX, blurEnvelope * 2.0);
-      blurY = Math.max(blurY, blurEnvelope * 42);
-      scale *= lerp(1.14, 1, eased);
-      opacity *= applyEasing(Math.min(1, p * 1.65), "cubicOut");
+      translateY += lerp(whipDist * 0.42, 0, eased);
+      blurPx = Math.max(blurPx, inv * 22);
+      blurX = Math.max(blurX, inv * 1.5);
+      blurY = Math.max(blurY, inv * 44);
+      scale *= lerp(1.36, 1, eased);
     } else if (transitionIn.type === "zoom-in") {
-      scale *= lerp(1.24, 1, eased);
-      blurPx = Math.max(blurPx, (1 - eased) * 6);
-      blurX = Math.max(blurX, (1 - eased) * 6);
-      blurY = Math.max(blurY, (1 - eased) * 6);
+      scale *= lerp(1.56, 1, zoomEased);
+      blurPx = Math.max(blurPx, (1 - zoomEased) * 14);
+      blurX = Math.max(blurX, (1 - zoomEased) * 14);
+      blurY = Math.max(blurY, (1 - zoomEased) * 14);
     } else if (transitionIn.type === "zoom-out") {
-      scale *= lerp(1.16, 1, eased);
-      blurPx = Math.max(blurPx, (1 - eased) * 6);
-      blurX = Math.max(blurX, (1 - eased) * 6);
-      blurY = Math.max(blurY, (1 - eased) * 6);
+      scale *= lerp(1.34, 1, zoomEased);
+      blurPx = Math.max(blurPx, (1 - zoomEased) * 10);
+      blurX = Math.max(blurX, (1 - zoomEased) * 10);
+      blurY = Math.max(blurY, (1 - zoomEased) * 10);
     } else if (transitionIn.type === "crossfade") {
       opacity *= applyEasing(p, "cubicOut");
     }
   }
 
-  // 4. Outgoing transition (when this shot is underneath the incoming shot during overlap)
+  // 4. Pre-cut S_BlurMoCurves acceleration tail (last frames before next shot cuts in)
+  if (
+    nextTransition &&
+    nextTransition.type !== "hard-cut" &&
+    nextTransition.type !== "crossfade" &&
+    nextTransition.type !== "flash" &&
+    nextTransition.durationFrames > 0 &&
+    durationFrames >= 4
+  ) {
+    const preLead = Math.min(
+      Math.max(2, nextTransition.durationFrames),
+      Math.max(2, Math.floor(durationFrames * 0.42)),
+    );
+    const tailStart = durationFrames - preLead;
+    if (localFrame >= tailStart && localFrame < durationFrames) {
+      const p = (localFrame - tailStart + 1) / preLead;
+      const accel = applyEasing(p, "expoIn");
+      const whipDist = width * 0.42;
+
+      if (nextTransition.type === "whip-left") {
+        translateX += lerp(0, -whipDist * 0.52, accel);
+        rotateDeg += lerp(0, 2.2, accel);
+        blurPx = Math.max(blurPx, accel * 20);
+        blurX = Math.max(blurX, accel * 44);
+        blurY = Math.max(blurY, accel * 1.5);
+        scale *= lerp(1, 1.3, accel);
+      } else if (nextTransition.type === "whip-right") {
+        translateX += lerp(0, whipDist * 0.52, accel);
+        rotateDeg += lerp(0, -2.2, accel);
+        blurPx = Math.max(blurPx, accel * 20);
+        blurX = Math.max(blurX, accel * 44);
+        blurY = Math.max(blurY, accel * 1.5);
+        scale *= lerp(1, 1.3, accel);
+      } else if (nextTransition.type === "whip-up") {
+        translateY += lerp(0, -whipDist * 0.38, accel);
+        blurPx = Math.max(blurPx, accel * 20);
+        blurX = Math.max(blurX, accel * 1.5);
+        blurY = Math.max(blurY, accel * 42);
+        scale *= lerp(1, 1.34, accel);
+      } else if (nextTransition.type === "zoom-in") {
+        scale *= lerp(1, 1.48, accel);
+        blurPx = Math.max(blurPx, accel * 13);
+        blurX = Math.max(blurX, accel * 13);
+        blurY = Math.max(blurY, accel * 13);
+      } else if (nextTransition.type === "zoom-out") {
+        scale *= lerp(1, 1.32, accel);
+        blurPx = Math.max(blurPx, accel * 10);
+        blurX = Math.max(blurX, accel * 10);
+        blurY = Math.max(blurY, accel * 10);
+      }
+    }
+  }
+
+  // 5. Outgoing overlap transition (for crossfades or direct API callers)
   const outTr = input.outgoingTransition;
   const outLocal = input.outgoingLocalFrame;
   if (
@@ -154,32 +223,32 @@ export function sampleBeatCamera(
 
     if (outTr.type === "whip-left") {
       translateX += lerp(0, -whipDist * 0.55, eased);
-      blurPx = Math.max(blurPx, eased * 16);
-      blurX = Math.max(blurX, eased * 38);
+      blurPx = Math.max(blurPx, eased * 18);
+      blurX = Math.max(blurX, eased * 40);
       blurY = Math.max(blurY, eased * 2.0);
-      scale *= lerp(1, 1.12, eased);
+      scale *= lerp(1, 1.28, eased);
     } else if (outTr.type === "whip-right") {
       translateX += lerp(0, whipDist * 0.55, eased);
-      blurPx = Math.max(blurPx, eased * 16);
-      blurX = Math.max(blurX, eased * 38);
+      blurPx = Math.max(blurPx, eased * 18);
+      blurX = Math.max(blurX, eased * 40);
       blurY = Math.max(blurY, eased * 2.0);
-      scale *= lerp(1, 1.12, eased);
+      scale *= lerp(1, 1.28, eased);
     } else if (outTr.type === "whip-up") {
-      translateY += lerp(0, -whipDist * 0.55, eased);
-      blurPx = Math.max(blurPx, eased * 16);
+      translateY += lerp(0, -whipDist * 0.4, eased);
+      blurPx = Math.max(blurPx, eased * 18);
       blurX = Math.max(blurX, eased * 2.0);
-      blurY = Math.max(blurY, eased * 38);
-      scale *= lerp(1, 1.12, eased);
+      blurY = Math.max(blurY, eased * 40);
+      scale *= lerp(1, 1.32, eased);
     } else if (outTr.type === "zoom-in") {
-      scale *= lerp(1, 1.18, eased);
-      blurPx = Math.max(blurPx, eased * 5);
-      blurX = Math.max(blurX, eased * 5);
-      blurY = Math.max(blurY, eased * 5);
+      scale *= lerp(1, 1.32, eased);
+      blurPx = Math.max(blurPx, eased * 8);
+      blurX = Math.max(blurX, eased * 8);
+      blurY = Math.max(blurY, eased * 8);
     } else if (outTr.type === "zoom-out") {
-      scale *= lerp(1, 1.08, eased);
-      blurPx = Math.max(blurPx, eased * 5);
-      blurX = Math.max(blurX, eased * 5);
-      blurY = Math.max(blurY, eased * 5);
+      scale *= lerp(1, 1.2, eased);
+      blurPx = Math.max(blurPx, eased * 6);
+      blurX = Math.max(blurX, eased * 6);
+      blurY = Math.max(blurY, eased * 6);
     } else if (outTr.type === "crossfade") {
       opacity *= 1 - applyEasing(p, "cubicOut");
     }

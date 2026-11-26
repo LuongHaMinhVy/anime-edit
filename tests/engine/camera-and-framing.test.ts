@@ -163,4 +163,32 @@ describe("BeatCameraRig sampleBeatCamera", () => {
     expect(outgoingWhip.opacity).toBe(1);
     expect(outgoingWhip.translateX).toBeLessThan(0);
   });
+
+  it("accelerates smoothly into the cut via nextTransition (S_BlurMoCurves expoIn tail) and snaps in opaquely", () => {
+    const tail = sampleBeatCamera({
+      localFrame: 29,
+      durationFrames: 30,
+      fps: 30,
+      seed: 9,
+      width: 1080,
+      transitionIn: { type: "hard-cut", durationFrames: 0 },
+      nextTransition: { type: "whip-left", durationFrames: 4 },
+    });
+    expect(tail.translateX).toBeLessThan(-100);
+    expect(tail.blurX).toBeGreaterThan(20);
+    expect(tail.scale).toBeGreaterThan(1.15);
+    expect(tail.opacity).toBe(1);
+
+    const incoming = sampleBeatCamera({
+      localFrame: 0,
+      durationFrames: 20,
+      fps: 30,
+      seed: 9,
+      width: 1080,
+      transitionIn: { type: "whip-left", durationFrames: 4 },
+    });
+    expect(incoming.opacity).toBe(1);
+    expect(incoming.translateX).toBeGreaterThan(200);
+    expect(incoming.scale).toBeGreaterThan(1.2);
+  });
 });

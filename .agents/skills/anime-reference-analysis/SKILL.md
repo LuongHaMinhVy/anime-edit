@@ -2,44 +2,65 @@
 name: anime-reference-analysis
 description: >-
   Use when studying or replicating the pacing, cuts, velocity curves, camera shake, flashes,
-  transitions, or text accents of a reference TikTok anime edit: extracting 60-frame contact sheets
-  with `analyze:ref`, reading frame-by-frame motion numbers, and translating them into an
+  transitions, color correction, or text accents of a reference TikTok anime edit: extracting
+  60-frame contact sheets with `analyze:ref`, decoding After Effects `.aep` project files directly
+  with `analyze:aep`, reading exact frame-by-frame motion numbers, and translating them into an
   `edit.json` spec.
 ---
 
 # Anime Reference Analysis
 
-Never guess an anime edit's rhythm from a few random screenshots or raw cut-event counts alone.
-Extract consecutive 60-frame sheets and measure cuts, holds, transitions, and impacts with numbers.
+Never guess an anime edit's rhythm or FX recipe from a few random screenshots or raw cut-event
+counts alone. Extract consecutive 60-frame sheets from `.mp4` — and whenever an After Effects
+`.aep` project file is available, decode its binary RIFX tree directly with `analyze:aep`.
+
+## Reference docs
+
+- Quantitative brief & blueprint template: [references/spec-template.md](./references/spec-template.md)
 
 ## Workflow
 
-1. **Extract 60-frame contact sheets:**
+1. **Decode After Effects `.aep` project directly (when available):**
    ```powershell
-   pnpm run analyze:ref -- --input assets/references/<ref>.mp4 --out-dir out/ref-analysis/<slug>
+   pnpm run analyze:aep -- --input references/<project>.aep --out out/aep-analysis/<slug>.json
+   ```
+   Inspect the generated `.md` summary and `.json` report to capture:
+   - **Exact composition hierarchy:** raw edit precomp vs CC adjustment comp vs master FX comp.
+   - **Exact cut cadence:** named precomp/footage layer `timelineInSec` and frame spans (reveals
+     fast micro-cuts like `8f -> 6f -> 4f -> 4f` bursts that visual inspection can easily merge).
+   - **Exact CC stack order:** e.g. `ADBE SelectiveColor` -> `ADBE Sharpen` + `ADBE Unsharp Mask2`
+     -> `MB LookSuite3` + `S_Glow` + `ADBE CurvesCustom` + `ADBE Lumetri` -> `S_EdgeAwareBlur` ->
+     top `Haze/Glow`.
+   - **Exact master FX activation times:** e.g. `S_Flicker` (`0.00s..end`), `S_TimeWarpRGB` +
+     `BCC4Prism` (exact cycle onset frame), `S_TimeSlice` vs `ADBE Fill` blinks, `S_BlurMoCurves`.
+
+2. **Extract 60-frame contact sheets from the reference `.mp4`:**
+   ```powershell
+   pnpm run analyze:ref -- --input references/<ref>.mp4 --out-dir out/ref-analysis/<slug>
    ```
    Review `frames_NNNN_MMMM.png` in order. Re-run with `--window start:end` to inspect tight drop
    sequences at full clarity.
 
-2. **Record numbers, not adjectives:**
+3. **Record numbers, not adjectives:**
    - **Cuts & pacing:** exact frame number of every real scene cut, shot length in frames during
-     build-up vs drop, and whether cuts land on the kick, snare, or 1-2 frames early.
+     build-up vs drop, and whether cuts accelerate toward cycle boundaries.
    - **Velocity / speed ramp:** frames where motion accelerates rapidly vs holds in slow-mo.
    - **Transitions:** exact type (`hard-cut`, `whip-left/right/up`, `zoom-in/out`, `flash`,
-     `crossfade`) and duration in frames from onset to full settle.
+     `crossfade`, `bloom-swell`) and duration in frames from onset to full settle.
    - **Camera & impact:** shake peak displacement (approx px at 1080 width), decay frames,
-     `impact-frame` count (1-3 frames) and variant (`bw-high-contrast` vs `invert`), flash decay
-     frames, RGB split duration.
-   - **Color & framing:** letterbox bar ratio, grain/vignette strength, focal crop position of
-     character faces (`focalX`, `focalY`).
+     `impact-frame` count (1-2 frames) and variant (`bw-high-contrast` vs `invert`), `time-slice`
+     orientation & frame lag, `time-warp-rgb` frame offset & onset frame, `flicker` intensity.
+   - **Color & framing:** shadow crush depth, pre-glow sharpen crispness, Deep Glow radius,
+     letterbox bar ratio, vignette strength, focal crop position of subjects (`focalX`, `focalY`).
    - **Text overlays:** role (`title`, `punch`, `quote`, `caption`, `jp-accent`), exact start/end
-     frames, screen position (`x`, `y`), entrance/exit frames, font scale.
+     frames, screen position (`x`, `y`), entrance/exit frames, font scale (or confirm `0` text).
 
-3. **Distrust noisy metrics:**
-   Fast whip transitions, camera shake, and flashes trigger false spikes in automated `cutEvents`.
-   Count actual shot cuts by eye on the contact sheets.
+4. **Distrust noisy metrics:**
+   Fast whip transitions, camera shake, flicker, and flashes trigger false spikes in automated
+   `cutEvents`. Verify cut counts against `analyze:aep` layer timings and eye inspection on 60-frame
+   contact sheets.
 
-4. **Translate to `edits/<slug>/edit.json`:**
-   Use measured frame spans, transition types, shake decay, and impact counts to pick the closest
-   style pack (`velocity-flow`, `hard-beat-impact`, `cinematic-typo`) and tune `edit.json` directly
-   before running `prep:clips` and `lint:edit`.
+5. **Translate to `edits/<slug>/edit.json`:**
+   Use [references/ae-fx-and-cc.md](../anime-edit-maker/references/ae-fx-and-cc.md) to map every
+   decoded AE plugin and measured frame span into `edits/<slug>/edit.json` (or a deterministic
+   `edits/<slug>/build.mjs`), then run `prep:clips` and `lint:edit`.

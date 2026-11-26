@@ -8,291 +8,270 @@ const OUT_EDIT = path.join(__dirname, "edit.json");
 const FPS = 30;
 const TOTAL_FRAMES = 590;
 
-// 24 distinct dynamic solo-Bocchi + rock/stage/maid-action clips across 12 source files
-// Zero duplicate static talking headshots; rich shot-size contrast (hands -> eyes -> medium -> wide stage/sky)
+// Elastic Twixtor-style velocity curves (fast whip-in -> crisp hold -> fast whip-out)
+const VEL_FLOW = {
+  mode: "velocity",
+  curve: [
+    { t: 0, speed: 1.85 },
+    { t: 0.28, speed: 0.78 },
+    { t: 0.72, speed: 0.88 },
+    { t: 1.0, speed: 2.0 },
+  ],
+  interpolation: "none",
+};
+
+const VEL_PUNCH = {
+  mode: "velocity",
+  curve: [
+    { t: 0, speed: 2.2 },
+    { t: 0.35, speed: 0.9 },
+    { t: 0.75, speed: 1.1 },
+    { t: 1.0, speed: 2.2 },
+  ],
+  interpolation: "none",
+};
+
+// 100% SOLO BOCCHI + ATMOSPHERIC ROCK/STAGE WIDE SHOTS (ZERO Kita, Ryo, or Nijika!)
+// Healthy breathing-room framing (scale 1.18-1.36): face + shoulders + hands/guitar/maid dress + backdrop!
 const CLIP_BANK = {
-  // === STAGE / ROCK / INSTRUMENTS ===
-  stage_doors: {
-    clipId: "clip_021",
-    path: "assets/1/Bocchi the Rock! - S1E11 (28).mp4",
-    inSec: 1.45,
-    outSec: 2.85,
-    focalX: 0.5,
-    focalY: 0.52,
-    scale: 1.26,
-    retime: { mode: "constant", rate: 0.8, interpolation: "none" },
-  },
-  stage_wide: {
-    clipId: "clip_021",
-    path: "assets/1/Bocchi the Rock! - S1E11 (28).mp4",
-    inSec: 3.6,
-    outSec: 5.4,
-    focalX: 0.5,
-    focalY: 0.36,
-    scale: 1.38,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  stage_banner: {
+  // === WIDE / ATMOSPHERIC SOLO-BOCCHI & STAGE (Zero other characters!) ===
+  stage_banner_wide: {
     clipId: "clip_022",
     path: "assets/1/Bocchi the Rock! - S1E11 (29).mp4",
     inSec: 0.2,
-    outSec: 1.9,
+    outSec: 2.1,
     focalX: 0.5,
     focalY: 0.48,
     scale: 1.18,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
+    retime: VEL_FLOW,
   },
-  guitar_boot_sweep: {
-    clipId: "clip_011",
-    path: "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
-    inSec: 0.4,
-    outSec: 1.8,
+  night_sky_wide: {
+    clipId: "clip_028",
+    path: "assets/1/Bocchi the Rock! - S1E11 (34).mp4",
+    inSec: 0.3,
+    outSec: 2.8,
     focalX: 0.5,
-    focalY: 0.5,
+    focalY: 0.48,
     scale: 1.18,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
+    retime: VEL_FLOW,
   },
-  guitar_tilt_up: {
+  bocchi_room_wide: {
+    // #35 2.50..4.30s: Wide atmospheric room shot of solo Bocchi kneeling
+    clipId: "clip_029",
+    path: "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
+    inSec: 2.5,
+    outSec: 4.3,
+    focalX: 0.38,
+    focalY: 0.54,
+    scale: 1.18,
+    retime: VEL_FLOW,
+  },
+  bocchi_sky_wide: {
+    // #19 5.98..6.32s: Solo Bocchi popping up smiling against radiant white/blue sky
     clipId: "clip_011",
     path: "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
-    inSec: 1.35,
-    outSec: 3.35,
+    inSec: 5.98,
+    outSec: 6.32,
     focalX: 0.52,
-    focalY: 0.46,
-    scale: 1.2,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
+    focalY: 0.66,
+    scale: 1.28,
+    retime: { mode: "constant", rate: 0.5, interpolation: "minterpolate" },
   },
-  guitar_shred_a: {
-    clipId: "clip_011",
-    path: "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
-    inSec: 2.8,
-    outSec: 4.5,
-    focalX: 0.55,
-    focalY: 0.36,
-    scale: 1.32,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  guitar_shred_b: {
-    clipId: "clip_011",
-    path: "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
-    inSec: 4.1,
-    outSec: 5.7,
-    focalX: 0.56,
-    focalY: 0.34,
-    scale: 1.36,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  guitar_sky_burst: {
-    clipId: "clip_011",
-    path: "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
-    inSec: 5.45,
-    outSec: 6.3,
-    focalX: 0.54,
-    focalY: 0.58,
-    scale: 1.24,
-    retime: { mode: "constant", rate: 0.85, interpolation: "none" },
-  },
-  lespaul_swing: {
-    clipId: "clip_024",
-    path: "assets/1/Bocchi the Rock! - S1E11 (30).mp4",
-    inSec: 2.55,
-    outSec: 3.95,
-    focalX: 0.5,
-    focalY: 0.46,
-    scale: 1.18,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  lespaul_strum_a: {
-    clipId: "clip_024",
-    path: "assets/1/Bocchi the Rock! - S1E11 (30).mp4",
-    inSec: 4.25,
-    outSec: 5.95,
-    focalX: 0.5,
-    focalY: 0.48,
-    scale: 1.2,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  lespaul_strum_b: {
-    clipId: "clip_024",
-    path: "assets/1/Bocchi the Rock! - S1E11 (30).mp4",
-    inSec: 4.85,
-    outSec: 6.35,
-    focalX: 0.48,
-    focalY: 0.5,
-    scale: 1.24,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  drumsticks_hit_a: {
-    clipId: "clip_027",
-    path: "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
-    inSec: 6.95,
-    outSec: 8.6,
-    focalX: 0.5,
-    focalY: 0.48,
-    scale: 1.18,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  drumsticks_hit_b: {
-    clipId: "clip_027",
-    path: "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
-    inSec: 8.2,
-    outSec: 9.75,
-    focalX: 0.5,
-    focalY: 0.48,
-    scale: 1.2,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  marshall_amp: {
+  marshall_amp_wide: {
     clipId: "clip_027",
     path: "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
     inSec: 10.35,
     outSec: 12.85,
     focalX: 0.54,
     focalY: 0.5,
-    scale: 1.2,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  stage_eyes_blink: {
-    clipId: "clip_027",
-    path: "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
-    inSec: 26.25,
-    outSec: 27.5,
-    focalX: 0.44,
-    focalY: 0.48,
-    scale: 1.26,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  stage_eyes_glow: {
-    clipId: "clip_027",
-    path: "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
-    inSec: 24.85,
-    outSec: 26.2,
-    focalX: 0.44,
-    focalY: 0.48,
-    scale: 1.28,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  night_sky: {
-    clipId: "clip_028",
-    path: "assets/1/Bocchi the Rock! - S1E11 (34).mp4",
-    inSec: 0.35,
-    outSec: 2.55,
-    focalX: 0.5,
-    focalY: 0.48,
     scale: 1.18,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  kessoku_tshirt: {
-    clipId: "clip_029",
-    path: "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
-    inSec: 4.45,
-    outSec: 6.5,
-    focalX: 0.5,
-    focalY: 0.5,
-    scale: 1.2,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  finale_smile: {
-    clipId: "clip_029",
-    path: "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
-    inSec: 7.35,
-    outSec: 8.85,
-    focalX: 0.52,
-    focalY: 0.46,
-    scale: 1.28,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
+    retime: VEL_FLOW,
   },
 
-  // === MAID ACTION / HANDS / DARK AURA / MONO ===
-  maid_tilt_lower: {
-    clipId: "clip_009",
-    path: "assets/1/Bocchi the Rock! - S1E11 (17).mp4",
-    inSec: 0.6,
-    outSec: 2.4,
-    focalX: 0.5,
-    focalY: 0.48,
-    scale: 1.52,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  maid_tilt_mid: {
-    clipId: "clip_009",
-    path: "assets/1/Bocchi the Rock! - S1E11 (17).mp4",
-    inSec: 1.8,
-    outSec: 3.6,
-    focalX: 0.5,
-    focalY: 0.44,
-    scale: 1.52,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
-  },
-  maid_tilt_face: {
-    clipId: "clip_009",
-    path: "assets/1/Bocchi the Rock! - S1E11 (17).mp4",
-    inSec: 3.85,
-    outSec: 5.45,
-    focalX: 0.5,
+  // === MEDIUM WAIST-UP / CHEST-UP SOLO BOCCHI (Face + shoulders + arms/guitar/dress + background!) ===
+  bocchi_guitar_waist: {
+    // #19 3.90..5.85s: Waist-up solo Bocchi playing black electric guitar against blue sky
+    clipId: "clip_011",
+    path: "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
+    inSec: 3.9,
+    outSec: 5.85,
+    focalX: 0.54,
     focalY: 0.4,
-    scale: 1.52,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
+    scale: 1.2,
+    retime: VEL_PUNCH,
   },
-  heart_hands_cu: {
-    clipId: "clip_013",
-    path: "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
-    inSec: 0.05,
-    outSec: 1.15,
+  bocchi_guitar_mid: {
+    // #19 4.55..5.90s: Second energetic angle of solo Bocchi playing guitar under sky
+    clipId: "clip_011",
+    path: "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
+    inSec: 4.55,
+    outSec: 5.9,
+    focalX: 0.54,
+    focalY: 0.36,
+    scale: 1.24,
+    retime: VEL_FLOW,
+  },
+  bocchi_maid_sparkle_a: {
+    // #17 5.20..7.60s: Chest-up solo maid Bocchi with shoulders, bow & golden bokeh (chibis outside 1:1 edge)
+    clipId: "clip_009",
+    path: "assets/1/Bocchi the Rock! - S1E11 (17).mp4",
+    inSec: 5.2,
+    outSec: 7.6,
     focalX: 0.5,
-    focalY: 0.5,
-    scale: 1.22,
-    retime: { mode: "constant", rate: 0.85, interpolation: "none" },
+    focalY: 0.42,
+    scale: 1.32,
+    retime: VEL_FLOW,
   },
-  dark_aura_heart_a: {
+  bocchi_maid_sparkle_b: {
+    // #17 8.40..10.80s: Second chest-up solo maid Bocchi pose on golden bokeh
+    clipId: "clip_009",
+    path: "assets/1/Bocchi the Rock! - S1E11 (17).mp4",
+    inSec: 8.4,
+    outSec: 10.8,
+    focalX: 0.5,
+    focalY: 0.42,
+    scale: 1.32,
+    retime: VEL_FLOW,
+  },
+  bocchi_dark_aura_a: {
+    // #20 1.65..4.20s: Waist-up solo maid Bocchi making heart hands with dark dripping aura
     clipId: "clip_013",
     path: "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
     inSec: 1.65,
-    outSec: 3.45,
+    outSec: 4.2,
     focalX: 0.5,
     focalY: 0.42,
-    scale: 1.4,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
+    scale: 1.2,
+    retime: VEL_FLOW,
   },
-  dark_aura_heart_b: {
+  bocchi_dark_aura_b: {
+    // #20 5.40..8.60s: Waist-up solo maid Bocchi wide-eyed heart pose on dark dripping aura
     clipId: "clip_013",
     path: "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
-    inSec: 5.5,
-    outSec: 7.45,
+    inSec: 5.4,
+    outSec: 8.6,
     focalX: 0.5,
     focalY: 0.42,
-    scale: 1.44,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
+    scale: 1.2,
+    retime: VEL_FLOW,
   },
-  crimson_maid: {
+  bocchi_crimson_stare: {
+    // #10 12.20..14.10s: Dark crimson-lit solo maid Bocchi chest-up (Ryo cropped out left)
     clipId: "clip_002",
     path: "assets/1/Bocchi the Rock! - S1E11 (10).mp4",
-    inSec: 12.6,
-    outSec: 14.2,
+    inSec: 12.2,
+    outSec: 14.1,
     focalX: 0.72,
+    focalY: 0.44,
+    scale: 1.38,
+    retime: VEL_FLOW,
+  },
+  bocchi_crimson_peace: {
+    // #10 14.35..16.50s: Dark crimson-lit solo maid Bocchi animated peace-sign chest-up
+    clipId: "clip_002",
+    path: "assets/1/Bocchi the Rock! - S1E11 (10).mp4",
+    inSec: 14.35,
+    outSec: 16.5,
+    focalX: 0.75,
+    focalY: 0.44,
+    scale: 1.38,
+    retime: VEL_PUNCH,
+  },
+  bocchi_shadow_maid_bust: {
+    // #27 10.45..11.00s: High-contrast shadowed solo maid Bocchi chest-up
+    clipId: "clip_020",
+    path: "assets/1/Bocchi the Rock! - S1E11 (27).mp4",
+    inSec: 10.45,
+    outSec: 11.0,
+    focalX: 0.58,
     focalY: 0.46,
-    scale: 1.52,
-    retime: { mode: "constant", rate: 0.7, interpolation: "minterpolate" },
+    scale: 1.22,
+    retime: { mode: "constant", rate: 0.52, interpolation: "minterpolate" },
   },
-  eyes_snap_open: {
-    clipId: "clip_003",
-    path: "assets/1/Bocchi the Rock! - S1E11 (11).mp4",
-    inSec: 9.95,
-    outSec: 11.2,
-    focalX: 0.44,
-    focalY: 0.5,
-    scale: 1.36,
-    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
+  bocchi_pastel_bust: {
+    // #27 11.05..11.82s: Colored-pencil chest-up solo Bocchi portrait
+    clipId: "clip_020",
+    path: "assets/1/Bocchi the Rock! - S1E11 (27).mp4",
+    inSec: 11.05,
+    outSec: 11.82,
+    focalX: 0.58,
+    focalY: 0.46,
+    scale: 1.2,
+    retime: { mode: "constant", rate: 0.8, interpolation: "none" },
   },
-  bw_sketch_glow: {
+  bocchi_bw_sketch_bust: {
+    // #27 11.88..12.42s: Glowing B&W ink sketch chest-up solo Bocchi
     clipId: "clip_020",
     path: "assets/1/Bocchi the Rock! - S1E11 (27).mp4",
     inSec: 11.88,
-    outSec: 12.3,
-    focalX: 0.64,
+    outSec: 12.42,
+    focalX: 0.6,
     focalY: 0.46,
-    scale: 1.34,
-    retime: { mode: "constant", rate: 0.55, interpolation: "minterpolate" },
+    scale: 1.2,
+    retime: { mode: "constant", rate: 0.65, interpolation: "minterpolate" },
+  },
+  bocchi_finale_bust: {
+    // #35 7.15..8.90s: Warm radiant chest-up smiling solo Bocchi
+    clipId: "clip_029",
+    path: "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
+    inSec: 7.15,
+    outSec: 8.9,
+    focalX: 0.5,
+    focalY: 0.46,
+    scale: 1.18,
+    retime: { mode: "constant", rate: 1.0, interpolation: "none" },
+  },
+
+  // === SOLO BOCCHI ACTION DETAILS & SELECTIVE TIGHT EYE CONTRAST ===
+  bocchi_lespaul_strum: {
+    clipId: "clip_024",
+    path: "assets/1/Bocchi the Rock! - S1E11 (30).mp4",
+    inSec: 4.35,
+    outSec: 6.2,
+    focalX: 0.5,
+    focalY: 0.48,
+    scale: 1.18,
+    retime: VEL_PUNCH,
+  },
+  bocchi_heart_hands: {
+    clipId: "clip_013",
+    path: "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
+    inSec: 0.05,
+    outSec: 1.25,
+    focalX: 0.5,
+    focalY: 0.5,
+    scale: 1.18,
+    retime: VEL_FLOW,
+  },
+  bocchi_kessoku_tshirt: {
+    clipId: "clip_029",
+    path: "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
+    inSec: 4.5,
+    outSec: 6.4,
+    focalX: 0.5,
+    focalY: 0.5,
+    scale: 1.18,
+    retime: VEL_FLOW,
+  },
+  bocchi_eyes_open_cu: {
+    clipId: "clip_003",
+    path: "assets/1/Bocchi the Rock! - S1E11 (11).mp4",
+    inSec: 10.24,
+    outSec: 12.1,
+    focalX: 0.42,
+    focalY: 0.48,
+    scale: 1.32,
+    retime: VEL_FLOW,
+  },
+  bocchi_stage_eyes_cu: {
+    clipId: "clip_027",
+    path: "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
+    inSec: 25.0,
+    outSec: 27.4,
+    focalX: 0.46,
+    focalY: 0.48,
+    scale: 1.22,
+    retime: VEL_FLOW,
   },
 };
 
@@ -319,7 +298,7 @@ function addShot(clipKey, startFrame, endFrame, opts = {}) {
       focalX: src.focalX,
       focalY: src.focalY,
       scale: opts.scale ?? src.scale,
-      zoom: opts.zoom ?? [1.12, 1.0],
+      zoom: opts.zoom ?? [1.08, 1.0],
       ...(opts.rotateDeg ? { rotateDeg: opts.rotateDeg } : {}),
     },
     ...(opts.camera ? { camera: opts.camera } : {}),
@@ -338,167 +317,206 @@ function addFx(type, startFrame, endFrame, params, tag = type) {
   });
 }
 
-// === ANIME CC PRESETS (Glossy crushed shadows + optical Deep Glow + neon pink/violet split-tone) ===
+// === CLEAN AIRY + GLOSSY ANIME CC ===
 const INTRO_CC = {
+  sharpen: 0.5,
+  unsharpRadius: 1.15,
   contrast: 1.28,
   saturation: 1.38,
-  brightness: 0.96,
-  shadowCrush: 0.38,
-  glow: 0.56,
-  glowRadius: 15,
-  vignette: 0.46,
-  tintColor: "#7a1fff",
-  tintOpacity: 0.2,
+  brightness: 0.98,
+  shadowCrush: 0.36,
+  blackCrushOffset: 0.06,
+  glow: 0.46,
+  glowRadius: 14,
+  glowThreshold: 0.75,
+  vignette: 0.36,
+  tintColor: "#5a14e8",
+  tintOpacity: 0.05,
   highlightTintColor: "#ff66cc",
-  highlightTintOpacity: 0.14,
+  highlightTintOpacity: 0.03,
 };
 
 const CYCLE_CC = {
   1: {
-    contrast: 1.28,
-    saturation: 1.42,
-    brightness: 0.97,
-    shadowCrush: 0.36,
-    glow: 0.55,
-    glowRadius: 14,
-    vignette: 0.42,
-    tintColor: "#7d22ff",
-    tintOpacity: 0.18,
-    highlightTintColor: "#ff66cc",
-    highlightTintOpacity: 0.06,
+    sharpen: 0.5,
+    unsharpRadius: 1.15,
+    contrast: 1.3,
+    saturation: 1.4,
+    brightness: 0.98,
+    shadowCrush: 0.38,
+    blackCrushOffset: 0.065,
+    glow: 0.46,
+    glowRadius: 13,
+    glowThreshold: 0.76,
+    vignette: 0.34,
+    tintColor: "#5d18e8",
+    tintOpacity: 0.05,
+    highlightTintColor: "#ff5ec7",
+    highlightTintOpacity: 0.03,
   },
   2: {
+    sharpen: 0.52,
+    unsharpRadius: 1.15,
     contrast: 1.34,
-    saturation: 1.48,
-    brightness: 0.96,
-    shadowCrush: 0.44,
-    glow: 0.62,
-    glowRadius: 15,
-    vignette: 0.46,
-    tintColor: "#9226ff",
-    tintOpacity: 0.16,
-    highlightTintColor: "#ff6ec7",
-    highlightTintOpacity: 0.07,
+    saturation: 1.45,
+    brightness: 0.98,
+    shadowCrush: 0.42,
+    blackCrushOffset: 0.075,
+    glow: 0.52,
+    glowRadius: 14,
+    glowThreshold: 0.75,
+    vignette: 0.38,
+    tintColor: "#6e1aff",
+    tintOpacity: 0.06,
+    highlightTintColor: "#ff5ec7",
+    highlightTintOpacity: 0.04,
   },
   3: {
-    contrast: 1.42,
-    saturation: 1.58,
-    brightness: 0.96,
-    shadowCrush: 0.5,
-    glow: 0.68,
-    glowRadius: 16,
-    vignette: 0.5,
-    tintColor: "#6d14ff",
-    tintOpacity: 0.18,
-    highlightTintColor: "#ff4db8",
-    highlightTintOpacity: 0.08,
+    sharpen: 0.56,
+    unsharpRadius: 1.2,
+    contrast: 1.4,
+    saturation: 1.52,
+    brightness: 0.97,
+    shadowCrush: 0.48,
+    blackCrushOffset: 0.085,
+    glow: 0.58,
+    glowRadius: 15,
+    glowThreshold: 0.74,
+    vignette: 0.42,
+    tintColor: "#5a0ee0",
+    tintOpacity: 0.07,
+    highlightTintColor: "#ff40b4",
+    highlightTintOpacity: 0.05,
   },
   4: {
-    contrast: 1.48,
-    saturation: 1.65,
+    sharpen: 0.6,
+    unsharpRadius: 1.2,
+    contrast: 1.44,
+    saturation: 1.58,
     brightness: 0.97,
-    shadowCrush: 0.54,
-    glow: 0.74,
-    glowRadius: 18,
-    vignette: 0.54,
-    tintColor: "#8b00ff",
-    tintOpacity: 0.2,
-    highlightTintColor: "#ff38b8",
-    highlightTintOpacity: 0.08,
+    shadowCrush: 0.52,
+    blackCrushOffset: 0.095,
+    glow: 0.64,
+    glowRadius: 16,
+    glowThreshold: 0.73,
+    vignette: 0.46,
+    tintColor: "#7500e6",
+    tintOpacity: 0.08,
+    highlightTintColor: "#ff33ad",
+    highlightTintOpacity: 0.05,
   },
 };
 
-// === INTRO (f=0..60): Opening auditorium stage doors -> Bocchi guitar sweep ===
-addShot("stage_doors", 0, 30, {
-  tag: "intro1_doors",
-  zoom: [1.0, 1.15],
-  rotateDeg: [-1.0, 0.6],
-  transitionIn: { type: "hard-cut", durationFrames: 0 },
-  gradeOverride: { ...INTRO_CC, contrast: 1.36, vignette: 0.55 },
-});
-addFx("bloom-swell", 0, 10, { mode: "fade-from-black", color: "#000000", peakOpacity: 1 }, "intro_fadein");
-addFx("bloom-swell", 15, 31, { mode: "swell", color: "#ffd6f5", peakOpacity: 0.86, brightnessBoost: 0.75 }, "intro_bloom_swell");
+// === MASTER CONTINUOUS LAYER (references/1.aep L2: S_Flicker across 0.00s..17.63s) ===
+addFx(
+  "flicker",
+  0,
+  529,
+  { amplitude: 0.055, frequency: 1.0, bias: 0, seed: 1999 },
+  "master_flicker",
+);
 
-addShot("guitar_tilt_up", 30, 60, {
-  tag: "intro2_guitar",
-  zoom: [1.14, 1.0],
-  rotateDeg: [1.4, -1.0],
+// === INTRO (f=0..57): Wide festival stage banner -> Waist-up solo Bocchi playing guitar against blue sky ===
+addShot("stage_banner_wide", 0, 28, {
+  tag: "intro1_stage_banner",
+  zoom: [1.0, 1.14],
+  rotateDeg: [-1.2, 0.8],
+  transitionIn: { type: "hard-cut", durationFrames: 0 },
+  gradeOverride: { ...INTRO_CC, contrast: 1.38, vignette: 0.48 },
+});
+addFx("bloom-swell", 0, 9, { mode: "fade-from-black", color: "#000000", peakOpacity: 1 }, "intro_fadein");
+addFx("bloom-swell", 18, 29, { mode: "swell", color: "#ffffff", peakOpacity: 0.68, brightnessBoost: 0.5 }, "intro_bloom_swell");
+
+addShot("bocchi_guitar_waist", 28, 57, {
+  tag: "intro2_guitar_waist",
+  zoom: [1.1, 1.0],
+  rotateDeg: [1.5, -1.0],
   camera: { punchOnStart: 0.11 },
-  transitionIn: { type: "crossfade", durationFrames: 4 },
+  transitionIn: { type: "zoom-in", durationFrames: 5 },
   gradeOverride: INTRO_CC,
 });
-addFx("bloom-swell", 30, 36, { mode: "peak-decay", color: "#ffe0f7", peakOpacity: 0.68, brightnessBoost: 0.45 }, "intro2_bloom_settle");
+addFx("bloom-swell", 28, 33, { mode: "peak-decay", color: "#ffffff", peakOpacity: 0.46, brightnessBoost: 0.3 }, "intro2_bloom_settle");
 
-// === 4 ESCALATING CYCLES (f=60..530) — DISTINCT PROGRESSION EACH CYCLE ===
-const CYCLE_BASES = [60, 178, 296, 414];
+// === 4 ESCALATING CYCLES (f=57..529, 118f each) — 100% SOLO BOCCHI WITH BREATHING-ROOM WIDE <-> MEDIUM <-> CU ===
+const CYCLE_BASES = [57, 175, 293, 411];
 const SLOTS_LAYOUT = [
-  { key: "A", offset: 0, len: 13, zoom: [1.14, 1.0], rot: [-1.6, 0.6], punch: 0.11, shake: 9 },
-  { key: "B", offset: 13, len: 21, zoom: [1.0, 1.12], rot: [0.8, -0.8], punch: 0.05, shake: 0, dark: true },
-  { key: "C", offset: 34, len: 9, zoom: [1.12, 1.0], rot: [-1.0, 0.4], punch: 0.08, shake: 0, mono: true },
-  { key: "D", offset: 43, len: 15, zoom: [1.15, 1.0], rot: [1.8, -0.8], punch: 0.11, shake: 11 },
-  { key: "E", offset: 58, len: 15, zoom: [1.12, 1.0], rot: [-1.4, 0.6], punch: 0.09, shake: 7 },
-  { key: "F", offset: 73, len: 11, zoom: [1.13, 1.0], rot: [1.2, -0.6], punch: 0.08, shake: 0 },
-  { key: "G", offset: 84, len: 9, zoom: [1.14, 1.02], rot: [-1.5, 0.8], punch: 0.1, shake: 9 },
-  { key: "H", offset: 93, len: 13, zoom: [1.02, 1.13], rot: [1.0, -1.0], punch: 0.08, shake: 0 },
-  { key: "I", offset: 106, len: 12, zoom: [1.14, 1.0], rot: [-1.6, 0.8], punch: 0.11, shake: 10 },
+  { key: "S01", offset: 0, len: 16, zoom: [1.09, 1.0], rot: [-1.8, 0.8], punch: 0.11, shake: 9 },
+  { key: "S02", offset: 16, len: 22, zoom: [1.0, 1.12], rot: [1.2, -1.2], punch: 0.08, shake: 5, dark: true },
+  { key: "S03", offset: 38, len: 7, zoom: [1.08, 1.0], rot: [-1.2, 0.6], punch: 0.1, shake: 5, mono: true },
+  { key: "S04", offset: 45, len: 15, zoom: [1.09, 1.0], rot: [1.8, -0.9], punch: 0.11, shake: 10 },
+  { key: "S05", offset: 60, len: 15, zoom: [1.0, 1.1], rot: [-1.5, 0.8], punch: 0.1, shake: 8 },
+  { key: "S06", offset: 75, len: 11, zoom: [1.08, 1.0], rot: [1.4, -0.8], punch: 0.1, shake: 7 },
+  { key: "S07", offset: 86, len: 10, zoom: [1.09, 1.0], rot: [-1.6, 0.9], punch: 0.11, shake: 9 },
+  { key: "S08", offset: 96, len: 8, zoom: [1.0, 1.1], rot: [1.4, -1.0], punch: 0.1, shake: 9, burst: true },
+  { key: "S09", offset: 104, len: 6, zoom: [1.08, 1.0], rot: [-1.4, 0.8], punch: 0.11, shake: 10, burst: true },
+  { key: "S10", offset: 110, len: 4, zoom: [1.08, 1.0], rot: [1.4, -0.7], punch: 0.12, shake: 10, burst: true },
+  { key: "S11", offset: 114, len: 4, zoom: [1.1, 1.0], rot: [-1.6, 0.7], punch: 0.12, shake: 11, burst: true },
 ];
 
-// Each cycle progresses through fresh scenes instead of repeating 9 static faces
+// 100% SOLO BOCCHI — Alternating Wide/Atmosphere <-> Waist-Up/Chest-Up Medium <-> Selective Eye CU
 const CYCLE_SCENES = [
-  // Cycle 1: Maid transformation, hands, dark aura & eye reveal (crisp + black shutters)
+  // Cycle 1: Maid sparkle waist -> Crimson stare -> B&W bust -> Guitar waist -> Dark aura waist -> Heart hands -> Tight eyes -> Wide sky -> Maid sparkle B -> Les Paul strum -> Guitar mid
   {
-    A: "maid_tilt_lower",
-    B: "crimson_maid",
-    C: "bw_sketch_glow",
-    D: "heart_hands_cu",
-    E: "dark_aura_heart_a",
-    F: "maid_tilt_face",
-    G: "eyes_snap_open",
-    H: "dark_aura_heart_b",
-    I: "guitar_shred_a",
+    S01: "bocchi_maid_sparkle_a",
+    S02: "bocchi_crimson_stare",
+    S03: "bocchi_bw_sketch_bust",
+    S04: "bocchi_guitar_waist",
+    S05: "bocchi_dark_aura_a",
+    S06: "bocchi_heart_hands",
+    S07: "bocchi_eyes_open_cu",
+    S08: "night_sky_wide",
+    S09: "bocchi_maid_sparkle_b",
+    S10: "bocchi_lespaul_strum",
+    S11: "bocchi_guitar_mid",
   },
-  // Cycle 2: Rock rehearsal, Les Paul guitar, drumsticks, Marshall amp & wide stage (smooth whip-blurs)
+  // Cycle 2 (Smooth BlurMoCurves Flow): Guitar waist -> Shadow maid bust -> B&W stage eyes -> Room wide -> Pastel bust -> Marshall amp -> Crimson peace -> Dark aura B -> Les Paul strum -> Stage eyes -> Sky smile wide
   {
-    A: "lespaul_swing",
-    B: "marshall_amp",
-    C: "drumsticks_hit_a",
-    D: "lespaul_strum_a",
-    E: "guitar_tilt_up",
-    F: "stage_banner",
-    G: "stage_eyes_blink",
-    H: "stage_wide",
-    I: "guitar_shred_b",
+    S01: "bocchi_guitar_waist",
+    S02: "bocchi_shadow_maid_bust",
+    S03: "bocchi_stage_eyes_cu",
+    S04: "bocchi_room_wide",
+    S05: "bocchi_pastel_bust",
+    S06: "marshall_amp_wide",
+    S07: "bocchi_crimson_peace",
+    S08: "bocchi_dark_aura_b",
+    S09: "bocchi_lespaul_strum",
+    S10: "bocchi_eyes_open_cu",
+    S11: "bocchi_sky_wide",
   },
-  // Cycle 3: High-contrast neon overdrive, fast sweeps, drumsticks, dark aura & starry sky (RGB split + purple shutters)
+  // Cycle 3 (S_TimeWarpRGB ON + Purple TimeSlice): Guitar mid -> Crimson peace -> B&W bust -> Maid sparkle B -> Dark aura B -> Kessoku T-shirt -> Tight eyes -> Night sky wide -> Guitar waist -> Heart hands -> Maid sparkle A
   {
-    A: "guitar_boot_sweep",
-    B: "crimson_maid",
-    C: "bw_sketch_glow",
-    D: "drumsticks_hit_b",
-    E: "lespaul_strum_b",
-    F: "heart_hands_cu",
-    G: "dark_aura_heart_b",
-    H: "night_sky",
-    I: "guitar_shred_a",
+    S01: "bocchi_guitar_mid",
+    S02: "bocchi_crimson_peace",
+    S03: "bocchi_bw_sketch_bust",
+    S04: "bocchi_maid_sparkle_b",
+    S05: "bocchi_dark_aura_b",
+    S06: "bocchi_kessoku_tshirt",
+    S07: "bocchi_eyes_open_cu",
+    S08: "night_sky_wide",
+    S09: "bocchi_guitar_waist",
+    S10: "bocchi_heart_hands",
+    S11: "bocchi_maid_sparkle_a",
   },
-  // Cycle 4: Climax — rock guitar, Kessoku Band T-shirt, sky burst, stage eyes & triumphant smile (max RGB + smooth whips)
+  // Cycle 4 (Max S_TimeWarpRGB Climax -> Finale): Guitar waist -> Crimson stare -> B&W stage eyes -> Dark aura A -> Room wide -> Kessoku T-shirt -> Sky smile wide -> Tight eyes -> Les Paul strum -> Maid sparkle B -> Smiling Bocchi bust finale
   {
-    A: "guitar_shred_b",
-    B: "kessoku_tshirt",
-    C: "stage_eyes_blink",
-    D: "lespaul_swing",
-    E: "maid_tilt_mid",
-    F: "dark_aura_heart_a",
-    G: "guitar_sky_burst",
-    H: "stage_eyes_glow",
-    I: "finale_smile",
+    S01: "bocchi_guitar_waist",
+    S02: "bocchi_crimson_stare",
+    S03: "bocchi_stage_eyes_cu",
+    S04: "bocchi_dark_aura_a",
+    S05: "bocchi_room_wide",
+    S06: "bocchi_kessoku_tshirt",
+    S07: "bocchi_sky_wide",
+    S08: "bocchi_eyes_open_cu",
+    S09: "bocchi_lespaul_strum",
+    S10: "bocchi_maid_sparkle_b",
+    S11: "bocchi_finale_bust",
   },
 ];
 
 for (let c = 0; c < 4; c++) {
   const cycleNum = c + 1;
   const base = CYCLE_BASES[c];
-  const isShutterCycle = cycleNum === 1 || cycleNum === 3;
+  const isSliceCycle = cycleNum === 1 || cycleNum === 3;
   const isChromaCycle = cycleNum === 3 || cycleNum === 4;
   const shutterColor = cycleNum === 1 ? "#000000" : "#1C0830";
   const cycleGrade = CYCLE_CC[cycleNum];
@@ -506,19 +524,19 @@ for (let c = 0; c < 4; c++) {
 
   if (cycleNum === 3) {
     addFx(
-      "rgb-split",
+      "time-warp-rgb",
       base,
       base + 118,
-      { mode: "persistent", offsetPx: 8.5, offsetYPx: 1.8, fullFrame: true },
-      "c3_chroma",
+      { mode: "persistent", redOffset: 1, blueOffset: -1, prismPx: 1.5, prismYPx: 0.4 },
+      "c3_timewarp_rgb",
     );
   } else if (cycleNum === 4) {
     addFx(
-      "rgb-split",
+      "time-warp-rgb",
       base,
-      530,
-      { mode: "persistent", offsetPx: 12.5, offsetYPx: 2.8, fullFrame: true },
-      "c4_chroma",
+      529,
+      { mode: "persistent", redOffset: 2, blueOffset: -2, prismPx: 2.2, prismYPx: 0.6 },
+      "c4_timewarp_rgb",
     );
   }
 
@@ -530,52 +548,60 @@ for (let c = 0; c < 4; c++) {
     const endFrame = cycleNum === 4 && s === SLOTS_LAYOUT.length - 1 ? 530 : rawEnd;
 
     let transitionIn;
-    if (s === 0) {
-      transitionIn = { type: "whip-left", durationFrames: 4 };
-    } else if (slot.key === "C") {
-      transitionIn = { type: "crossfade", durationFrames: 4 };
-    } else if (slot.key === "G") {
-      transitionIn = { type: "crossfade", durationFrames: 3 };
-    } else if (!isShutterCycle) {
-      const whips = ["whip-left", "whip-right", "whip-up"];
-      transitionIn = { type: whips[(s + c) % whips.length], durationFrames: 4 };
+    if (slot.len <= 4) {
+      transitionIn = { type: s % 2 === 0 ? "whip-left" : "whip-right", durationFrames: 2 };
+    } else if (slot.len <= 6) {
+      transitionIn = { type: s % 2 === 0 ? "zoom-in" : "whip-right", durationFrames: 3 };
+    } else if (s === 0) {
+      transitionIn = { type: "whip-left", durationFrames: 5 };
+    } else if (slot.key === "S03") {
+      transitionIn = { type: "zoom-in", durationFrames: 4 };
+    } else if (slot.key === "S07") {
+      transitionIn = { type: "zoom-out", durationFrames: 4 };
+    } else if (!isSliceCycle) {
+      const flowMoves = ["whip-left", "whip-right", "zoom-in", "whip-up"];
+      transitionIn = { type: flowMoves[(s + c) % flowMoves.length], durationFrames: 5 };
     } else {
-      transitionIn =
-        slot.key === "B" || slot.key === "D" || slot.key === "E"
-          ? { type: s % 2 === 0 ? "whip-left" : "whip-right", durationFrames: 3 }
-          : { type: "zoom-in", durationFrames: 3 };
+      const crispMoves = ["whip-left", "whip-right", "zoom-in"];
+      transitionIn = { type: crispMoves[(s + c) % crispMoves.length], durationFrames: 4 };
     }
 
     const gradeOverride = slot.mono
       ? {
           ...cycleGrade,
+          sharpen: 0.68,
           grayscale: 1,
-          contrast: 1.85,
-          brightness: 1.06,
+          contrast: 2.0,
+          brightness: clipKey === "bocchi_bw_sketch_bust" ? 0.86 : 1.0,
           saturation: 0,
-          shadowCrush: 0.45,
-          glow: 0.9,
-          glowRadius: 18,
-          vignette: 0.65,
+          shadowCrush: 0.6,
+          blackCrushOffset: 0.12,
+          glow: 0.5,
+          glowThreshold: 0.78,
+          glowRadius: 14,
+          vignette: 0.62,
           tintOpacity: 0,
           highlightTintOpacity: 0,
         }
       : slot.dark
         ? {
             ...cycleGrade,
-            contrast: 1.44,
-            saturation: 1.48,
-            brightness: 0.92,
-            shadowCrush: 0.52,
-            glow: 0.68,
-            vignette: 0.58,
-            tintColor: clipKey === "crimson_maid" ? "#c40044" : "#5e17eb",
-            tintOpacity: 0.22,
+            contrast: 1.5,
+            saturation: 1.52,
+            brightness: 0.9,
+            shadowCrush: 0.58,
+            blackCrushOffset: 0.11,
+            glow: 0.54,
+            glowThreshold: 0.74,
+            vignette: 0.56,
+            tintColor: clipKey.startsWith("bocchi_crimson") ? "#b80036" : "#3a0fd6",
+            tintOpacity: 0.1,
+            highlightTintOpacity: 0.03,
           }
         : cycleGrade;
 
     const shakeIntensity = isChromaCycle
-      ? Math.round(slot.shake * 1.25)
+      ? Math.round(slot.shake * 1.15)
       : slot.shake;
 
     addShot(clipKey, startFrame, endFrame, {
@@ -585,7 +611,7 @@ for (let c = 0; c < 4; c++) {
       camera: {
         punchOnStart: slot.punch,
         ...(shakeIntensity > 0
-          ? { shake: { intensity: shakeIntensity, decayFrames: 6, axis: "xy" } }
+          ? { shake: { intensity: shakeIntensity, decayFrames: Math.min(6, slot.len), axis: "xy" } }
           : {}),
       },
       transitionIn,
@@ -596,42 +622,68 @@ for (let c = 0; c < 4; c++) {
 
   addFx(
     "bloom-swell",
-    base + 32,
-    base + 38,
-    { mode: "bell", color: "#ffffff", peakOpacity: 0.78, brightnessBoost: 0.65 },
-    `c${cycleNum}_bc_bloom`,
-  );
-  addFx(
-    "bloom-swell",
-    base + 83,
-    base + 87,
-    { mode: "bell", color: "#ff77cc", peakOpacity: 0.62, brightnessBoost: 0.5 },
-    `c${cycleNum}_fg_bloom`,
+    base + 37,
+    base + 40,
+    { mode: "peak-decay", color: "#ffffff", peakOpacity: 0.38, brightnessBoost: 0.3 },
+    `c${cycleNum}_s03_peak`,
   );
 
-  if (isShutterCycle) {
-    addFx("shutter-wipe", base + 12, base + 13, { mode: "full", color: shutterColor }, `c${cycleNum}_sh_ab1`);
-    addFx("shutter-wipe", base + 14, base + 15, { mode: "full", color: shutterColor }, `c${cycleNum}_sh_ab2`);
-    addFx("shutter-wipe", base + 42, base + 43, { mode: "bottom", color: shutterColor, coverage: 0.54 }, `c${cycleNum}_sh_cd1`);
-    addFx("shutter-wipe", base + 43, base + 44, { mode: "top", color: shutterColor, coverage: 0.54 }, `c${cycleNum}_sh_cd2`);
-    addFx("shutter-wipe", base + 72, base + 73, { mode: "left", color: shutterColor, coverage: 0.54 }, `c${cycleNum}_sh_ef1`);
-    addFx("shutter-wipe", base + 73, base + 74, { mode: "right", color: shutterColor, coverage: 0.54 }, `c${cycleNum}_sh_ef2`);
-    addFx("shutter-wipe", base + 100, base + 101, { mode: "bottom", color: shutterColor, coverage: 0.54 }, `c${cycleNum}_sh_h1`);
-    addFx("shutter-wipe", base + 101, base + 102, { mode: "top", color: shutterColor, coverage: 0.54 }, `c${cycleNum}_sh_h2`);
-    addFx("shutter-wipe", base + 105, base + 106, { mode: "left", color: shutterColor, coverage: 0.54 }, `c${cycleNum}_sh_hi1`);
-    addFx("shutter-wipe", base + 106, base + 107, { mode: "right", color: shutterColor, coverage: 0.54 }, `c${cycleNum}_sh_hi2`);
-    addFx("shutter-wipe", base + 111, base + 112, { mode: "top", color: shutterColor, coverage: 0.54 }, `c${cycleNum}_sh_i1`);
-    addFx("shutter-wipe", base + 112, base + 113, { mode: "bottom", color: shutterColor, coverage: 0.54 }, `c${cycleNum}_sh_i2`);
-    addFx("shutter-wipe", base + 115, base + 117, { mode: "right", color: shutterColor, coverage: 0.54 }, `c${cycleNum}_sh_i3`);
+  if (isSliceCycle) {
+    const sliceTintOpacity = cycleNum === 1 ? 0.24 : 0.36;
+    addFx("shutter-wipe", base + 14, base + 15, { mode: "full", color: shutterColor }, `c${cycleNum}_sh_s01_a`);
+    addFx("shutter-wipe", base + 16, base + 17, { mode: "full", color: shutterColor }, `c${cycleNum}_sh_s01_b`);
+
+    addFx(
+      "shutter-wipe",
+      base + 44,
+      base + 45,
+      { mode: "bottom", color: shutterColor, coverage: 0.52 },
+      `c${cycleNum}_sh_s04`,
+    );
+    addFx(
+      "time-slice",
+      base + 74,
+      base + 76,
+      { orientation: "vertical", slices: 2, frameOffset: -3, spatialShiftPx: 18, phase: 1, tintColor: shutterColor, tintOpacity: sliceTintOpacity },
+      `c${cycleNum}_ts_s06`,
+    );
+    addFx(
+      "time-slice",
+      base + 96,
+      base + 98,
+      { orientation: "horizontal", slices: 4, frameOffset: -3, spatialShiftPx: 16, phase: 0, tintColor: shutterColor, tintOpacity: sliceTintOpacity },
+      `c${cycleNum}_ts_s08`,
+    );
+    addFx(
+      "shutter-wipe",
+      base + 103,
+      base + 104,
+      { mode: "top", color: shutterColor, coverage: 0.52 },
+      `c${cycleNum}_sh_s09`,
+    );
+    addFx(
+      "time-slice",
+      base + 110,
+      base + 112,
+      { orientation: "horizontal", slices: 2, frameOffset: -2, spatialShiftPx: 18, phase: 1, tintColor: shutterColor, tintOpacity: sliceTintOpacity },
+      `c${cycleNum}_ts_s10`,
+    );
+    addFx(
+      "time-slice",
+      base + 114,
+      base + 116,
+      { orientation: "vertical", slices: 4, frameOffset: -2, spatialShiftPx: 18, phase: 1, tintColor: shutterColor, tintOpacity: sliceTintOpacity },
+      `c${cycleNum}_ts_s11`,
+    );
   }
 
   if (cycleNum === 2) {
     addFx(
-      "rgb-split",
-      base + 112,
+      "time-warp-rgb",
+      base + 113,
       base + 118,
-      { mode: "persistent", offsetPx: 8.5, offsetYPx: 1.5, fullFrame: true },
-      "c2_to_c3_chroma_ramp",
+      { mode: "persistent", redOffset: 1, blueOffset: -1, prismPx: 1.2, prismYPx: 0.3 },
+      "c2_to_c3_timewarp_ramp",
     );
   }
 }
@@ -641,7 +693,7 @@ addFx("impact-frame", 529, 530, { variant: "bw-high-contrast" }, "finale_hit");
 const timeline = {
   meta: {
     slug: "bocchi-ref1",
-    title: "Bocchi Dynamic 4-Act Edit",
+    title: "Solo Bocchi Breathing-Room Edit (1.aep Parity)",
     style: "velocity-flow",
     aspect: "1:1",
     width: 1080,
@@ -665,5 +717,5 @@ const timeline = {
 mkdirSync(path.dirname(OUT_EDIT), { recursive: true });
 writeFileSync(OUT_EDIT, `${JSON.stringify(timeline, null, 2)}\n`, "utf8");
 console.log(
-  `Wrote ${OUT_EDIT} (${shots.length} dynamic 4-act Bocchi shots, ${fxTrack.length} FX events, ${TOTAL_FRAMES}f @ ${FPS}fps)`,
+  `Wrote ${OUT_EDIT} (${shots.length} 100%-solo-Bocchi breathing-room shots, ${fxTrack.length} FX events, ${TOTAL_FRAMES}f @ ${FPS}fps)`,
 );

@@ -87,6 +87,7 @@ export function cubicBezier(
 
 const EASING_MAP: Record<EasingName, (t: number) => number> = {
   linear: (t) => t,
+  expoIn: (t) => (t <= 0 ? 0 : Math.pow(2, 10 * t - 10)),
   expoOut: (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)),
   expoInOut: (t) => {
     if (t <= 0) return 0;

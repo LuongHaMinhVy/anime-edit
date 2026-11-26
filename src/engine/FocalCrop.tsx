@@ -108,6 +108,11 @@ export interface FocalCropProps {
   viewportWidth?: number;
   viewportHeight?: number;
   sourceAspect?: number;
+  /**
+   * Optional explicit frame index inside the prepared clip (used by temporal
+   * passes like `time-warp-rgb` and `time-slice` mounted inside a 1-frame Sequence).
+   */
+  explicitClipFrame?: number;
 }
 
 export const FocalCrop: React.FC<FocalCropProps> = ({
@@ -117,6 +122,7 @@ export const FocalCrop: React.FC<FocalCropProps> = ({
   viewportWidth = 1080,
   viewportHeight = 1080,
   sourceAspect = 16 / 9,
+  explicitClipFrame,
 }) => {
   const progress =
     durationFrames > 1 ? clamp01(localFrame / (durationFrames - 1)) : 0;
@@ -139,6 +145,20 @@ export const FocalCrop: React.FC<FocalCropProps> = ({
     return null;
   }
 
+  const maxClipFrame =
+    typeof shot.preparedFrames === "number" && shot.preparedFrames > 0
+      ? shot.preparedFrames - 1
+      : undefined;
+  const clampedStartFrom =
+    explicitClipFrame !== undefined
+      ? Math.max(
+          0,
+          maxClipFrame !== undefined
+            ? Math.min(maxClipFrame, Math.round(explicitClipFrame))
+            : Math.round(explicitClipFrame),
+        )
+      : undefined;
+
   return (
     <div
       style={{
@@ -151,6 +171,7 @@ export const FocalCrop: React.FC<FocalCropProps> = ({
     >
       <OffthreadVideo
         src={staticFile(shot.preparedSrc)}
+        startFrom={clampedStartFrom}
         muted
         style={{
           position: "absolute",

@@ -73,10 +73,16 @@ All source files are `1920x1080` (`23.976fps`); `focalPoint` and `scale` are tun
 
 ---
 
-## 3. Engine Gaps to Close Before Rendering `bocchi-ref1`
+## 3. Engine Upgrades Implemented (Including Direct `references/1.aep` Decode)
 
-Our current `anime-edit-skill-maker` v1 engine already supports `1:1` (`1080x1080`) at `30fps`, `FocalCrop`, `BeatCameraRig` (`whip-*`, `zoom-in`, `crossfade`, `punchOnStart`), and `FxStack` (`gradeOverride`, `flash`, `rgb-split`). To faithfully reproduce `1.mp4`'s signature look, **3 small modular upgrades** are needed:
+Decoding `references/1.aep` via `pnpm run analyze:aep -- --input references/1.aep` revealed the exact 2-stage AE pipeline (`raw love potions_prob3` 5-layer CC comp + `love potions` 381-layer master comp) and the true **11-cut accelerating cycle cadence** (`118f` per cycle starting at `f=57`, `175`, `293`, `411`):
 
-1. **`shutter-wipe` FX pass** (registered in `src/engine/fx/registry.ts`): renders 1-2f full-frame blink or half-frame (`top`, `bottom`, `left`, `right`) black (`#000000` in Cycle 1) and deep-purple (`#1C0830` in Cycle 3) shutter wipes.
-2. **True full-frame SVG RGB Chromatic Split pass** (`feColorMatrix` + `feOffset` channel separation): upgrades `RgbSplitFX` to support `mode: "persistent"` for Cycle 3-4 so red/cyan/green channel fringes wrap around characters across the whole frame rather than only edge box-shadows.
-3. **Directional Horizontal Blur + Bloom Dissolve**: adds `blurX` SVG `feGaussianBlur stdDeviation="X 0"` in `BeatCameraRig` for whip transitions + soft white/pink bloom peak during `Intro-1 -> Intro-2`, `B -> C`, and `F -> G`.
+`16f -> 22f -> 7f -> 15f -> 15f -> 11f -> 10f -> 8f -> 6f -> 4f -> 4f` (`sum = 118f`).
+
+Implemented in the Remotion engine:
+
+1. **True `S_TimeWarpRGB` + `BCC4Prism` (`time-warp-rgb`)**: renders R at `frame + redOffset`, G at `frame`, B at `frame + blueOffset` via lossless `screen` channel sum so static pixels remain razor-sharp while movement, whips, and cuts emit RGB trails (activates at `f=293 = 9.77s`, matching `1.aep` `L162` & `L17`).
+2. **Continuous `S_Flicker` (`flicker`)**: deterministic bounded micro-exposure pulse across `f=0..529` (`L2`).
+3. **True SVG Arithmetic Unsharp Mask (`sharpen`, `unsharpRadius`) + S-curve Shadow Crush + Optical Deep Glow** (`AnimeCCFilter.tsx`): crisps anime lineart BEFORE Deep Glow, matching `ADBE Sharpen + ADBE Unsharp Mask2 -> Curves/Lumetri -> S_Glow`.
+4. **Real Temporal `S_TimeSlice` (`time-slice`) + `shutter-wipe` (`ADBE Fill`)**: alternating horizontal/vertical bands sampling `frame - 2..-3` with overscan-safe lateral slip and optional `#000000` / `#1C0830` tint.
+5. **Directional Blur + Bloom Swell + Overscan Safety (`BeatCameraRig` / `FocalCrop`)**: `whip-*` directional `feGaussianBlur` with vertical overscan boost and `bloom-swell` transitions.

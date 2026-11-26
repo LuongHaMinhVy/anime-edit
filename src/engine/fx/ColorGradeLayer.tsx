@@ -72,9 +72,9 @@ export const ColorGradeLayer: React.FC<ColorGradeLayerProps> = ({
             position: "absolute",
             inset: 0,
             pointerEvents: "none",
-            background: `radial-gradient(ellipse at 50% 35%, ${merged.highlightTintColor} 0%, rgba(0,0,0,0) 75%)`,
-            opacity: Math.min(0.55, Math.max(0, merged.highlightTintOpacity ?? 0)),
-            mixBlendMode: "screen",
+            background: `radial-gradient(ellipse at 50% 35%, ${merged.highlightTintColor} 0%, rgba(0,0,0,0) 70%)`,
+            opacity: Math.min(0.28, Math.max(0, merged.highlightTintOpacity ?? 0)),
+            mixBlendMode: "soft-light",
           }}
         />
       ) : null}
