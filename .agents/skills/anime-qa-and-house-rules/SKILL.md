@@ -1,11 +1,9 @@
 ---
 name: anime-qa-and-house-rules
 description: >-
-  Use before reporting any anime edit render as complete, and whenever black edges appear during
-  shake/whip/time-slice transitions, faces get cropped off in 9:16 or 1:1, wrong characters appear,
-  clips freeze at the tail, cuts drift off beat, CC shadows turn muddy, flashes strobe too
-  aggressively, or text collides with TikTok UI. Holds anime-edit house rules, battle-tested
-  pitfalls, the independent critic loop, and the mandatory Visual QA verification loop.
+  Use when verifying or reporting any anime edit render as complete, or whenever black edges appear
+  on shake/whip/time-slice transitions, faces crop off, clips freeze at the tail, cuts drift off
+  beat, CC shadows turn muddy, flashes strobe, or text collides with TikTok UI.
 ---
 
 # Anime Edit QA and House Rules

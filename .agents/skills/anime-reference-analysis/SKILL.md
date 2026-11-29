@@ -1,11 +1,9 @@
 ---
 name: anime-reference-analysis
 description: >-
-  Use when studying or replicating the pacing, cuts, velocity curves, camera shake, flashes,
-  transitions, color correction, or text accents of a reference TikTok anime edit: extracting
-  60-frame contact sheets with `analyze:ref`, decoding After Effects `.aep` project files directly
-  with `analyze:aep`, reading exact frame-by-frame motion numbers, and translating them into an
-  `edit.json` spec.
+  Use when studying or replicating the pacing, loop structure, cuts, velocity curves, camera shake,
+  transitions, color correction, or text accents of a reference TikTok anime edit or After Effects
+  .aep project before building edit.json.
 ---
 
 # Anime Reference Analysis
@@ -34,12 +32,11 @@ counts alone. Extract consecutive 60-frame sheets from `.mp4` — and whenever a
    - **Exact master FX activation times:** e.g. `S_Flicker` (`0.00s..end`), `S_TimeWarpRGB` +
      `BCC4Prism` (exact cycle onset frame), `S_TimeSlice` vs `ADBE Fill` blinks, `S_BlurMoCurves`.
 
-2. **Extract 60-frame contact sheets from the reference `.mp4`:**
+2. **Audit loop periodicity & extract 60-frame contact sheets from the reference `.mp4`:**
    ```powershell
    pnpm run analyze:ref -- --input references/<ref>.mp4 --out-dir out/ref-analysis/<slug>
    ```
-   Review `frames_NNNN_MMMM.png` in order. Re-run with `--window start:end` to inspect tight drop
-   sequences at full clarity.
+   First check macro structure for **loop periodicity** (`#loopvember` or multi-cycle TikTok uploads where an intro skit precedes a `6-8s` core loop repeated 2-4x, plus any **frame-within-frame match-cut** where a Polaroid/phone/panel image matches the incoming full-screen shot). Isolate one canonical loop cycle with `--window start:end` and review `frames_NNNN_MMMM.png` in order.
 
 3. **Record numbers, not adjectives:**
    - **Cuts & pacing:** exact frame number of every real scene cut, shot length in frames during

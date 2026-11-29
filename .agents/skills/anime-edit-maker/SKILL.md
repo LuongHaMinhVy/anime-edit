@@ -1,17 +1,8 @@
 ---
 name: anime-edit-maker
 description: >-
-  Use when creating a beat-synced anime edit video in Remotion from audio and anime footage
-  (either a folder of pre-cut clips/scenepacks or a full anime episode): extracting audio beats,
-  bass, and drops, indexing clips or detecting scenes, dissecting reference MP4s or After Effects
-  `.aep` projects, curating dynamic scenes, generating or editing `edit.json` in one of the style
-  packs (`velocity-flow`, `hard-beat-impact`, `cinematic-typo`, `ae-flow-overdrive`,
-  `soft-glaze-flow`, `pop-spin-bounce`), baking retimed proxy clips, applying AE-grade FX
-  (`time-warp-rgb`, `flicker`, `time-slice`, `shutter-wipe`, `split-curtain`, `desat-pulse`,
-  `bloom-swell`, `spin-cw`/`spin-ccw`, `film-strip`, `focus-rack`, Unsharp Mask + Deep Glow CC),
-  linting, and rendering stills/MP4 across 9:16, 16:9, 4:3, 1:1, or 4:5 and 24/30/60 fps. Read
-  `anime-qa-and-house-rules` before judging any render and `anime-reference-analysis` when
-  matching a TikTok or `.aep` reference edit.
+  Use when creating, retiming, color-grading, or rendering a beat-synced anime edit in Remotion
+  from audio and anime clips/episodes or After Effects .aep references in anime-edit-skill-maker.
 ---
 
 # Anime Edit Maker
@@ -22,7 +13,7 @@ and lightweight kinetic text overlays.
 
 ## Hard rules
 
-- Use `pnpm` exclusively (`pnpm run`, `pnpm exec`, `pnpm install`). Never use `npm` or `npx`.
+- Use `pnpm` exclusively (`pnpm run`, `pnpm exec`, `pnpm dlx`, `pnpm install`).
 - Never open, print, or commit `.env.local`. `align:lyrics` reads `ELEVENLABS_API_KEY` via
   `node --env-file=.env.local`. Always run `--dry-run` first before any live ElevenLabs call.
 - Zero emojis, emoticons, or decorative Unicode symbols in code, docs, timelines, logs, or replies.
@@ -33,6 +24,9 @@ and lightweight kinetic text overlays.
   `"minterpolate"`.
 - Always curate across the entire footage pack and inspect rendered contact sheets (`overview.png`
   and `transitions.png`) before reporting a video as done (see `anime-qa-and-house-rules`).
+- When inventing or A/B-testing novel 3-6 second custom transitions or speed-graph moves before
+  adding them to `src/engine/fx/`, prototype them first in `d:\code\creative-editor-lab` using
+  `creative-editor` and graduate proven moves cleanly.
 
 ## Reference docs (read when relevant)
 
@@ -44,10 +38,10 @@ and lightweight kinetic text overlays.
 
 | Component | Path |
 | --- | --- |
-| Core types, timing, safe areas | `src/engine/types.ts`, `timing.ts`, `safeArea.ts` |
-| Video framing & camera/transitions | `src/engine/FocalCrop.tsx`, `BeatCameraRig.tsx` |
-| Optical CC (Unsharp Mask, Shadow Crush, Deep Glow) | `src/engine/fx/AnimeCCFilter.tsx`, `ColorGradeLayer.tsx` |
-| Extensible FX registry & AE-parity passes (`time-warp-rgb`, `flicker`, `time-slice`, `shutter-wipe`, `split-curtain`, `desat-pulse`, `bloom-swell`, `impact-frame`, `flash`, `rgb-split`, `glitch-slice`, `vignette-pulse`, `letterbox`, `overlay-video`) | `src/engine/fx/` |
+| Core types, Flow easing curves, safe areas | `src/engine/types.ts`, `timing.ts` (`flowFastIn`, `flowSnapOut`, `flowGraphS`, `flowElastic`, `flowOvershoot`), `safeArea.ts` |
+| Video framing, RSMB motion blur & camera/transitions | `src/engine/FocalCrop.tsx`, `BeatCameraRig.tsx` (`camera.motionBlurAmount`) |
+| Optical CC (Unsharp Mask, Shadow Crush, Deep Glow 2, Film Halation, Magic Bullet Film Looks) | `src/engine/fx/AnimeCCFilter.tsx` (`glowQuality: "deep2"`, `halation`), `ColorGradeLayer.tsx` (`filmLook`) |
+| Extensible FX registry & 19 AE-parity passes (`time-warp-rgb`, `flicker`, `time-slice`, `shutter-wipe`, `split-curtain`, `desat-pulse`, `bloom-swell`, `impact-frame`, `flash`, `rgb-split`, `glitch-slice`, `vignette-pulse`, `letterbox`, `overlay-video`, `twitch`, `lens-flare`, `vhs-retro`, `particles`, `light-rays`) | `src/engine/fx/` |
 | Lightweight kinetic text overlays | `src/engine/text/`, `src/engine/fonts.ts` |
 | 5-layer composition & 5 aspect roots | `src/compositions/AnimeEdit.tsx`, `src/Root.tsx` |
 | Style packs (`velocity-flow`, `hard-beat-impact`, `cinematic-typo`, `ae-flow-overdrive`, `soft-glaze-flow`, `pop-spin-bounce`) | `src/styles/` |
