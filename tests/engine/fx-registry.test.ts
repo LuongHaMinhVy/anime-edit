@@ -23,13 +23,18 @@ describe("FX registry and v1/AE passes", () => {
       "flicker",
       "glitch-slice",
       "impact-frame",
+      "lens-flare",
       "letterbox",
+      "light-rays",
       "overlay-video",
+      "particles",
       "rgb-split",
       "shutter-wipe",
       "split-curtain",
       "time-slice",
       "time-warp-rgb",
+      "twitch",
+      "vhs-retro",
       "vignette-pulse",
     ]);
   });

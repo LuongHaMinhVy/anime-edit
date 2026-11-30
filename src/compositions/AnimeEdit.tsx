@@ -15,6 +15,8 @@ import {
   type TimeSliceOrientation,
 } from "../engine/fx/TimeSliceFX.tsx";
 import { resolveTimeWarpRgbParams } from "../engine/fx/TimeWarpRgbFX.tsx";
+import { resolveMagicBulletGrade } from "../engine/fx/MagicBulletConfig.ts";
+import { sampleTwitchOffset } from "../engine/fx/TwitchFX.tsx";
 import { TextOverlayLayer } from "../engine/text/TextOverlayLayer.tsx";
 import { applyEasing } from "../engine/timing.ts";
 import type {
@@ -269,17 +271,44 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
       ).filter((b) => b.isDisplaced)
     : [];
 
-  // Unified optical Anime CC grade (Unsharp Mask -> Shadow Crush -> Grayscale -> Deep Glow -> optional spatial chroma)
+  // Active Video Copilot Twitch event (overscan-safe geometric slide/scale/blur + chroma boost)
+  const activeTwitchEvent = combinedFxTrack.find(
+    (ev) =>
+      ev.type === "twitch" &&
+      frame >= ev.startFrame &&
+      frame < ev.endFrame,
+  );
+  const twitchSample = activeTwitchEvent
+    ? sampleTwitchOffset(
+        frame - activeTwitchEvent.startFrame,
+        Math.max(1, activeTwitchEvent.endFrame - activeTwitchEvent.startFrame),
+        activeTwitchEvent.params ?? {},
+        meta.width,
+      )
+    : null;
+
+  // Unified optical Anime CC grade (Unsharp Mask -> Shadow Crush -> Grayscale -> Deep Glow 2 -> Halation -> optional spatial chroma)
   const mergedGrade: ColorGradeTokens = {
     ...stylePack.grade,
     ...(activeShot?.gradeOverride ?? {}),
   };
+  const effectiveChromaX = Math.max(
+    activeChroma.x,
+    twitchSample?.active ? twitchSample.rgbShiftPx : 0,
+  );
+  const effectiveChromaY = activeChroma.y;
+  const resolvedMb = resolveMagicBulletGrade(mergedGrade);
   const hasOpticalCC =
-    (mergedGrade.sharpen ?? 0) > 0.01 ||
+    (mergedGrade.sharpen ?? 0) + (mergedGrade.pop ?? 0) * 0.45 > 0.01 ||
     (mergedGrade.shadowCrush ?? 0) > 0.01 ||
-    (mergedGrade.grayscale ?? 0) > 0.01 ||
+    resolvedMb.grayscale > 0.01 ||
     (mergedGrade.glow ?? mergedGrade.glowIntensity ?? 0) > 0.02 ||
-    (!hasTimeWarpRgb && (activeChroma.x > 0.3 || activeChroma.y > 0.3));
+    resolvedMb.halation > 0.02 ||
+    resolvedMb.diffusion > 0.02 ||
+    Math.abs(mergedGrade.temperature ?? 0) > 0.01 ||
+    Math.abs(mergedGrade.tint ?? 0) > 0.01 ||
+    Math.abs(mergedGrade.exposure ?? 0) > 0.01 ||
+    (!hasTimeWarpRgb && (effectiveChromaX > 0.3 || effectiveChromaY > 0.3));
 
   const ccFilterId = `anime-cc-${frame}`;
   const twRedId = `tw-r-${frame}`;
@@ -335,8 +364,8 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
         <AnimeCCSvgDefs
           filterId={ccFilterId}
           grade={mergedGrade}
-          chromaX={hasTimeWarpRgb ? 0 : activeChroma.x}
-          chromaY={hasTimeWarpRgb ? 0 : activeChroma.y}
+          chromaX={hasTimeWarpRgb ? 0 : effectiveChromaX}
+          chromaY={hasTimeWarpRgb ? 0 : effectiveChromaY}
         />
       ) : null}
 
@@ -418,11 +447,22 @@ export const AnimeEdit: React.FC<EditTimeline> = (timeline) => {
         </Sequence>
       ))}
 
-      {/* Layers 2 & 3: Video Shot Stack + BeatCameraRig + TimeWarpRGB + TimeSlice + Optical CC */}
+      {/* Layers 2 & 3: Video Shot Stack + BeatCameraRig + TimeWarpRGB + TimeSlice + Twitch + Optical CC */}
       <AbsoluteFill
         style={{
           zIndex: 10,
-          filter: hasOpticalCC ? `url(#${ccFilterId})` : undefined,
+          filter: [
+            hasOpticalCC ? `url(#${ccFilterId})` : "",
+            twitchSample?.active && twitchSample.blurPx > 0.2
+              ? `blur(${twitchSample.blurPx.toFixed(2)}px)`
+              : "",
+          ]
+            .filter(Boolean)
+            .join(" ") || undefined,
+          transformOrigin: "50% 50%",
+          transform: twitchSample?.active
+            ? `translate3d(${twitchSample.translateX.toFixed(1)}px, ${twitchSample.translateY.toFixed(1)}px, 0) scale(${twitchSample.scaleBoost.toFixed(4)})`
+            : undefined,
         }}
       >
         {renderVideoComposite(frame, "main", false)}

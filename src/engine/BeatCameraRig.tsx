@@ -108,6 +108,17 @@ export function sampleBeatCamera(
     }
   }
 
+  // 2b. Optional RSMB-style directional motion blur driven by camera shake & punch speed
+  const mbAmount = Math.min(1, Math.max(0, camera?.motionBlurAmount ?? 0));
+  if (mbAmount > 0.01) {
+    const velX = Math.abs(translateX) * 0.24 * mbAmount;
+    const velY = Math.abs(translateY) * 0.24 * mbAmount;
+    const velScale = Math.abs(scale - 1) * 26 * mbAmount;
+    blurX = Math.max(blurX, velX + velScale * 0.5);
+    blurY = Math.max(blurY, velY + velScale * 0.5);
+    blurPx = Math.max(blurPx, Math.hypot(velX, velY) + velScale * 0.5);
+  }
+
   // 3. Incoming S_BlurMoCurves snap-in (opaque hard handoff for whip/zoom, smooth opacity only for crossfade)
   const inDur = transitionIn.durationFrames;
   if (

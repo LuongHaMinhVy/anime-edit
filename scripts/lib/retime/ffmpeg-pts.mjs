@@ -168,6 +168,23 @@ function buildVelocitySetptsExpression(curve, clipDurationSec) {
 }
 
 /**
+ * Magic Bullet Denoiser free FFmpeg equivalent using hqdn3d (spatial-temporal denoiser)
+ * plus optional deband for anime compression/banding cleanup.
+ */
+export function buildDenoiseFilter(denoise) {
+  if (!denoise || denoise === "none") return "";
+  if (denoise === "light") return "hqdn3d=1.5:1.5:4:4";
+  if (denoise === "medium") return "hqdn3d=3:2.5:6:5";
+  if (denoise === "strong") return "hqdn3d=5:4:8:7";
+  if (denoise === "anime-clean") {
+    return "hqdn3d=2:1.5:4:3,deband=1thr=0.015:2thr=0.015:3thr=0.015";
+  }
+  throw new Error(
+    `Unsupported denoise preset "${String(denoise)}". Expected none | light | medium | strong | anime-clean.`,
+  );
+}
+
+/**
  * Builds the FFmpeg setpts filter expression for constant or piecewise velocity retiming.
  */
 export function buildSetptsFilter(retime, clipDurationSec) {
@@ -284,16 +301,21 @@ export const ffmpegPtsAdapter = {
     outSec,
     targetFps,
     retime,
+    denoise,
     outputPath,
   }) {
     const clipDurationSec = outSec - inSec;
+    const denoiseFilter = buildDenoiseFilter(denoise);
     const setptsFilter = buildSetptsFilter(retime, clipDurationSec);
+    const videoFilter = denoiseFilter
+      ? `${denoiseFilter},${setptsFilter}`
+      : setptsFilter;
     return bakeClipWithVideoFilter({
       inputPath,
       inSec,
       outSec,
       targetFps,
-      videoFilter: setptsFilter,
+      videoFilter,
       outputPath,
     });
   },

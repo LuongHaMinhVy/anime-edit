@@ -1,5 +1,6 @@
 import type React from "react";
 import type { ColorGradeTokens } from "../types.ts";
+import { resolveMagicBulletGrade } from "./MagicBulletConfig.ts";
 
 export interface ColorGradeLayerProps {
   grade: ColorGradeTokens;
@@ -15,18 +16,22 @@ export const ColorGradeLayer: React.FC<ColorGradeLayerProps> = ({
   suppressLetterbox = false,
 }) => {
   const merged: ColorGradeTokens = { ...grade, ...(override ?? {}) };
+  const mb = resolveMagicBulletGrade(merged);
+
   const filterParts = [
-    `contrast(${merged.contrast.toFixed(3)})`,
-    `saturate(${merged.saturation.toFixed(3)})`,
-    `brightness(${merged.brightness.toFixed(3)})`,
-    ...(merged.grayscale && merged.grayscale > 0
-      ? [`grayscale(${Math.min(1, merged.grayscale).toFixed(3)})`]
+    `contrast(${mb.contrast.toFixed(3)})`,
+    `saturate(${mb.saturation.toFixed(3)})`,
+    `brightness(${mb.brightness.toFixed(3)})`,
+    ...(mb.grayscale > 0
+      ? [`grayscale(${Math.min(1, mb.grayscale).toFixed(3)})`]
       : []),
   ];
 
   const letterboxPct = suppressLetterbox
     ? 0
     : Math.min(25, Math.max(0, merged.letterbox * 100));
+
+  const grainFilterId = `anime-grain-${frame % 16}`;
 
   return (
     <>
@@ -40,40 +45,40 @@ export const ColorGradeLayer: React.FC<ColorGradeLayerProps> = ({
         }}
       />
 
-      {merged.shadowTintColor && (merged.shadowTintOpacity ?? 0) > 0 ? (
+      {mb.shadowTintColor && mb.shadowTintOpacity > 0 ? (
         <div
           style={{
             position: "absolute",
             inset: 0,
             pointerEvents: "none",
-            background: `radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 28%, ${merged.shadowTintColor} 100%)`,
-            opacity: Math.min(0.75, Math.max(0, merged.shadowTintOpacity ?? 0)),
+            background: `radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 28%, ${mb.shadowTintColor} 100%)`,
+            opacity: Math.min(0.75, Math.max(0, mb.shadowTintOpacity)),
             mixBlendMode: "multiply",
           }}
         />
       ) : null}
 
-      {merged.tintColor && (merged.tintOpacity ?? 0) > 0 ? (
+      {mb.tintColor && mb.tintOpacity > 0 ? (
         <div
           style={{
             position: "absolute",
             inset: 0,
             pointerEvents: "none",
-            backgroundColor: merged.tintColor,
-            opacity: Math.min(0.65, Math.max(0, merged.tintOpacity ?? 0)),
+            backgroundColor: mb.tintColor,
+            opacity: Math.min(0.65, Math.max(0, mb.tintOpacity)),
             mixBlendMode: "soft-light",
           }}
         />
       ) : null}
 
-      {merged.highlightTintColor && (merged.highlightTintOpacity ?? 0) > 0 ? (
+      {mb.highlightTintColor && mb.highlightTintOpacity > 0 ? (
         <div
           style={{
             position: "absolute",
             inset: 0,
             pointerEvents: "none",
-            background: `radial-gradient(ellipse at 50% 35%, ${merged.highlightTintColor} 0%, rgba(0,0,0,0) 70%)`,
-            opacity: Math.min(0.28, Math.max(0, merged.highlightTintOpacity ?? 0)),
+            background: `radial-gradient(ellipse at 50% 35%, ${mb.highlightTintColor} 0%, rgba(0,0,0,0) 70%)`,
+            opacity: Math.min(0.3, Math.max(0, mb.highlightTintOpacity)),
             mixBlendMode: "soft-light",
           }}
         />
@@ -90,7 +95,7 @@ export const ColorGradeLayer: React.FC<ColorGradeLayerProps> = ({
         />
       ) : null}
 
-      {merged.filmGrain > 0 ? (
+      {mb.grainOpacity > 0 ? (
         <svg
           style={{
             position: "absolute",
@@ -98,23 +103,26 @@ export const ColorGradeLayer: React.FC<ColorGradeLayerProps> = ({
             width: "100%",
             height: "100%",
             pointerEvents: "none",
-            opacity: Math.min(0.35, merged.filmGrain),
+            opacity: Math.min(0.38, mb.grainOpacity),
             mixBlendMode: "overlay",
           }}
         >
-          <filter id={`anime-grain-${frame % 12}`}>
+          <filter id={grainFilterId}>
             <feTurbulence
               type="fractalNoise"
-              baseFrequency="0.82"
+              baseFrequency={mb.grainBaseFrequency}
               numOctaves={2}
-              seed={(frame % 12) + 1}
+              seed={(frame % 16) + 1}
               stitchTiles="stitch"
             />
+            {!mb.grainColor ? (
+              <feColorMatrix type="saturate" values="0" />
+            ) : null}
           </filter>
           <rect
             width="100%"
             height="100%"
-            filter={`url(#anime-grain-${frame % 12})`}
+            filter={`url(#${grainFilterId})`}
           />
         </svg>
       ) : null}

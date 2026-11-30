@@ -1,4 +1,8 @@
-import { bakeClipWithVideoFilter, buildSetptsFilter } from "./ffmpeg-pts.mjs";
+import {
+  bakeClipWithVideoFilter,
+  buildDenoiseFilter,
+  buildSetptsFilter,
+} from "./ffmpeg-pts.mjs";
 
 export const ffmpegMinterpolateAdapter = {
   name: "ffmpeg-minterpolate",
@@ -9,12 +13,17 @@ export const ffmpegMinterpolateAdapter = {
     outSec,
     targetFps,
     retime,
+    denoise,
     outputPath,
   }) {
     const clipDurationSec = outSec - inSec;
+    const denoiseFilter = buildDenoiseFilter(denoise);
     const setptsFilter = buildSetptsFilter(retime, clipDurationSec);
+    const baseFilter = denoiseFilter
+      ? `${denoiseFilter},${setptsFilter}`
+      : setptsFilter;
     const videoFilter =
-      `${setptsFilter},minterpolate=fps=${targetFps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1`;
+      `${baseFilter},minterpolate=fps=${targetFps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1`;
 
     return bakeClipWithVideoFilter({
       inputPath,

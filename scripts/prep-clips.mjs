@@ -213,6 +213,7 @@ export async function prepareEditClips(editPath, opts = {}) {
       inSec: shot.source.inSec,
       outSec: shot.source.outSec,
       retime: shot.retime,
+      ...(shot.denoise && shot.denoise !== "none" ? { denoise: shot.denoise } : {}),
       targetFps: edit.meta.fps,
     });
 
@@ -230,6 +231,7 @@ export async function prepareEditClips(editPath, opts = {}) {
         targetFps: edit.meta.fps,
         targetFrames: requiredFrames,
         retime: shot.retime,
+        denoise: shot.denoise,
         outputPath,
       });
       actualFrames = bakeResult.actualFrames;

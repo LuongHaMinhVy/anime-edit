@@ -100,6 +100,15 @@ const EASING_MAP: Record<EasingName, (t: number) => number> = {
   backOut: cubicBezier(0.34, 1.48, 0.64, 1),
   cubicOut: (t) => 1 - Math.pow(1 - t, 3),
   whipSnap: cubicBezier(0.16, 1.0, 0.22, 1.0),
+  flowFastIn: cubicBezier(0.06, 0.92, 0.18, 1.0),
+  flowSnapOut: cubicBezier(0.82, 0.0, 0.94, 0.08),
+  flowGraphS: cubicBezier(0.86, 0.0, 0.14, 1.0),
+  flowElastic: (t) => {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    return 1 - Math.pow(2, -9 * t) * Math.cos(t * Math.PI * 2.5);
+  },
+  flowOvershoot: cubicBezier(0.18, 1.28, 0.42, 1.0),
   hold: (t) => (t >= 1 ? 1 : 0),
 };
 

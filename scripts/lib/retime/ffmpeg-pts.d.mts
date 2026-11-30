@@ -1,4 +1,8 @@
-import type { RetimeSpec, SupportedFps } from "../../../src/engine/types.ts";
+import type {
+  DenoisePreset,
+  RetimeSpec,
+  SupportedFps,
+} from "../../../src/engine/types.ts";
 
 export interface RetimeBuildArgs {
   inputPath: string;
@@ -7,6 +11,7 @@ export interface RetimeBuildArgs {
   targetFps: SupportedFps;
   targetFrames: number;
   retime: RetimeSpec;
+  denoise?: DenoisePreset;
   outputPath: string;
 }
 
@@ -20,6 +25,8 @@ export function probeVideoFrameCount(
   videoPath: string,
   ffprobeBin?: string,
 ): number;
+
+export function buildDenoiseFilter(denoise?: DenoisePreset | string): string;
 
 export function buildSetptsFilter(
   retime: RetimeSpec,

@@ -260,7 +260,11 @@ function checkStrobeRate(edit, errors) {
   const strobeEvents = [];
 
   for (const ev of edit.fxTrack ?? []) {
-    if (ev.type === "flash" || ev.type === "impact-frame") {
+    if (
+      ev.type === "flash" ||
+      ev.type === "impact-frame" ||
+      (ev.type === "twitch" && Number(ev.params?.lightAmount ?? 0) >= 0.5)
+    ) {
       strobeEvents.push({ frame: ev.startFrame, targetId: ev.id });
     }
   }

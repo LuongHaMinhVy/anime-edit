@@ -22,6 +22,11 @@ export type EasingName =
   | "backOut"
   | "cubicOut"
   | "whipSnap"
+  | "flowFastIn"
+  | "flowSnapOut"
+  | "flowGraphS"
+  | "flowElastic"
+  | "flowOvershoot"
   | "hold";
 
 export interface RetimeSpec {
@@ -83,6 +88,30 @@ export interface ClipCatalog {
   clips: ClipCatalogEntry[];
 }
 
+export type FilmLookPreset =
+  | "none"
+  | "kodak-2383"
+  | "fuji-velvia"
+  | "cyber-teal-orange"
+  | "midnight-violet"
+  | "cinestill-800t"
+  | "bleach-bypass"
+  | "warm-anime-gold"
+  | "noir-silver";
+
+export type FilmStockPreset =
+  | "none"
+  | "35mm-kodak"
+  | "16mm-gritty"
+  | "8mm-vintage";
+
+export type DenoisePreset =
+  | "none"
+  | "light"
+  | "medium"
+  | "strong"
+  | "anime-clean";
+
 export interface ColorGradeTokens {
   contrast: number;
   saturation: number;
@@ -95,6 +124,30 @@ export interface ColorGradeTokens {
   glowIntensity?: number;
   glowRadius?: number;
   glowThreshold?: number;
+  /** "deep2" enables 4-octave inverse-square optical bloom modeled after Deep Glow 2. */
+  glowQuality?: "standard" | "deep2";
+  /** Magic Bullet Colorista white-balance temperature (-1 cool blue .. +1 warm amber). */
+  temperature?: number;
+  /** Magic Bullet Colorista tint (-1 green .. +1 magenta). */
+  tint?: number;
+  /** Magic Bullet Colorista exposure trim in EV (-1..1). */
+  exposure?: number;
+  /** Magic Bullet Looks Diffusion / Pro-Mist silky highlight softness (0..1). */
+  diffusion?: number;
+  /** Magic Bullet Looks Pop midtone micro-contrast / clarity (0..1). */
+  pop?: number;
+  /** 35mm red-orange highlight halation modeled after Magic Bullet Film (0..1). */
+  halation?: number;
+  halationRadius?: number;
+  halationColor?: string;
+  /** Magic Bullet Looks style preset layered cleanly without lifting pure blacks. */
+  filmLook?: FilmLookPreset;
+  /** Magic Bullet Film stock emulation (grain size, chroma dye-cloud grain, halation). */
+  filmStock?: FilmStockPreset;
+  /** Film grain scale multiplier (0.5 fine .. 2.0 chunky). */
+  filmGrainSize?: number;
+  /** True for authentic RGB color dye-cloud film grain; false for monochrome silver grain. */
+  filmGrainColor?: boolean;
   shadowCrush?: number;
   blackCrushOffset?: number;
   sharpen?: number;
@@ -137,6 +190,8 @@ export interface EditShot {
   holdLastFrame?: boolean;
   gap?: "black";
   retime: RetimeSpec;
+  /** Magic Bullet Denoiser equivalent applied during FFmpeg clip baking (hqdn3d / deband). */
+  denoise?: DenoisePreset;
   framing: {
     focalX: number;
     focalY: number;
@@ -149,6 +204,8 @@ export interface EditShot {
   };
   camera?: {
     punchOnStart?: number;
+    /** Optional RSMB-style directional motion blur multiplier (0..1) applied to pan/zoom/shake. */
+    motionBlurAmount?: number;
     shake?: {
       intensity: number;
       decayFrames: number;
@@ -173,7 +230,12 @@ export type FxEventType =
   | "time-warp-rgb"
   | "time-slice"
   | "desat-pulse"
-  | "split-curtain";
+  | "split-curtain"
+  | "twitch"
+  | "lens-flare"
+  | "vhs-retro"
+  | "particles"
+  | "light-rays";
 
 export interface FxEvent {
   id: string;

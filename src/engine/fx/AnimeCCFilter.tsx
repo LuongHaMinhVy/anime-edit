@@ -1,5 +1,9 @@
 import { Fragment, type FC, type ReactNode } from "react";
 import type { ColorGradeTokens } from "../types.ts";
+import {
+  buildColoristaMatrix,
+  resolveMagicBulletGrade,
+} from "./MagicBulletConfig.ts";
 
 export interface AnimeCCSvgDefsProps {
   filterId: string;
@@ -24,6 +28,7 @@ export const AnimeCCSvgDefs: FC<AnimeCCSvgDefsProps> = ({
   chromaX,
   chromaY,
 }) => {
+  const resolvedMb = resolveMagicBulletGrade(grade);
   const glow = Math.min(
     1.2,
     Math.max(0, grade.glow ?? grade.glowIntensity ?? 0),
@@ -33,13 +38,25 @@ export const AnimeCCSvgDefs: FC<AnimeCCSvgDefsProps> = ({
     0.88,
     Math.max(0.58, grade.glowThreshold ?? 0.74),
   );
+  const isDeepGlow2 = grade.glowQuality === "deep2";
+  const halation = Math.min(1, Math.max(0, resolvedMb.halation));
+  const halationRadius = Math.min(48, Math.max(4, grade.halationRadius ?? 18));
+  const diffusion = Math.min(1, Math.max(0, resolvedMb.diffusion));
+  const temperature = Math.max(-1, Math.min(1, grade.temperature ?? 0));
+  const tint = Math.max(-1, Math.min(1, grade.tint ?? 0));
+  const exposure = Math.max(-1, Math.min(1, grade.exposure ?? 0));
+  const hasColorista =
+    Math.abs(temperature) > 0.01 ||
+    Math.abs(tint) > 0.01 ||
+    Math.abs(exposure) > 0.01;
+  const pop = Math.min(1, Math.max(0, grade.pop ?? 0));
   const crush = Math.min(0.75, Math.max(0, grade.shadowCrush ?? 0));
   const blackOffset = -Math.min(
     0.16,
     Math.max(0, grade.blackCrushOffset ?? crush * 0.09),
   );
-  const grayscale = Math.min(1, Math.max(0, grade.grayscale ?? 0));
-  const sharpen = Math.min(1.5, Math.max(0, grade.sharpen ?? 0));
+  const grayscale = Math.min(1, Math.max(0, resolvedMb.grayscale));
+  const sharpen = Math.min(1.5, Math.max(0, (grade.sharpen ?? 0) + pop * 0.45));
   const unsharpRadius = Math.min(4, Math.max(0.4, grade.unsharpRadius ?? 1.15));
   const hasChroma = chromaX > 0.3 || chromaY > 0.3;
 
@@ -114,6 +131,21 @@ export const AnimeCCSvgDefs: FC<AnimeCCSvgDefsProps> = ({
     });
   }
 
+  if (hasColorista) {
+    const matrix = buildColoristaMatrix(temperature, tint, exposure);
+    stages.push({
+      id: "coloristaOut",
+      render: (input) => (
+        <feColorMatrix
+          in={input}
+          type="matrix"
+          values={matrix}
+          result="coloristaOut"
+        />
+      ),
+    });
+  }
+
   if (grayscale > 0.01) {
     stages.push({
       id: "grayOut",
@@ -150,17 +182,47 @@ export const AnimeCCSvgDefs: FC<AnimeCCSvgDefsProps> = ({
               intercept={hiIntercept.toFixed(2)}
             />
           </feComponentTransfer>
-          <feGaussianBlur
-            in="highlights"
-            stdDeviation={Math.max(2.5, glowRadius * 0.42).toFixed(1)}
-            result="tightHalo"
-          />
-          <feGaussianBlur
-            in="highlights"
-            stdDeviation={Math.max(5, glowRadius).toFixed(1)}
-            result="wideHalo"
-          />
-          <feBlend in="tightHalo" in2="wideHalo" mode="screen" result="dualHalo" />
+          {isDeepGlow2 ? (
+            <>
+              <feGaussianBlur
+                in="highlights"
+                stdDeviation={Math.max(1.8, glowRadius * 0.25).toFixed(1)}
+                result="dgOct1"
+              />
+              <feGaussianBlur
+                in="highlights"
+                stdDeviation={Math.max(3.5, glowRadius * 0.55).toFixed(1)}
+                result="dgOct2"
+              />
+              <feGaussianBlur
+                in="highlights"
+                stdDeviation={Math.max(7, glowRadius * 1.1).toFixed(1)}
+                result="dgOct3"
+              />
+              <feGaussianBlur
+                in="highlights"
+                stdDeviation={Math.max(12, glowRadius * 2.1).toFixed(1)}
+                result="dgOct4"
+              />
+              <feBlend in="dgOct1" in2="dgOct2" mode="screen" result="dgMix12" />
+              <feBlend in="dgOct3" in2="dgOct4" mode="screen" result="dgMix34" />
+              <feBlend in="dgMix12" in2="dgMix34" mode="screen" result="dualHalo" />
+            </>
+          ) : (
+            <>
+              <feGaussianBlur
+                in="highlights"
+                stdDeviation={Math.max(2.5, glowRadius * 0.42).toFixed(1)}
+                result="tightHalo"
+              />
+              <feGaussianBlur
+                in="highlights"
+                stdDeviation={Math.max(5, glowRadius).toFixed(1)}
+                result="wideHalo"
+              />
+              <feBlend in="tightHalo" in2="wideHalo" mode="screen" result="dualHalo" />
+            </>
+          )}
           <feComponentTransfer in="dualHalo" result="scaledHalo">
             <feFuncR type="linear" slope={haloGainR} />
             <feFuncG type="linear" slope={haloGainG} />
@@ -171,6 +233,67 @@ export const AnimeCCSvgDefs: FC<AnimeCCSvgDefsProps> = ({
             in2="scaledHalo"
             mode="screen"
             result="glowMerged"
+          />
+        </>
+      ),
+    });
+  }
+
+  if (halation > 0.02) {
+    const halSlope = (1 / 0.22).toFixed(2);
+    const halIntercept = (-0.78 / 0.22).toFixed(2);
+    const rGain = (halation * 0.62).toFixed(3);
+    const gGain = (halation * 0.16).toFixed(3);
+    const bGain = (halation * 0.04).toFixed(3);
+    stages.push({
+      id: "halationMerged",
+      render: (input) => (
+        <>
+          <feComponentTransfer in={input} result="halHi">
+            <feFuncR type="linear" slope={halSlope} intercept={halIntercept} />
+            <feFuncG type="linear" slope={halSlope} intercept={halIntercept} />
+            <feFuncB type="linear" slope={halSlope} intercept={halIntercept} />
+          </feComponentTransfer>
+          <feGaussianBlur
+            in="halHi"
+            stdDeviation={halationRadius.toFixed(1)}
+            result="halBlur"
+          />
+          <feColorMatrix
+            in="halBlur"
+            type="matrix"
+            values={`${rGain} 0 0 0 0  0 ${gGain} 0 0 0  0 0 ${bGain} 0 0  0 0 0 1 0`}
+            result="halRed"
+          />
+          <feBlend
+            in={input}
+            in2="halRed"
+            mode="screen"
+            result="halationMerged"
+          />
+        </>
+      ),
+    });
+  }
+
+  if (diffusion > 0.02) {
+    const diffBlur = (8 + diffusion * 14).toFixed(1);
+    const diffGain = (diffusion * 0.34).toFixed(3);
+    stages.push({
+      id: "diffusionMerged",
+      render: (input) => (
+        <>
+          <feGaussianBlur in={input} stdDeviation={diffBlur} result="diffBlur" />
+          <feComponentTransfer in="diffBlur" result="diffScaled">
+            <feFuncR type="linear" slope={diffGain} />
+            <feFuncG type="linear" slope={diffGain} />
+            <feFuncB type="linear" slope={diffGain} />
+          </feComponentTransfer>
+          <feBlend
+            in={input}
+            in2="diffScaled"
+            mode="screen"
+            result="diffusionMerged"
           />
         </>
       ),
