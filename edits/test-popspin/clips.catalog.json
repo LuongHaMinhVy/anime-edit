@@ -1,0 +1,348 @@
+{
+  "slug": "test-popspin",
+  "generatedAt": "2026-11-27T01:49:47.466Z",
+  "clips": [
+    {
+      "id": "wide_stage_banner",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (29).mp4",
+      "inSec": 0.2,
+      "outSec": 2.1,
+      "motionScore": 0.55,
+      "brightness": 0.45,
+      "shotSize": "wide",
+      "mood": "bright",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.48
+      },
+      "durationSec": 1.9,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 0
+    },
+    {
+      "id": "wide_night_sky",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (34).mp4",
+      "inSec": 0.3,
+      "outSec": 2.8,
+      "motionScore": 0.5,
+      "brightness": 0.22,
+      "shotSize": "wide",
+      "mood": "dark",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.48
+      },
+      "durationSec": 2.5,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 1
+    },
+    {
+      "id": "wide_bocchi_room",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
+      "inSec": 2.5,
+      "outSec": 4.3,
+      "motionScore": 0.48,
+      "brightness": 0.58,
+      "shotSize": "wide",
+      "mood": "bright",
+      "focalPoint": {
+        "x": 0.38,
+        "y": 0.54
+      },
+      "durationSec": 1.8,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 2
+    },
+    {
+      "id": "wide_marshall_amp",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
+      "inSec": 10.35,
+      "outSec": 12.85,
+      "motionScore": 0.62,
+      "brightness": 0.34,
+      "shotSize": "wide",
+      "mood": "dark",
+      "focalPoint": {
+        "x": 0.54,
+        "y": 0.5
+      },
+      "durationSec": 2.5,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 3
+    },
+    {
+      "id": "med_guitar_waist",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
+      "inSec": 3.9,
+      "outSec": 5.85,
+      "motionScore": 0.88,
+      "brightness": 0.72,
+      "shotSize": "medium",
+      "mood": "bright",
+      "focalPoint": {
+        "x": 0.54,
+        "y": 0.4
+      },
+      "durationSec": 1.95,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 4
+    },
+    {
+      "id": "med_guitar_mid",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
+      "inSec": 4.55,
+      "outSec": 5.9,
+      "motionScore": 0.84,
+      "brightness": 0.74,
+      "shotSize": "medium",
+      "mood": "bright",
+      "focalPoint": {
+        "x": 0.54,
+        "y": 0.36
+      },
+      "durationSec": 1.35,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 5
+    },
+    {
+      "id": "med_maid_sparkle_a",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (17).mp4",
+      "inSec": 5.2,
+      "outSec": 7.6,
+      "motionScore": 0.76,
+      "brightness": 0.68,
+      "shotSize": "medium",
+      "mood": "bright",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "durationSec": 2.4,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 6
+    },
+    {
+      "id": "med_maid_sparkle_b",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (17).mp4",
+      "inSec": 8.4,
+      "outSec": 10.8,
+      "motionScore": 0.74,
+      "brightness": 0.66,
+      "shotSize": "medium",
+      "mood": "bright",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "durationSec": 2.4,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 7
+    },
+    {
+      "id": "med_dark_aura_a",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
+      "inSec": 1.65,
+      "outSec": 4.2,
+      "motionScore": 0.8,
+      "brightness": 0.25,
+      "shotSize": "medium",
+      "mood": "dark",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "durationSec": 2.55,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 8
+    },
+    {
+      "id": "med_dark_aura_b",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
+      "inSec": 5.4,
+      "outSec": 8.6,
+      "motionScore": 0.82,
+      "brightness": 0.28,
+      "shotSize": "medium",
+      "mood": "dark",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "durationSec": 3.2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 9
+    },
+    {
+      "id": "med_crimson_stare",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (10).mp4",
+      "inSec": 12.2,
+      "outSec": 14.1,
+      "motionScore": 0.72,
+      "brightness": 0.2,
+      "shotSize": "medium",
+      "mood": "dark",
+      "focalPoint": {
+        "x": 0.72,
+        "y": 0.44
+      },
+      "durationSec": 1.9,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 10
+    },
+    {
+      "id": "med_crimson_peace",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (10).mp4",
+      "inSec": 14.35,
+      "outSec": 16.5,
+      "motionScore": 0.86,
+      "brightness": 0.22,
+      "shotSize": "medium",
+      "mood": "dark",
+      "focalPoint": {
+        "x": 0.75,
+        "y": 0.44
+      },
+      "durationSec": 2.15,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 11
+    },
+    {
+      "id": "med_finale_smile",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
+      "inSec": 7.15,
+      "outSec": 8.9,
+      "motionScore": 0.64,
+      "brightness": 0.72,
+      "shotSize": "medium",
+      "mood": "bright",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.46
+      },
+      "durationSec": 1.75,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 12
+    },
+    {
+      "id": "det_lespaul_strum",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (30).mp4",
+      "inSec": 4.35,
+      "outSec": 6.2,
+      "motionScore": 0.9,
+      "brightness": 0.44,
+      "shotSize": "detail",
+      "mood": "bright",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.48
+      },
+      "durationSec": 1.85,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 13
+    },
+    {
+      "id": "det_heart_hands",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
+      "inSec": 0.05,
+      "outSec": 1.25,
+      "motionScore": 0.78,
+      "brightness": 0.35,
+      "shotSize": "detail",
+      "mood": "dark",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "durationSec": 1.2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 14
+    },
+    {
+      "id": "det_kessoku_tshirt",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
+      "inSec": 4.5,
+      "outSec": 6.4,
+      "motionScore": 0.7,
+      "brightness": 0.6,
+      "shotSize": "detail",
+      "mood": "bright",
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "durationSec": 1.9,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 15
+    },
+    {
+      "id": "cu_eyes_open",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (11).mp4",
+      "inSec": 10.24,
+      "outSec": 12.1,
+      "motionScore": 0.85,
+      "brightness": 0.52,
+      "shotSize": "closeup",
+      "mood": "bright",
+      "focalPoint": {
+        "x": 0.42,
+        "y": 0.48
+      },
+      "durationSec": 1.86,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 16
+    },
+    {
+      "id": "cu_stage_eyes",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
+      "inSec": 25,
+      "outSec": 27.4,
+      "motionScore": 0.79,
+      "brightness": 0.3,
+      "shotSize": "closeup",
+      "mood": "dark",
+      "focalPoint": {
+        "x": 0.46,
+        "y": 0.48
+      },
+      "durationSec": 2.4,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "thumbnailIndex": 17
+    }
+  ]
+}

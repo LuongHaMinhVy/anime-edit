@@ -1,0 +1,579 @@
+{
+  "meta": {
+    "slug": "test-glaze",
+    "title": "test-glaze",
+    "style": "soft-glaze-flow",
+    "aspect": "1:1",
+    "width": 1080,
+    "height": 1080,
+    "fps": 30,
+    "durationFrames": 225,
+    "seed": 7
+  },
+  "audio": {
+    "src": "prepared/test-glaze.mp3",
+    "volume": 0.92,
+    "fadeInFrames": 0,
+    "fadeOutFrames": 15,
+    "sfx": []
+  },
+  "shots": [
+    {
+      "id": "shot_001",
+      "clipId": "med_crimson_peace",
+      "startFrame": 0,
+      "endFrame": 17,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (10).mp4",
+        "inSec": 15.3305,
+        "outSec": 16.0388
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 0.85,
+        "interpolation": "minterpolate"
+      },
+      "framing": {
+        "focalX": 0.75,
+        "focalY": 0.44,
+        "scale": 1.15,
+        "zoom": [
+          1,
+          1.06
+        ],
+        "rotateDeg": [
+          -0.8,
+          0.8
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.03,
+        "shake": {
+          "intensity": 3,
+          "decayFrames": 8,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "hard-cut",
+        "durationFrames": 0
+      }
+    },
+    {
+      "id": "shot_002",
+      "clipId": "det_kessoku_tshirt",
+      "startFrame": 17,
+      "endFrame": 32,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
+        "inSec": 5.7332,
+        "outSec": 6.3565
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 0.85,
+        "interpolation": "minterpolate"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.5,
+        "scale": 1.15,
+        "zoom": [
+          1.06,
+          1
+        ],
+        "rotateDeg": [
+          0.8,
+          -0.8
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.03,
+        "shake": {
+          "intensity": 3,
+          "decayFrames": 8,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "crossfade",
+        "durationFrames": 6
+      }
+    },
+    {
+      "id": "shot_003",
+      "clipId": "med_dark_aura_b",
+      "startFrame": 32,
+      "endFrame": 61,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
+        "inSec": 6.7611,
+        "outSec": 7.7811
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 0.85,
+        "interpolation": "minterpolate"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.42,
+        "scale": 1.15,
+        "zoom": [
+          1,
+          1.06
+        ],
+        "rotateDeg": [
+          -0.8,
+          0.8
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.03,
+        "shake": {
+          "intensity": 3,
+          "decayFrames": 8,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "focus-rack",
+        "durationFrames": 5
+      }
+    },
+    {
+      "id": "shot_004",
+      "clipId": "det_lespaul_strum",
+      "startFrame": 61,
+      "endFrame": 75,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (30).mp4",
+        "inSec": 5.5061,
+        "outSec": 6.1011
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 0.85,
+        "interpolation": "minterpolate"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.48,
+        "scale": 1.15,
+        "zoom": [
+          1.06,
+          1
+        ],
+        "rotateDeg": [
+          0.8,
+          -0.8
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.03,
+        "shake": {
+          "intensity": 3,
+          "decayFrames": 8,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "crossfade",
+        "durationFrames": 5
+      }
+    },
+    {
+      "id": "shot_005",
+      "clipId": "cu_stage_eyes",
+      "startFrame": 75,
+      "endFrame": 95,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
+        "inSec": 26.3297,
+        "outSec": 27.123
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 0.85,
+        "interpolation": "minterpolate"
+      },
+      "framing": {
+        "focalX": 0.46,
+        "focalY": 0.48,
+        "scale": 1.15,
+        "zoom": [
+          1,
+          1.06
+        ],
+        "rotateDeg": [
+          -0.8,
+          0.8
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.03,
+        "shake": {
+          "intensity": 3,
+          "decayFrames": 8,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-out",
+        "durationFrames": 5
+      }
+    },
+    {
+      "id": "shot_006",
+      "clipId": "med_guitar_mid",
+      "startFrame": 95,
+      "endFrame": 115,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
+        "inSec": 4.5734,
+        "outSec": 5.3384
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 0.85,
+        "interpolation": "minterpolate"
+      },
+      "framing": {
+        "focalX": 0.54,
+        "focalY": 0.36,
+        "scale": 1.15,
+        "zoom": [
+          1.06,
+          1
+        ],
+        "rotateDeg": [
+          0.8,
+          -0.8
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.03,
+        "shake": {
+          "intensity": 3,
+          "decayFrames": 8,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-out",
+        "durationFrames": 6
+      }
+    },
+    {
+      "id": "shot_007",
+      "clipId": "det_heart_hands",
+      "startFrame": 115,
+      "endFrame": 134,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
+        "inSec": 0.1311,
+        "outSec": 0.8678
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 0.85,
+        "interpolation": "minterpolate"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.5,
+        "scale": 1.15,
+        "zoom": [
+          1,
+          1.06
+        ],
+        "rotateDeg": [
+          -0.8,
+          0.8
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.03,
+        "shake": {
+          "intensity": 3,
+          "decayFrames": 8,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "film-strip",
+        "durationFrames": 5
+      }
+    },
+    {
+      "id": "shot_008",
+      "clipId": "med_guitar_waist",
+      "startFrame": 134,
+      "endFrame": 153,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
+        "inSec": 4.323,
+        "outSec": 5.088
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 0.85,
+        "interpolation": "minterpolate"
+      },
+      "framing": {
+        "focalX": 0.54,
+        "focalY": 0.4,
+        "scale": 1.15,
+        "zoom": [
+          1.06,
+          1
+        ],
+        "rotateDeg": [
+          0.8,
+          -0.8
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.03,
+        "shake": {
+          "intensity": 3,
+          "decayFrames": 8,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "focus-rack",
+        "durationFrames": 5
+      }
+    },
+    {
+      "id": "shot_009",
+      "clipId": "wide_night_sky",
+      "startFrame": 153,
+      "endFrame": 173,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (34).mp4",
+        "inSec": 1.0259,
+        "outSec": 1.8192
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 0.85,
+        "interpolation": "minterpolate"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.48,
+        "scale": 1.15,
+        "zoom": [
+          1,
+          1.06
+        ],
+        "rotateDeg": [
+          -0.8,
+          0.8
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.03,
+        "shake": {
+          "intensity": 3,
+          "decayFrames": 8,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-out",
+        "durationFrames": 6
+      }
+    },
+    {
+      "id": "shot_010",
+      "clipId": "cu_eyes_open",
+      "startFrame": 173,
+      "endFrame": 198,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (11).mp4",
+        "inSec": 10.2569,
+        "outSec": 11.2769
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 0.85,
+        "interpolation": "minterpolate"
+      },
+      "framing": {
+        "focalX": 0.42,
+        "focalY": 0.48,
+        "scale": 1.15,
+        "zoom": [
+          1.06,
+          1
+        ],
+        "rotateDeg": [
+          0.8,
+          -0.8
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.03,
+        "shake": {
+          "intensity": 3,
+          "decayFrames": 8,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-out",
+        "durationFrames": 6
+      }
+    },
+    {
+      "id": "shot_011",
+      "clipId": "med_crimson_stare",
+      "startFrame": 198,
+      "endFrame": 225,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (10).mp4",
+        "inSec": 12.295,
+        "outSec": 13.1167
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 0.85,
+        "interpolation": "minterpolate"
+      },
+      "framing": {
+        "focalX": 0.72,
+        "focalY": 0.44,
+        "scale": 1.15,
+        "zoom": [
+          1,
+          1.06
+        ],
+        "rotateDeg": [
+          -0.8,
+          0.8
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.03,
+        "shake": {
+          "intensity": 3,
+          "decayFrames": 8,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "crossfade",
+        "durationFrames": 9
+      }
+    }
+  ],
+  "fxTrack": [
+    {
+      "id": "fx_001",
+      "startFrame": 0,
+      "endFrame": 10,
+      "type": "bloom-swell",
+      "params": {
+        "intensity": 0.45,
+        "color": "#ffdcf0"
+      }
+    },
+    {
+      "id": "fx_002",
+      "startFrame": 17,
+      "endFrame": 23,
+      "type": "split-curtain",
+      "params": {
+        "color": "#05070c",
+        "orientation": "vertical",
+        "opacity": 0.92
+      }
+    },
+    {
+      "id": "fx_005",
+      "startFrame": 17,
+      "endFrame": 19,
+      "type": "desat-pulse",
+      "params": {
+        "amount": 0.9,
+        "tint": "#c8d6e8"
+      }
+    },
+    {
+      "id": "fx_006",
+      "startFrame": 56,
+      "endFrame": 58,
+      "type": "desat-pulse",
+      "params": {
+        "amount": 0.9,
+        "tint": "#c8d6e8"
+      }
+    },
+    {
+      "id": "fx_007",
+      "startFrame": 75,
+      "endFrame": 77,
+      "type": "desat-pulse",
+      "params": {
+        "amount": 0.9,
+        "tint": "#c8d6e8"
+      }
+    },
+    {
+      "id": "fx_003",
+      "startFrame": 95,
+      "endFrame": 101,
+      "type": "split-curtain",
+      "params": {
+        "color": "#ffffff",
+        "orientation": "vertical",
+        "opacity": 0.78
+      }
+    },
+    {
+      "id": "fx_008",
+      "startFrame": 95,
+      "endFrame": 97,
+      "type": "desat-pulse",
+      "params": {
+        "amount": 0.9,
+        "tint": "#c8d6e8"
+      }
+    },
+    {
+      "id": "fx_009",
+      "startFrame": 134,
+      "endFrame": 136,
+      "type": "desat-pulse",
+      "params": {
+        "amount": 0.9,
+        "tint": "#c8d6e8"
+      }
+    },
+    {
+      "id": "fx_010",
+      "startFrame": 153,
+      "endFrame": 155,
+      "type": "desat-pulse",
+      "params": {
+        "amount": 0.9,
+        "tint": "#c8d6e8"
+      }
+    },
+    {
+      "id": "fx_004",
+      "startFrame": 173,
+      "endFrame": 179,
+      "type": "split-curtain",
+      "params": {
+        "color": "#05070c",
+        "orientation": "vertical",
+        "opacity": 0.92
+      }
+    }
+  ],
+  "textTrack": []
+}

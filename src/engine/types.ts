@@ -1,6 +1,6 @@
 export type SupportedFps = 24 | 30 | 60;
 
-export type AspectPreset = "9:16" | "16:9" | "4:3" | "1:1" | "4:5";
+export type AspectPreset = "9:16" | "3:4" | "4:5" | "1:1" | "4:3" | "16:9";
 
 export type StylePackId =
   | "velocity-flow"

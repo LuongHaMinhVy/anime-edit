@@ -31,11 +31,11 @@ const STANDARD_SAFE_AREA: SafeAreaBox = {
 /**
  * Returns normalized [0..1] safe-area boundaries for text placement.
  * Vertical 9:16 reserves extra right/bottom/top margin for TikTok UI overlays;
- * 4:5 portrait reserves clean feed margins.
+ * 4:5 and 3:4 short portraits reserve clean feed margins.
  */
 export function getSafeArea(aspect: AspectPreset): SafeAreaBox {
   if (aspect === "9:16") return TIKTOK_VERTICAL_SAFE_AREA;
-  if (aspect === "4:5") return PORTRAIT_4_5_SAFE_AREA;
+  if (aspect === "4:5" || aspect === "3:4") return PORTRAIT_4_5_SAFE_AREA;
   return STANDARD_SAFE_AREA;
 }
 

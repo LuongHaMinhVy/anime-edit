@@ -1,0 +1,825 @@
+{
+  "slug": "bocchi-studio-amv",
+  "workspace_type": "anime-edit",
+  "style": "ae-flow-overdrive / velocity-flow / pop-spin-bounce",
+  "round": "",
+  "preset": "standard",
+  "brief": "12.22s (733 frames @ 60fps, ~163.6 BPM, 9:16 vertical TikTok AMV) Bocchi the Rock! S1E11 AMV in d:/code/anime-edit-skill-maker using real anime footage (assets/1/Bocchi the Rock! - S1E11 (1)..(35).mp4) and real 60fps audio (prepared/bocchi-studio-amv.mp3, drop slam at f79 1.32s strength 1.0, major peaks at f117, f193, f269, f307, f344, f421, f458, f496 0.76, f534 0.68, f572, f610, f686). User explicitly wants HIGH-ENERGY AMV COMPOSITION MOVEMENT (dynamic full-frame BeatCameraRig whip/spin/zoom-punch/Dutch-roll/shake momentum, velocity speed ramps, glossy non-milky anime CC, emotional/visual arc from quiet backstage tension f0-f78 -> explosive drop release f79 -> escalating climax f496-f610 -> resonant aftermath f610-f733) rather than static-camera motion graphics. Strictly follow anime-edit-maker and anime-qa-and-house-rules (zero black borders, scale >= 1.18-1.28, 25% wide / 55% medium / 20% tight CU, no chibi gags, <= 3 flashes per rolling 1s, no rife, lint:edit 0 errors). Inspect edits/bocchi-studio-amv/beats.json, edits/bocchi-studio-amv/clips.catalog.json, out/catalog/bocchi-solo-candidates.png, out/catalog/bocchi-ref1.png, out/ref-analysis/ref3/metrics.json, and src/engine/types.ts.",
+  "recorded_at": "2026-12-01T06:34:58+00:00",
+  "rounds_executed": 2,
+  "rounds": [
+    {
+      "round": 1,
+      "concepts": {
+        "concepts": [
+          {
+            "amv_story_and_footage_arc": "Act 1 Setup & Backstage Tension (f0-f51, 0.00-0.85s): Opens on clip_029 (5.88s-6.90s, hands smoothing black Kessoku Band shirt, detail/medium) into clip_002 (8.50s-9.00s, dark crimson corridor standing silhouette, wide/dark mood) and clip_024 (2.70s-3.50s, Bocchi torso gripping black Les Paul guitar, detail) — establishing solitary pre-stage nerves before the band appears. Pre-Drop Breather (f52-f78, 0.87-1.30s): Cuts to clip_003 (10.98s-11.42s, Bocchi eyes closed, tight CU) held calm with focus-rack so her eye-line sits dead-center. Act 2 Drop Ignition & Guitar Drive (f79-f306, 1.32-5.10s): On drop slam f79, clip_003 continues cleanly from 11.45s as Bocchi's eyes snap open into clip_011 (1.50s-4.50s, Bocchi sky/ocean Les Paul guitar solo, wide-to-medium sakuga) matching upward/rightward guitar neck momentum via whip-right/whip-up into clip_025 (2.92s-5.20s, full Kessoku Band rehearsal/stage, wide) and clip_014 (4.80s-6.55s, Kita hair-flip turn, medium), keeping eye-lines directed inward toward the stage center. Act 3 Escalating Climax (f307-f610, 5.12-10.17s): Alternating dark-bright contrast cuts across clip_026 (1.40s-2.85s, Ryo indigo stage gaze looking up — clipped strictly before 3.15s JP caption), clip_027 (11.31s Marshall amp detail -> 18.38s Kita & Bocchi at mic -> 24.04s Kita warm side gaze), clip_014 (13.50s-15.25s Kita wink/point motion match), and clip_011/clip_025 fast 12-20f burst cuts across peaks f496, f534, f572, f610. Act 4 Resonant Aftermath (f611-f733, 10.18-12.22s): Exits climax via zoom-out into clip_028 (2.28s twilight sky/powerlines wide -> 6.07s-8.50s all 4 band members walking together at dusk, wide/medium) landing on a calm exhale. Framing mix: ~25% wide (clip_002, clip_025, clip_028), ~55% medium (clip_029, clip_011, clip_014, clip_027, clip_026), ~20% tight CU/detail (clip_003 eye-open, clip_029 shirt hands, clip_024 guitar, clip_027 amp). All chibi/3D/text frames excluded.",
+            "evidence": [
+              {
+                "fact": "f52-f87 forms a deep acoustic trough (energy 0.057-0.1168) directly preceding drop slam at f79 (1.3167s, strength 1.0) and energy spike f88-f92 (0.6882-1.0), followed by major peaks at f117, f193, f269, f307, f344, f421, f458, f496 (0.759), f534 (0.6845), f572, f610, f686.",
+                "source": "edits/bocchi-studio-amv/beats.json#L60-L1720",
+                "source_type": "music_or_ref_data"
+              },
+              {
+                "fact": "Verified clean non-chibi windows across S1E11 catalog sheets: clip_029 (5.88s shirt hands), clip_002 (8.50-9.00s dark red figure), clip_003 (10.98-14.36s Bocchi eye-open), clip_011 (1.50-5.70s sky guitar solo), clip_014 (4.80-6.55s hair-flip & 13.50-15.25s wink/point), clip_024 (2.70-5.70s guitar), clip_025 (2.92-12.63s band), clip_026 (1.40-2.85s Ryo solo before 3.15s JP text), clip_027 (11.31s amp, 18.38-24.04s stage), clip_028 (2.28-12.90s twilight).",
+                "source": "out/catalog/bocchi-solo-candidates.png; out/catalog/bocchi-strips-page1.png; out/catalog/bocchi-strips-page2.png; out/catalog/bocchi-11slots-precise.png",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "BeatCameraRig supports opaque expoIn->whipSnap directional whip-left/right/up, zoom-in/out, punchOnStart, damped shake, and camera.motionBlurAmount while computeMinSafeScale enforces overscan scale >= 1.15.",
+                "source": "src/engine/BeatCameraRig.tsx#L46-L250; src/engine/timing.ts#L144-L160",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "AE velocity-flow whip-pan and motion-blur workflow pairs Graph Editor speed ramps with directional blur across cuts and Motion Tile / overscan edge protection.",
+                "source": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFFqYMYQPLdeTAnWohh2U_BUMPRC4zATX-4KR6bHXJ_lyTKaXsZO5qLG9n5I0IMF_x1asiqByepKauNe1WAtyj2oBLBJ8oBptgBRK5gIeE9BvXZm-3xdthcSwLrUoSF74uUxfg2JorZRjXQCnmf1cNTftPP_UeG5Eh_7dI=",
+                "source_type": "web_search"
+              },
+              {
+                "fact": "Using interpolation: \"none\" with piecewise velocity curve (1.55 -> 0.55 -> 1.65) on 23.976fps Bocchi guitar sakuga (clip_011) at 60fps may preserve sharper anime lineart than ffmpeg minterpolate, which is untested on this specific clip pool.",
+                "source": "hypothesis:velocity-none-vs-minterpolate-clip011",
+                "source_type": "unverified_hypothesis"
+              }
+            ],
+            "id": "kessoku-ignition-overdrive",
+            "key_moments": [
+              "f0-f51: Dark backstage tension (clip_029 shirt hands -> clip_002 crimson silhouette -> clip_024 Les Paul grip) with bloom-swell intro and shadowCrush 1.22",
+              "f52-f78: Pre-drop acoustic trough hold on clip_003 closed eyes (0.75x calm, focus-rack settle, zero shake)",
+              "f79 (1.32s, strength 1.0): Eye-snap open into 1-frame impact-frame + zoom-in punch into clip_011 sky guitar solo with directional whip-right momentum",
+              "f269-f458: Guitar-to-band-to-Kita hair-flip directional whip chain (whip-left/right/up matched to subject motion vectors, motionBlurAmount 0.75)",
+              "f496-f610: Climax overdrive (12-20f cuts synced to f496/f534/f572/f610) activating time-warp-rgb (redOffset 1-2, blueOffset -1..-2), time-slice bands, and deep2 halation 0.35",
+              "f611-f733: Zoom-out exhale into clip_028 dusk sky and 4 band members walking together at 0.85x with warm-anime-gold settle"
+            ],
+            "pacing_and_rest": "High-contrast velocity pacing built around the track's actual 0.45s pre-drop quiet pocket (f52-f78) and tail decay (f611-f733). Drops from 26-30f setup cuts into a 27f stillness hold (f52-f78, zero shake, gentle focus-rack) before snapping into 18-38f rhythmic drop cuts (f79-f495) and 12-20f climax bursts (f496-f610), then releasing into two long 55-68f dusk glide shots (f611-f733) across the f686 kick and f724 fade.",
+            "premise": "A pure-visual, narrative velocity-flow AMV tracking Bocchi's emotional arc from solitary backstage dread to full-band stage ignition and twilight camaraderie, driving continuous directional BeatCameraRig whips and piecewise speed ramps directly across the 163.6 BPM drop and climax.",
+            "primary_visual_motif": "Directional motion-vector whip continuity (guitar neck sweep -> Kita hair-flip -> Ryo upward gaze -> dusk horizon glide) anchored by an optical CC shift from midnight-violet shadow crush to fuji-velvia sky bloom and climax halation.",
+            "technical_footprint": "Style base: ae-flow-overdrive + velocity-flow at 60fps (9:16 1080x1920). Retime: piecewise velocity (1.55 -> 0.55 -> 1.65) with interpolation: \"none\" (avoiding minterpolate softening on fast guitar/hair action). Camera: BeatCameraRig whip-left/right/up (10f @ 60fps), zoom-in/out punches (punchOnStart 0.06-0.08), rotateDeg [-2.2, 2.2], shake intensity 9-12 (decay 14f), motionBlurAmount 0.75, overscan scale >= 1.20-1.26 on all shots. FX: bloom-swell intro, 2 non-adjacent 1f impact-frames (f79, f496) + 1 flash (f79) keeping strobe <= 2/sec, subtle flicker (0.055), time-slice + time-warp-rgb strictly in f496-f610. CC: sharpen 0.58 + unsharpRadius 1.5 -> shadowCrush 1.22 -> deep2 glow (threshold 0.74) + halation 0.35 climax. Text: empty textTrack.",
+            "title": "Backstage Shadow to Stage Ignition (Velocity-Whip Overdrive)",
+            "trade_offs": "Gains maximum lineart sharpness, dramatic emotional escalation, and unoccluded character/instrument storytelling. Sacrifices 360-style spin transitions and graphic text callouts; additionally, 23.976fps anime sources stepped via velocity with interpolation: \"none\" can exhibit slight micro-judder during slow 0.55x plateaus unless tested against minterpolate in a spot-render."
+          },
+          {
+            "amv_story_and_footage_arc": "Act 1 Festival Arrival & Breath (f0-f78, 0.00-1.30s): Opens on wide establishing energy — clip_022 (1.55s festival banner -> 4.12s overhead wide gym shot of all 4 Kessoku Band members) establishing the band as one unit, then snaps at f52-f78 to clip_023 (9.43s dark silhouette footstep stepping forward, detail/mood dark) as the calm anticipation beat before stepping onto stage. Act 2 Rotational Drop & Ensemble Momentum (f79-f343, 1.32-5.72s): At f79 drop slam, spin-cw whips out of the footstep into clip_011 (1.50s Bocchi guitar performance) and chains kinetic match-action pivots across all 4 band members: clip_014 (4.80s-6.55s Kita hair-whip turning right) -> spin-cw -> clip_015 (13.79s Kita twirl, medium) -> spin-ccw -> clip_019 (8.20s-10.30s Ryo cool seated pose, medium) -> zoom-in -> clip_024 (8.11s Nijika at drums over Bocchi shoulder, medium) -> clip_014 (13.50s-15.25s Kita wink/point eye-line right) -> eye-line match to clip_027 (24.04s Kita looking warmly toward Bocchi). Act 3 Mid-Song Groove Breather & Climax Pendulum (f344-f610, 5.73-10.17s): f344-f420 shifts down to a steady medium rehearsal tracking cut on clip_025 (7.77s-10.50s) to reset visual stamina, then f421-f610 launches pendulum spin-cw / spin-ccw and zoom-in / zoom-out bounce pairs synced to f458, f496, f534, f572, f610 (matching ref3's high-energy rotational peaks at 7.83s, 8.93s, 10.27s) using clip_011, clip_027 (4.24s stage wide), clip_003 (11.45s Bocchi bright eye CU), and clip_026 (1.40s-2.85s Ryo stage light). Act 4 Starry Stage Resolve (f611-f733, 10.18-12.22s): Resolves onto clip_026 (5.79s-12.30s starry blue stage backshot of Nijika, Bocchi, and Ryo) with slow zoom-out across f686 and f724. Framing mix: ~25% wide (clip_022, clip_027 stage, clip_026 starry wide), ~55% medium (clip_011, clip_015, clip_019, clip_024, clip_025, clip_014), ~20% tight CU/detail (clip_023 footstep, clip_003 eyes, clip_014 wink CU).",
+            "evidence": [
+              {
+                "fact": "ref3/metrics.json exhibits high-motion rotational/whip peaks at 1.433s, 3.933s, 5.233s, 6.433s, 7.833s, 8.933s, 10.267s, and 11.467s across 12.267s, closely aligning with Bocchi audio beats at f79 (1.32s), f231 (3.85s), f307 (5.12s), f458 (7.63s), f534 (8.90s), f610 (10.17s), and f686 (11.43s).",
+                "source": "out/ref-analysis/ref3/metrics.json#L15-L76; edits/bocchi-studio-amv/beats.json#L1491-L1706",
+                "source_type": "music_or_ref_data"
+              },
+              {
+                "fact": "pop-spin-bounce supports spin-cw / spin-ccw transitions, punchOnStart 0.08, rotateRangeDeg [-4.5, 4.5], and saturation 1.24; BeatCameraRig applies 1.44x overscan scale and +-86 deg pre-cut/post-cut spin-blur across spin-cw/spin-ccw cuts.",
+                "source": "src/styles/pop-spin-bounce.ts#L16-L34; src/engine/BeatCameraRig.tsx#L168-L250",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "TikTok 9:16 safe area restricts text to left >= 0.06, right <= 0.85, top >= 0.10, bottom <= 0.78, and house rules prohibit hard outlines/strokes on text.",
+                "source": "src/engine/safeArea.ts#L10-L15; .agents/skills/anime-qa-and-house-rules/SKILL.md#L42-L44",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "Alternating bidirectional spin-cw and spin-ccw transitions (14-16f @ 60fps) on 16:9 anime cropped to 9:16 vertical may preserve character spatial legibility better than single-direction spins, or could still feel dizzying during f496-f610 without face-center alignment.",
+                "source": "hypothesis:bidirectional-spin-9-16-legibility",
+                "source_type": "unverified_hypothesis"
+              }
+            ],
+            "id": "rotational-pop-kessoku",
+            "key_moments": [
+              "f0-f51: Wide gymnasium arrival (clip_022 banner + overhead 4-member shot) with cinestill-800t grade",
+              "f52-f78: Dark footstep silhouette breath (clip_023 9.43s, desat-pulse cool silver, zero rotation)",
+              "f79: spin-cw eruption + brief safe-zone JP accent (\"結束\") into clip_011 guitar sweep",
+              "f117-f343: Ensemble match-action spin-bounce chain (Kita hair-whip -> Kita twirl -> Ryo chair -> Nijika drums -> Kita-to-Bocchi eye-line)",
+              "f344-f420: Mid-song rest groove on clip_025 band medium shot (spins paused, steady lateral pan + light beat bounce)",
+              "f496-f610: Climax pendulum spin-cw/spin-ccw + zoom bounce with lens-flare sweep, dark #1C0830 shutter-wipes, and minimal \"LIVE\" accent",
+              "f611-f733: Zoom-out onto clip_026 starry stage backshot of Kessoku Band across f686/f724"
+            ],
+            "pacing_and_rest": "Bounce-and-pivot rhythmic grammar modeled on ref3's ~1.2s peak cadence with two deliberate breathers: first a 27f dark silhouette footstep pause at f52-f78 (zero spin, desat-pulse chill) to stage the f79 drop, and second a 77f mid-edit groove reset at f344-f420 (clip_025 steady ensemble pan without spin transitions) so the f496-f610 rotational climax feels newly explosive rather than exhausting.",
+            "premise": "A kinetic ensemble AMV translating ref3's rotational pop-spin-bounce energy onto Kessoku Band's full four-member chemistry, pairing bidirectional ~172-degree BeatCameraRig whip-spins and Dutch tilts with eye-line/motion match cuts and two restrained safe-zone title accents.",
+            "primary_visual_motif": "Pendulum rotational momentum (alternating spin-cw / spin-ccw and opposing [-4.2, 4.2] Dutch tilts) matched to hair turns, twirls, and starry stage lighting, accented by deep2 pop clarity and dark #1C0830 shutter blinks.",
+            "technical_footprint": "Style base: pop-spin-bounce + ae-flow-overdrive at 60fps (9:16 1080x1920). Retime: constant 1.0x (and 0.85x minterpolate only on f611-f733 starry stage outro) so crisp 23.976fps poses snap cleanly into spins. Camera: BeatCameraRig spin-cw/spin-ccw (14-16f @ 60fps), zoom-in/out (10f @ 60fps), punchOnStart 0.08, rotateDeg [-4.2, 4.2], shake intensity 10-12 (decay 12f), motionBlurAmount 0.65, overscan scale >= 1.24-1.28 to clear spin/rotate computeMinSafeScale margins. FX: desat-pulse at f52-f78, flash at f79 and f496 (<= 2 flashes/sec), dark #1C0830 2f shutter-wipes on off-beats, lens-flare sweep at f496-f534. CC: sharpen 0.54, pop 0.45, saturation 1.22, shadowCrush 1.15, deep2 glow 0.35 (threshold 0.75). Text: max 2 short safe-zone items (x: 0.14..0.78, y: 0.16..0.72) with pop-beat entrance and zero stroke.",
+            "title": "Spotlight Kaleidoscope (Bidirectional Spin-Bounce Ensemble)",
+            "trade_offs": "Gains unmistakable kinetic hook value, full-band emotional warmth, and close structural parity with ref3's motion-peak curve. Sacrifices pure-visual minimalism (uses 2 short typography hits) and demands tighter framing oversight (scale >= 1.24) so spin-cw/spin-ccw transitions do not clip off-center faces in 9:16."
+          },
+          {
+            "amv_story_and_footage_arc": "Act 1 Quiet Isolation (f0-f78, 0.00-1.30s): Opens inside clip_029 (1.36s night window -> 3.62s lonely tatami room, wide -> 7.25s Bocchi seated alone, medium) before holding the f52-f78 pre-drop trough on clip_029 (5.88s-6.90s hands smoothing the Kessoku Band shirt, calm detail) — anchoring emotional stakes in silence. Act 2 Cycle 1 — Anxiety vs. Stage Clash (f79-f306, 1.32-5.10s): Drop slam f79 detonates with clip_011 (1.50s bright sky guitar solo) smashing immediately into dark contrast clip_002 (8.50s-9.00s crimson corridor shadow, wide) -> clip_024 (2.70s-4.50s black Les Paul close-up) -> clip_025 (5.00s-7.50s band rehearsal medium) -> clip_020 (11.30s-12.15s sunlit Bocchi medium — strictly cut before 12.40s 3D gag!). Pre-Cycle 2 Breather (f270-f306, 4.50-5.10s): Drops abruptly onto clip_027 (11.31s Marshall amp stack, detail) with slow zoom-out and desat-pulse silver chill, building suspense before Cycle 2. Act 3 Cycle 2 — Spotlight Overdrive (f307-f610, 5.12-10.17s): Mirrors Cycle 1's shot grammar (Solo -> Shadow -> Instrument -> Band -> Face) at higher tempo and intensity: clip_026 (1.40s-2.85s Ryo dark stage light) -> clip_023 (12.34s cool blue backlit corridor, wide) -> clip_027 (18.38s Kita & Bocchi at stage mics, medium) -> f496 peak monochrome 12f flashpoint on clip_003 (10.98s closed eye -> 11.45s snap open, tight CU, grayscale: 1 + bloom-swell) -> f508-f610 maximum energy burst across clip_011, clip_014 (13.50s Kita wink), and clip_027 (24.04s Kita gaze) with split-curtain and twitch hits. Act 4 Calm Eye Contact Aftermath (f611-f733, 10.18-12.22s): Dissolves via focus-rack into clip_021 (17.27s dim backstage Kita & Bocchi side profile -> 22.58s 4-member huddle, medium/wide) ending on clip_029 (7.69s-8.65s Bocchi calm direct look, medium). Framing mix: ~25% wide (clip_029 room, clip_002, clip_023, clip_021), ~55% medium (clip_011, clip_025, clip_020, clip_027 mics/Kita, clip_026, clip_029), ~20% tight CU/detail (clip_029 hands, clip_024 guitar, clip_027 amp, clip_003 eye).",
+            "evidence": [
+              {
+                "fact": "beats.json shows a secondary energy dip at f494 (0.1314) and f502-f504 (0.1179-0.1481) right around the f496 kick (0.759) before spiking to 0.8154 at f508, supporting a 12-frame monochrome tension beat into bloom-swell release.",
+                "source": "edits/bocchi-studio-amv/beats.json#L494-L510; edits/bocchi-studio-amv/beats.json#L1641-L1646",
+                "source_type": "music_or_ref_data"
+              },
+              {
+                "fact": "ae-fx-and-cc.md documents ADBE Tint monochrome B&W contrast beats (grayscale: 1, contrast: 1.85, glow: 0.85-0.95) paired with bloom-swell, plus Video Copilot Twitch and split-curtain / time-slice FX passes.",
+                "source": ".agents/skills/anime-edit-maker/references/ae-fx-and-cc.md#L14-L30",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "clip_020 transitions into a 3D polygon gag at 12.40s-12.70s and clip_026 shows small bottom-right JP text at 3.15s; keeping clip_020 <= 12.15s and clip_026 <= 2.85s preserves tone cleanly.",
+                "source": "out/catalog/bocchi-solo-candidates.png; out/catalog/bocchi-11slots-precise.png",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "lint-edit.mjs enforces strobe rate <= 3 events per rolling 1s where twitch counts toward strobe only when lightAmount >= 0.5; keeping twitch lightAmount <= 0.35 permits kinetic slide/RGB jitter without breaching strobe safety.",
+                "source": "scripts/lint-edit.mjs#L259-L301",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "Pairing twitch (lightAmount <= 0.35, slidePx + rgbShiftPx) with split-curtain and a 12f grayscale: 1 beat at f496-f508 may deliver stronger psychological duality than continuous time-slice, which needs visual verification to ensure slidePx does not collide awkwardly with anime lineart.",
+                "source": "hypothesis:twitch-low-light-plus-grayscale-climax",
+                "source_type": "unverified_hypothesis"
+              }
+            ],
+            "id": "shutter-prism-duality",
+            "key_moments": [
+              "f0-f78: Tatami isolation (clip_029 room -> calm hands on Kessoku shirt at f52-f78, 0.75x minterpolate, bleach-bypass grade)",
+              "f79: Hard-cut impact slam from dark shirt hands into clip_011 bright sky guitar solo (Cycle 1 bright-vs-dark clash begins)",
+              "f270-f306: Mid-edit Marshall amp breather (clip_027 11.31s slow zoom-out + desat-pulse cool silver) resetting visual momentum before Cycle 2",
+              "f496-f508: 12-frame monochrome B&W flashpoint on clip_003 eye-open (grayscale: 1, contrast: 1.85, glow: 0.88) exploding via bloom-swell into f508 spotlight burst",
+              "f508-f610: Dual-tone climax with split-curtain, twitch (lightAmount 0.30, slidePx/rgbShiftPx), speed-lines particles (f508-f545), and deep2 halation 0.42",
+              "f611-f733: focus-rack dissolve into clip_021 backstage camaraderie and clip_029 calm direct gaze under kodak-2383 warmth"
+            ],
+            "pacing_and_rest": "Two-cycle stepped-contrast architecture pairing 0.75x minterpolate emotional holds against 1.45x velocity action bursts. Features two deliberate visual rests: a 27f quiet shirt-smoothing hold at f52-f78 (zero shake/whip) and a 37f Marshall amp slow zoom-out with desat-pulse at f270-f306 before Cycle 2 escalates into the f496-f610 monochrome-to-prism climax, followed by a 122f focus-rack emotional wind-down (f611-f733).",
+            "premise": "A pure-visual psychological duality AMV contrasting Bocchi's dark crimson isolation against Kessoku Band's electric stage warmth across two mirroring cycles, anchored by camera zoom-punches, twitch kinetic displacement, a 12-frame monochrome peak at f496, and warm analog aftermath.",
+            "primary_visual_motif": "Mood polarity (bleach-bypass/midnight-violet shadows vs. warm-anime-gold/deep2 stage bloom) bridged by a monochrome grayscale flashpoint at f496, split-curtain reveals, and camera zoom-punch/twitch recoil.",
+            "technical_footprint": "Style base: ae-flow-overdrive + hard-beat-impact hybrid at 60fps (9:16 1080x1920). Retime: mixed 0.75x minterpolate on calm emotional holds (f52-f78, f270-f306, f611-f733) and 1.45x->0.8x velocity on drop/climax action. Camera: BeatCameraRig hard-cut + zoom-in/out (8-10f @ 60fps), whip-left/up on climax, focus-rack into f611 aftermath, punchOnStart 0.08, shake intensity 11-14 (decay 14f), rotateDeg [-2.8, 2.8], overscan scale >= 1.20-1.26. FX: desat-pulse (f270-f306), split-curtain (f79, f307), 12f grayscale: 1 + bloom-swell (f496-f508), twitch with lightAmount 0.30 (non-strobe) + speed-lines particles (f508-f545), max 2 flashes/sec. CC: sharpen 0.56, shadowCrush 1.24, deep2 glow 0.38 (threshold 0.74), halation 0.42 in climax, kodak-2383 outro. Text: empty textTrack.",
+            "title": "Stage Fright vs. Spotlight (Two-Cycle Monochrome-to-Prism Duality)",
+            "trade_offs": "Gains the deepest narrative/psychological contrast and cleanest dynamic range between stillness and chaos. Sacrifices continuous 360/whip flow across every cut; also, 0.75x minterpolate slow-mo on f52-f78/f270-f306/f611-f733 is safe on low-motion clips (shirt hands, amp, calm gaze) but must avoid fast-panning shots so FFmpeg minterpolate does not blur linework."
+          }
+        ],
+        "memory_applied": [
+          "[rule/amv-composition-movement] Applied across all 3 concepts: aggressive full-frame BeatCameraRig movement (whip-left/right/up, spin-cw/ccw, zoom-in/out punches, rotateDeg Dutch swings, beat-synced shake with overscan scale >= 1.18-1.28, velocity speed ramps, motionBlurAmount, and directional motion continuity) paired with 25% wide / 55% medium / 20% tight CU framing and zero black borders."
+        ],
+        "song_read": "12.224s (733 frames @ 60fps, ~163.6 BPM) high-tempo anime rock/edit cut from prepared/bocchi-studio-amv.mp3. Energy opens with a short mid-groove (f0-f50, snare f3, kick f13), drops into a genuine 0.45s acoustic trough/breather (f52-f78, energy 0.057-0.117), then slams into the main drop at f79 (1.32s, strength 1.0, energy surge to 1.0 by f90). Sustained rhythmic kicks hit roughly every ~37-38f (f117, f193, f231, f269, f307, f344, f421, f458), dip briefly at f494/f502-f504 around the second-strongest climax hit f496 (8.27s, strength 0.759) and f534 (8.90s, strength 0.6845) -> f572 -> f610, and resolve across f611-f733 with final accents at f686 and f724. Matches ref3's 12.267s peak cadence almost 1:1."
+      },
+      "critique": {
+        "concept_reviews": [
+          {
+            "concept_id": "kessoku-ignition-overdrive",
+            "fatal_flaws": [
+              {
+                "claim": "Act 1 assigns clip_002 (8.50s-9.00s) as Bocchi's solitary pre-stage nerves before the band appears, but the clip actually shows Ryo in a blood-splattered maid dress with a prop cleaver sticking out of her head in a horror-comedy gag sequence.",
+                "evidence": {
+                  "fact": "Row 1 (c002_dark 8.50s-9.00s) in bocchi-solo-candidates.png, ShotB_clip002 (8.70s-9.00s) in bocchi-11slots-precise.png, and row 2 (clip_002 8.69s) in bocchi-strips-page1.png show dark-haired Ryo in a maid uniform under crimson horror lighting with a cleaver/knife prop, followed at 9.25s by a green capsule gag, rather than Bocchi backstage.",
+                  "source": "out/catalog/bocchi-solo-candidates.png; out/catalog/bocchi-11slots-precise.png; out/catalog/bocchi-strips-page1.png",
+                  "source_type": "workspace_file"
+                },
+                "fix": "Replace clip_002 (8.50s-9.00s) in Act 1 with clip_029 (1.36s-3.62s night window / lonely tatami room) or clip_023 (12.34s backlit dark corridor) so Act 1 stays 100% anchored on Bocchi's real pre-stage isolation without maid-horror gag leakage."
+              },
+              {
+                "claim": "Claiming clip_025 (2.92s-5.20s, full Kessoku Band) and clip_028 (6.07s-8.50s, all 4 band members walking together) as 9:16 wide shots at scale >= 1.20 without horizontal panX sweeps slices off 2-3 band members off-screen.",
+                "evidence": {
+                  "fact": "In src/engine/FocalCrop.tsx, cropping 16:9 (1.7778) to 9:16 (0.5625) gives coverW = 3.1605; at scale 1.20, scaledW = 3.793, showing only 26.4% of the 1920px frame width. In bocchi-strips-page2.png rows 10 and 13, clip_025 (2.92s) places the 4 members across x ~ 0.08..0.92 (84% width) and clip_028 (6.07s) across x ~ 0.12..0.88 (76% width), while clips.catalog.json defaults all clips to focalPoint { x: 0.5, y: 0.4 }.",
+                  "source": "src/engine/FocalCrop.tsx#L71-L75; edits/bocchi-studio-amv/clips.catalog.json#L438-L508; out/catalog/bocchi-strips-page2.png",
+                  "source_type": "workspace_file"
+                },
+                "fix": "Use clip_022 (4.12s-6.70s overhead gym wide where all 4 members fit inside x ~ 0.36..0.62 at scale <= 1.18) and clip_028 (2.28s sky/powerlines) for true 9:16 static wides, and add explicit horizontal panX sweeps across clip_025 and clip_028 (6.07s-8.50s) rather than static center crops."
+              }
+            ],
+            "feasibility_verdict": "needs_changes",
+            "hidden_assumptions": [
+              "Assumes clip_003 (10.98s-11.42s) can hold calm through f52-f78 and trigger an impact-frame + zoom-in punch at f79 without either splitting the shot (breaking eye-open continuity) or failing to fire BeatCameraRig transitionIn/punchOnStart mid-shot.",
+              "Assumes clip_003 (11.00s-14.15s) is centered cleanly at default focalX 0.5, whereas bocchi-solo-candidates.png row 3 shows Kita's red hair occupying the right ~20% of the frame (requiring focalX ~ 0.43).",
+              "Assumes piecewise velocity 1.55 -> 0.55 -> 1.65 with interpolation: \"none\" on 23.976fps anime (on twos) stays fluid during 0.55x plateaus (~9 timeline frames per unique cel)."
+            ],
+            "minor_weaknesses": [
+              "clip_027 (18.38s) in bocchi-strips-page2.png row 12 has Bocchi (x ~ 0.25) and Kita (x ~ 0.72) too far apart for a single 9:16 crop (26.4% visible width) AND shows Kita's mouth open speaking/singing at the mic, risking lip-flap on instrumental beats (use 24.04s closed-mouth gaze instead).",
+              "shadowCrush: 1.22 in technical_footprint is silently clamped to 0.75 by AnimeCCFilter.tsx#L53 (Math.min(0.75, ...)).",
+              "clip_011 (1.50s-4.50s) shifts Bocchi from x ~ 0.35 at 1.50s to x ~ 0.48 with the guitar neck extending to x ~ 0.85, requiring explicit focalX/panX tracking in 9:16."
+            ]
+          },
+          {
+            "concept_id": "rotational-pop-kessoku",
+            "fatal_flaws": [
+              {
+                "claim": "Act 2 ensemble chain relies on clip_015 (13.79s) as a medium face/eye-line twirl and clip_019 (8.20s-10.30s) as a clean seated pose, violating House Rule #2 (face framing) and introducing gag/transition-wipe frames.",
+                "evidence": {
+                  "fact": "In out/catalog/bocchi-11slots-precise.png row 9 (ShotG_clip015 13.00s-14.75s), Kita's entire head and eyes are cropped off above the top edge of the frame (showing only chin-to-skirt maid dress over pink hearts). In row 11 (ShotI_clip019 8.20s-10.30s) and bocchi-strips-page2.png row 4, 8.20s is blocked by a black sleeve/coat wipe until ~8.50s and depicts a purple halftone-dot butler-suit comedy daydream.",
+                  "source": "out/catalog/bocchi-11slots-precise.png; out/catalog/bocchi-strips-page2.png; .agents/skills/anime-qa-and-house-rules/SKILL.md#L21-L24",
+                  "source_type": "workspace_file"
+                },
+                "fix": "Remove clip_015 (13.79s) and clip_019 (8.20s) completely; substitute clean stage/performance windows such as clip_026 (1.40s-2.85s Ryo stage), clip_027 (24.04s Kita warm gaze), and clip_021 (17.27s-22.58s backstage ensemble)."
+              },
+              {
+                "claim": "Chaining 14-16f spin-cw / spin-ccw transitions across 38f climax intervals (f421-f610) forces ~82% of every shot into continuous 18px blur and up to +-86 deg rotation, leaving only 7 readable frames (0.117s) per cut.",
+                "evidence": {
+                  "fact": "In BeatCameraRig.tsx#L168-L174 and #L202-L251, a 16f incoming spin-cw/spin-ccw blurs frames 0..15 (up to 18px, +-86 deg) and the outgoing nextTransition tail runs preLead = Math.min(16, Math.floor(38 * 0.42)) = 15f on frames 23..37 (up to 18px, +-86 deg). Across 38f beats (f458, f496, f534, f572, f610 in beats.json#L1617-L1694), only 7 frames (1-2 anime drawings at 23.976fps) remain unblurred and upright.",
+                  "source": "src/engine/BeatCameraRig.tsx#L168-L251; edits/bocchi-studio-amv/beats.json#L1617-L1694",
+                  "source_type": "workspace_file"
+                },
+                "fix": "Shorten spin-cw/spin-ccw durationFrames to 8-10f at 60fps and alternate spins with crisp hard-cut / zoom-in punches so consecutive 38f beats preserve at least 20-26 crisp upright frames per shot."
+              },
+              {
+                "claim": "Framing clip_027 (4.24s stage wide), clip_025 (7.77s-10.50s), and clip_022 (4.12s) at scale >= 1.24-1.28 in 9:16 crops off band members and contradicts the ensemble wide premise.",
+                "evidence": {
+                  "fact": "FocalCrop.tsx#L71-L75 yields coverW = 3.1605 for 16:9 -> 9:16; at scale 1.26, only 25.1% of horizontal source width fits in frame. In bocchi-strips-page2.png rows 10 and 12, clip_027 (4.24s) spans x ~ 0.05..0.92 (87% width) and clip_025 spans x ~ 0.08..0.92 (84% width); even clip_022 (4.12s) in bocchi-11slots-precise.png row 1 spans x ~ 0.36..0.62 (26% width), clipping outer members at scale 1.28.",
+                  "source": "src/engine/FocalCrop.tsx#L71-L75; out/catalog/bocchi-strips-page2.png; out/catalog/bocchi-11slots-precise.png",
+                  "source_type": "workspace_file"
+                },
+                "fix": "Keep clip_022 at scale <= 1.18 (safe without spin-transition overhead), add horizontal panX sweeps on clip_025, and replace clip_027 (4.24s) with clip_028 (2.28s) or panning clip_026 (5.79s-12.30s)."
+              }
+            ],
+            "feasibility_verdict": "needs_changes",
+            "hidden_assumptions": [
+              "Assumes ref3/metrics.json is driven by spin-cw/spin-ccw rotational transitions, whereas ref3 contact sheets (frames_0000_0059.png, frames_0240_0299.png) show ref3 is a 2D chibi sticker-pop comic graphic (\"BOOM\"/\"POW\") with zero 172-deg rotations, and ref3's 6.433s peak (f386) sits directly inside Concept 2's paused f344-f420 groove.",
+              "Assumes computeMinSafeScale checks for 86-deg spin overflow; computeMinSafeScale passes at >= 1.15, and BeatCameraRig scales 1.44x during spin, but off-center focal shifts still need transitions.png verification."
+            ],
+            "minor_weaknesses": [
+              "Dark #1C0830 2f shutter-wipes on off-beats layered between 82%-blurred spin transitions risk visual clutter without adding readable rhythmic contrast.",
+              "Text accents (\"結束\", \"LIVE\") risk generic template feel unless custom-timed and kept strictly inside safeArea (left >= 0.06, right <= 0.85, top >= 0.10, bottom <= 0.78).",
+              "shadowCrush: 1.15 is silently clamped to 0.75 by AnimeCCFilter.tsx#L53."
+            ]
+          },
+          {
+            "concept_id": "shutter-prism-duality",
+            "fatal_flaws": [
+              {
+                "claim": "Act 1 (f0-f51, 0.867s) attempts to pack 3 distinct establishing shots (~17f / 0.28s each) into \"Quiet Isolation\", while Act 2 uses clip_020 (11.30s-12.15s) whose tail is already a blinding white-out maid-cafe gag transition.",
+                "evidence": {
+                  "fact": "beats.json places the pre-drop trough at f52, leaving only 52f (0.867s at 60fps) for clip_029 1.36s night window -> 3.62s tatami room -> 7.25s Bocchi seated alone (~17f per cut, faster than drop cuts). Meanwhile, bocchi-solo-candidates.png row 9 (c020_glow 11.30s-12.70s) and bocchi-11slots-precise.png row 5 show Bocchi in a maid costume turning into washed-out white aura overexposure by 11.90s-12.15s leading into the 12.40s 3D polygon gag.",
+                  "source": "edits/bocchi-studio-amv/beats.json#L3-L79; out/catalog/bocchi-solo-candidates.png; out/catalog/bocchi-11slots-precise.png",
+                  "source_type": "workspace_file"
+                },
+                "fix": "Hold Act 1 (f0-f51) on a single 52f establishing shot (clip_029 3.62s tatami room or 7.69s seated gaze) before cutting to 5.88s shirt hands at f52-f78, and replace clip_020 (11.30s-12.15s) with clean stage/performance footage (clip_014 4.80s-6.55s or clip_027 24.04s)."
+              },
+              {
+                "claim": "Fitting clip_003's 10.98s-11.45s eye-open action (~0.47s / 28f at 60fps) into a 12-frame (0.20s) f496-f508 beat truncates the eye-open mid-action, and focus-rack at f611 cannot cross-dissolve in this engine.",
+                "evidence": {
+                  "fact": "In bocchi-solo-candidates.png row 3 (c003_eyes), Bocchi's eyes close at 11.00s and open at 11.45s (~0.45s); a 12f (0.20s) shot at 1.45x reaches only 0.29s of source time (11.27s), cutting away before eyes fully open. Additionally, AnimeEdit.tsx#L97-L103 restricts prev-shot overlap strictly to transitionIn.type === \"crossfade\", and BeatCameraRig.tsx#L182-L189 implements focus-rack as an opaque hard cut with incoming blur(16px)->0.",
+                  "source": "out/catalog/bocchi-solo-candidates.png; src/compositions/AnimeEdit.tsx#L97-L103; src/engine/BeatCameraRig.tsx#L182-L189",
+                  "source_type": "workspace_file"
+                },
+                "fix": "Trim clip_003's f496-f508 window to start at 11.30s (catching the snap-open at 11.45s) or extend the monochrome eye-open shot to 28f (f496-f523); use transitionIn.type: \"crossfade\" at f611 if a true dissolve is desired, or treat focus-rack as an opaque blur snap."
+              },
+              {
+                "claim": "clip_027 (18.38s Kita & Bocchi at mics) and clip_021 (22.58s huddle) slice off faces in 9:16 at scale >= 1.20, and 0.75x minterpolate on clip_021 (motionScore 0.383) risks block warping and smeared anime lineart.",
+                "evidence": {
+                  "fact": "In bocchi-strips-page2.png row 12 (clip_027 18.38s), Bocchi sits at x ~ 0.25 and Kita at x ~ 0.72 (47% apart) with Kita's mouth open speaking/singing; at scale 1.20 in 9:16 (26.4% visible width per FocalCrop.tsx#L71-L75), centering at 0.5 slices both faces in half. For clip_021 (motionScore 0.383 in clips.catalog.json#L374), block-based FFmpeg minterpolate on 23.976fps anime animated on twos is documented to cause warping, ghosting, and smeared lineart.",
+                  "source": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHYtC3kJSoxdfhjYCa5hB57zn86BFTJsr2nsP-y3tnoGV0CTLtazMjSZ3-cL0rNudQRFNB6YRXQ3lG2u25OmX9tl5mtqY1Jqc10cIvKZfsjHC8UjSPj1JE-UUe6n6x-ICeyMubG20c5QVxztp_atQ==",
+                  "source_type": "web_search"
+                },
+                "fix": "Replace clip_027 (18.38s) with 24.04s (single-subject closed-mouth Kita gaze), pan across clip_021 or switch to clip_028 (2.28s) sky/powerlines, and restrict minterpolate strictly to low-motion static/detail holds (motionScore <= 0.15) or keep interpolation: \"none\"."
+              }
+            ],
+            "feasibility_verdict": "needs_changes",
+            "hidden_assumptions": [
+              "Places a 37f slow-mo breather at f270-f306 immediately after the strong Act 2 kick at f269 (strength 0.6561) even though beats.json energy stays high across f270-f306 and actually dips at f494 and f502-f504.",
+              "Assumes shadowCrush: 1.24 pushes blacks deeper than 0.75 despite AnimeCCFilter.tsx#L53 clamping shadowCrush at 0.75."
+            ],
+            "minor_weaknesses": [
+              "Using twitch (lightAmount 0.30) + split-curtain + speed-lines particles simultaneously during f508-f610 can obscure clean anime sakuga poses on clip_011 if particle opacity and twitch slidePx are not kept restrained.",
+              "Overusing minterpolate across three separate sections (f52-f78, f270-f306, f611-f733) slows prep:clips baking significantly due to single-threaded CPU execution."
+            ]
+          }
+        ],
+        "confidence": "high",
+        "counter_direction": {
+          "core_pitch": "Flip from static-center 16:9 ensemble crops and multi-shot 0.28s micro-intros to a 9:16-native Depth & Whip-Tracking AMV anchored on 3 acts + an AE-style accelerating climax burst (f496-f610): (1) Act 1 (f0-f51, 52f unbroken): single slow-zooming establishing shot on clip_029 (3.62s lonely tatami room, focalX 0.36/focalY 0.66, scale 1.18, midnight-violet shadows) -> Pre-Drop Breath (f52-f78, 27f acoustic trough): cut to clip_003 (10.98s-11.42s closed eyes, focalX 0.43 to crop out Kita's hair, zero shake, desat-pulse). (2) Drop Detonation (f79, strength 1.0): whip-up + 1f impact-frame + 1f flash straight into clip_011 (1.50s-3.60s sky/ocean Les Paul leap with dynamic focalX 0.42->0.52 pan tracking the guitar), followed by directional whip-right/left chains across true 9:16-safe framing: clip_024 (2.70s-4.50s Les Paul detail), clip_022 (4.12s-6.00s overhead 4-member wide at scale 1.18 where all 4 fit inside the center 26% band), clip_025 (2.92s-5.20s WITH horizontal panX sweep across the band), and clip_014 (4.80s-6.55s Kita hair-flip turn). (3) Accelerating Climax Rush (f458-f610): hold clip_026 (1.40s-2.40s Ryo upward stage gaze, strictly < 2.85s) at f458-f495, then launch an 8-cut accelerating burst locked onto beats.json micro-kicks (f496, f503, f524, f534, f541, f553, f572, f610 -> 7f to 38f) pairing 8-10f whips + ONE clean 10f spin-cw on f534->f572 (leaving >= 20 crisp upright frames), time-warp-rgb (redOffset 2, blueOffset -2), #1C0830 time-slice, deep2 glow, and halation 0.35 (shadowCrush 0.72, interpolation: \"none\"). (4) Aftermath (f611-f733): 12f crossfade or clean zoom-out into clip_028 (2.28s twilight sky/powerlines, f611-f668) -> clip_028 (6.07s-8.50s slow horizontal panX glide across all 4 walking members across f686 kick and f724 fade under warm-anime-gold).",
+          "evidence": [
+            {
+              "fact": "beats.json exhibits an unbroken 0.87s mid-groove (f0-f51), genuine 0.45s acoustic trough (f52-f78, energy 0.057-0.117), f79 drop (1.0), and dense climax micro-kicks at f496 (0.759), f503 (0.3091), f524 (0.3814), f534 (0.6845), f541 (0.2558), f553 (0.2548), f572 (0.5238), f610 (0.4261), and f686 (0.456).",
+              "source": "edits/bocchi-studio-amv/beats.json#L3-L120; edits/bocchi-studio-amv/beats.json#L1491-L1706",
+              "source_type": "music_or_ref_data"
+            },
+            {
+              "fact": "ae-fx-and-cc.md documents the 11-cut accelerating burst grammar (ending in rapid 4-8f @ 30fps bold-silhouette/detail hits) driving climax energy into the downbeat, and BeatCameraRig enforces opaque whipSnap handoffs with 8-10f durations at 60fps preserving >= 18-22 crisp upright frames between cuts.",
+              "source": ".agents/skills/anime-edit-maker/references/ae-fx-and-cc.md#L58-L64; src/engine/BeatCameraRig.tsx#L136-L251",
+              "source_type": "workspace_file"
+            },
+            {
+              "fact": "In bocchi-11slots-precise.png row 1 (clip_022 4.12s-6.25s) and bocchi-strips-page2.png row 13 (clip_028 2.28s sky), these wide frames fit 9:16 cleanly without slicing faces at scale 1.18, while clip_025 and clip_028 (6.07s+) require explicit horizontal panX sweeps to traverse 76-84% horizontal character spreads.",
+              "source": "out/catalog/bocchi-11slots-precise.png; out/catalog/bocchi-strips-page2.png; src/engine/FocalCrop.tsx#L71-L75",
+              "source_type": "workspace_file"
+            },
+            {
+              "fact": "Using an accelerating 7f-21f micro-kick burst across f496-f610 with 8-10f whips and a single 10f spin-cw (rather than repeating 16f spins on every 38f beat) should deliver both peak kinetic momentum and readable anime key poses, pending spot-render verification.",
+              "source": "hypothesis:accelerating-burst-with-single-10f-spin",
+              "source_type": "unverified_hypothesis"
+            }
+          ],
+          "feasibility_notes": "100% deterministic in the existing Remotion/FFmpeg engine (interpolation: \"none\", zero rife, overscan scale >= 1.18-1.24 satisfying computeMinSafeScale, shadowCrush <= 0.75 matching AnimeCCFilter.tsx clamp, strobe <= 2/sec, pure-visual empty textTrack avoiding safe-area collisions). Requires authoring explicit per-shot focalX/focalY and panX values in edit.json instead of relying on clips.catalog.json's default { x: 0.5, y: 0.4 }.",
+          "flipped_assumption": "Flips two shared Creator assumptions: (1) that 16:9 4-character lineups automatically read as \"wide\" in 9:16 vertical crops without panX choreography or compactly grouped compositions (clip_022), and (2) that slow breathers require mid-drop pauses (f270) or rapid 3-shot intros (f0-f51) rather than letting f0-f51 breathe in one shot and accelerating into f496-f610 on the real beats.json micro-kick grid.",
+          "title": "9:16 Whip-Tracked Depth & Accelerating Micro-Kick Burst",
+          "why_it_works_musically": "Matches the exact acoustic geometry of beats.json: 1 unbroken quiet room shot across f0-f51 -> 27f closed-eye trough stillness (f52-f78) -> maximum dynamic jump at f79 drop (1.0) -> clean rhythmic whip drive (f79-f495) -> dense snare/kick micro-burst acceleration matching the f496-f610 energy peak -> wide dusk panX release across f686/f724."
+        },
+        "requires_revision": true,
+        "unresolved_disagreements": [
+          "Subjective pacing trade-off between Concept 1's pure-visual continuous velocity drive vs. Concept 2's rotational pop energy with 2 text accents vs. Concept 3's monochrome-to-prism psychological contrast (once technical/clip flaws are fixed, the Director or user can test preferred visual mood via spot-render stills).",
+          "Whether 0.55x velocity plateaus with interpolation: \"none\" feel snappy enough on 23.976fps Bocchi guitar sakuga (clip_011) or whether subtle camera zoom/pan motion masks 23.976fps stepping better than risking minterpolate smearing — requires a 3-second spot-render A/B check."
+        ]
+      },
+      "contrarian": null
+    },
+    {
+      "round": 2,
+      "concepts": {
+        "concepts": [
+          {
+            "amv_story_and_footage_arc": "Accepted Challenger Flaws 1 & 2 plus clip_003/clip_027/shadowCrush fixes structurally while keeping Concept 1's pure-visual continuous velocity-whip guitar ignition arc. Act 1 Tactile Backstage Tension (f0-f51, 0.00-0.85s): Opens on an unbroken 52f establishing shot of clip_029 (5.88s-6.90s, hands smoothing black Kessoku Band shirt, centered focalX 0.50 / focalY 0.52, slow zoom [1.0, 1.12]) -> Pre-Drop Breather (f52-f78, 0.87-1.30s): cuts to clip_003 (10.98s-11.42s, Bocchi eyes closed, tight CU with focalX 0.43 / focalY 0.42 to crop out Kita's red hair on the right edge, zero shake). Act 2 Drop Ignition & Guitar Velocity Chain (f79-f495, 1.32-8.25s): Splits clip_003 cleanly at f79 so BeatCameraRig fires zoom-in + punchOnStart + shake + 1f impact-frame + 1f flash directly on clip_003's eye-open continuation (f79-f116, 11.43s-12.05s, focalX 0.43), then whips right/up into clip_011 (1.50s-4.50s, Bocchi sky/ocean Les Paul solo with dynamic focalX 0.45 / panX [12, -14] tracking guitar sweep), clip_024 (2.70s-4.50s, black Les Paul detail, focalX 0.52), clip_022 (4.12s-6.00s, overhead 4-member gym wide at scale 1.18 / focalX 0.49 where all 4 members fit inside the center 26.8% band), clip_025 (2.92s-5.20s WITH explicit horizontal panX [-68, 68] sweep across all 4 band members at scale 1.20), clip_014 (4.80s-6.55s, Kita hair-flip turn, focalX 0.48), clip_027 (24.04s, Kita warm closed-mouth gaze, focalX 0.48 — replacing 18.38s lip-flap), and clip_026 (1.40s-2.85s, Ryo indigo upward gaze strictly < 2.85s before 3.15s JP caption). Act 3 Accelerating Micro-Kick Climax (f496-f610, 8.27-10.17s): Incorporates Challenger's AE micro-kick burst locked to beats.json (f496, f503, f524, f534, f541, f553, f572, f610 -> 7f to 38f) using pure directional whip-left/right/up + zoom punches (no spins) across clip_011, clip_014 (13.50s-15.25s wink/point), clip_024, and clip_027 (11.31s amp). Act 4 Twilight Exhale (f611-f733, 10.18-12.22s): Zooms out into clip_028 (2.28s sky/powerlines wide, f611-f668) -> clip_028 (6.07s-8.50s with panX [-62, 62] sweep across all 4 walking members at scale 1.20, f669-f733). Framing mix: ~27% wide (clip_022, clip_025 panX, clip_028 sky + panX), ~53% medium (clip_011, clip_014, clip_026, clip_027), ~20% tight CU/detail (clip_029 hands, clip_003 eyes, clip_024 guitar, clip_027 amp). Clip_002 maid gag excluded.",
+            "evidence": [
+              {
+                "fact": "clip_002 (8.50s-9.00s) is Ryo in a crimson maid-horror gag with a prop cleaver and is excluded; clip_029 (5.88s-6.90s shirt hands) and clip_003 (10.98s-14.36s eyes with Kita hair at right ~20%) are verified clean in catalog sheets.",
+                "source": "out/catalog/bocchi-solo-candidates.png; out/catalog/bocchi-strips-page1.png; out/catalog/bocchi-strips-page2.png",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "FocalCrop.tsx yields coverW = 3.1605 for 16:9 -> 9:16 (26.8% visible source width at scale 1.18, 26.4% at scale 1.20), fitting clip_022 (4.12s-6.70s, 4 members inside x ~ 0.36..0.62) cleanly at scale 1.18 while requiring explicit panX sweeps for clip_025 (x ~ 0.08..0.92) and clip_028 6.07s (x ~ 0.12..0.88).",
+                "source": "src/engine/FocalCrop.tsx#L71-L99; out/catalog/bocchi-11slots-precise.png; out/catalog/bocchi-strips-page2.png",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "Splitting clip_003 at f79 lets BeatCameraRig fire incoming zoom-in + punchOnStart + shake on localFrame=0 at the exact strength-1.0 drop slam (f79), followed by dense micro-kicks at f496, f503, f524, f534, f541, f553, f572, f610.",
+                "source": "src/engine/BeatCameraRig.tsx#L70-L165; edits/bocchi-studio-amv/beats.json#L1491-L1694",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "AnimeCCFilter.tsx clamps shadowCrush at Math.min(0.75, ...); setting shadowCrush 0.72 + blackCrushOffset 0.10 avoids silent clamping while maintaining deep ink blacks.",
+                "source": "src/engine/fx/AnimeCCFilter.tsx#L53-L57",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "Pairing piecewise velocity (1.55 -> 0.55 -> 1.65) with interpolation: \"none\" and RSMB-style camera motionBlurAmount 0.75 on 23.976fps anime may mask frame stepping on slow plateaus without minterpolate lineart warping, pending a 3s spot-render A/B check.",
+                "source": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH6Lr21jCb8fTEkZumcZ4MiCBBB6QfQBRQcplfSgzgl4DCzbpLkkCySC-IV98q7e_UAXHn78Fihq0oMegnlF8Ha7vUEBv2foa2ZOKEwDieFTvkCG7e7BgLDMn9yG-2luo91aA0Z4PuZWpWr6kRQst4NkUUKjywDi3z5VNX8M3YTFF_J2kPZCqS_ukuGR7XTm0Gj-w==",
+                "source_type": "web_search"
+              },
+              {
+                "fact": "Splitting clip_003 across f78->f79 with 11.42s->11.43s continuity plus zoom-in punch preserves unbroken eye-open motion while firing drop impact physics; untested visually until spot-rendered.",
+                "source": "hypothesis:split-clip003-f79-punch-continuity",
+                "source_type": "unverified_hypothesis"
+              }
+            ],
+            "id": "kessoku-ignition-overdrive",
+            "key_moments": [
+              "f0-f51: Unbroken 52f tactile tension shot on clip_029 (5.88s Kessoku Band shirt hands, slow zoom [1.0, 1.12]) with midnight-violet grade and bloom-swell intro",
+              "f52-f78: 27f pre-drop acoustic trough hold on clip_003 closed eyes (focalX 0.43, zero shake)",
+              "f79 (strength 1.0): Contiguous split into clip_003 eye snap-open (11.43s) with zoom-in punch, 1f impact-frame, and 1f flash -> whip-right into clip_011 sky Les Paul solo (panX [12, -14])",
+              "f117-f495: Directional whip chain across clip_024 guitar, clip_022 4-member gym wide (scale 1.18), clip_025 panX [-68, 68] band sweep, clip_014 hair-flip, clip_027 (24.04s) Kita gaze, and clip_026 (1.40s) Ryo upward gaze",
+              "f496-f610: 8-cut accelerating micro-kick burst (f496/503/524/534/541/553/572/610) with pure 8-10f whips, time-warp-rgb (redOffset 2, blueOffset -2), time-slice, and deep2 halation 0.35",
+              "f611-f733: Zoom-out exhale into clip_028 (2.28s) sky wide and clip_028 (6.07s panX [-62, 62]) 4-member twilight walk under warm-anime-gold"
+            ],
+            "pacing_and_rest": "Single unbroken 52f tactile setup (f0-f51) -> genuine 27f closed-eye stillness trough (f52-f78, zero shake) -> 18-38f directional whip-flow drive (f79-f495) -> accelerating 7-21f micro-kick rush (f496-f610) -> 122f two-shot dusk exhale (f611-f733). Pacing builds monotonically from stillness to peak burst without mid-drop pauses.",
+            "premise": "A pure-visual narrative velocity-flow AMV tracking Bocchi's emotional ignition from backstage shirt-smoothing dread to full-band stage flight and twilight camaraderie, driving continuous directional BeatCameraRig whips and piecewise speed ramps with zero text overlays.",
+            "primary_visual_motif": "Unbroken directional whip-pan continuity (guitar neck -> Kita hair-flip -> Ryo upward gaze -> dusk panX horizon) paired with a color shift from midnight-violet shadowCrush 0.72 to fuji-velvia sky bloom and deep2 halation.",
+            "technical_footprint": "Style base: ae-flow-overdrive + velocity-flow at 60fps (9:16 1080x1920). Retime: piecewise velocity (1.55 -> 0.55 -> 1.65) with interpolation: \"none\". Camera: BeatCameraRig whip-left/right/up (8-10f @ 60fps), zoom-in/out (8-10f), punchOnStart 0.06-0.08, rotateDeg [-2.2, 2.2], shake intensity 9-12 (decay 14f), motionBlurAmount 0.75, overscan scale 1.18 (clip_022 wide) and 1.20-1.26 (all whip/pan shots, passing computeMinSafeScale >= 1.15). FX: bloom-swell intro, 2 non-adjacent 1f impact-frames (f79, f496) + 1 flash (f79) keeping strobe <= 2/sec, subtle flicker (0.055), time-slice + time-warp-rgb strictly in f496-f610. CC: sharpen 0.58, unsharpRadius 1.5, shadowCrush 0.72, blackCrushOffset 0.10, deep2 glow (threshold 0.74), halation 0.35 climax. Text: empty textTrack.",
+            "title": "Backstage Shadow to Stage Ignition (Velocity-Whip Overdrive)",
+            "trade_offs": "Gains maximum lineart sharpness, zero-text anime immersion, and full-frame directional momentum. Sacrifices 360-spin hooks and graphic typography; additionally, 23.976fps anime under 0.55x velocity with interpolation: \"none\" relies on camera motionBlurAmount 0.75 to mask cel stepping rather than optical-flow frames."
+          },
+          {
+            "amv_story_and_footage_arc": "Accepted all 3 Challenger Fatal Flaws structurally (purged clip_015 head-crop, clip_019 butler gag, static clip_027 4.24s/clip_025 wide crops, and 16f spin-blur over-saturation) while countering Challenger's pure-visual rule to preserve Concept 2's distinct ensemble pop + 2-accent typographic identity and mid-song groove reset. Act 1 Festival Gym & Footstep Breath (f0-f78, 0.00-1.30s): Opens on an unbroken 52f wide shot of clip_022 (4.12s-6.25s, overhead gym shot where all 4 Kessoku Band members sit inside x ~ 0.36..0.62 at scale 1.18, focalX 0.49, zoom-in transition) -> cuts at f52-f78 to clip_023 (9.43s dark silhouette footstep stepping forward, detail/mood dark, focalX 0.55, zero spin/shake) for the acoustic breather. Act 2 Kinetic 4-Member Spin-Bounce Relay (f79-f343, 1.32-5.72s): At f79 drop slam, a crisp 10f spin-cw erupts from the footstep into clip_011 (1.50s-3.60s, Bocchi guitar solo, focalX 0.45 / panX [12, -14]), chaining verified clean match-action pivots across all 4 band members: whip-right -> clip_014 (4.80s-6.55s, Kita hair-whip turn, focalX 0.48) -> 10f spin-ccw -> clip_026 (1.40s-2.85s, Ryo indigo stage upward gaze strictly < 2.85s, focalX 0.50) -> zoom-in -> clip_024 (8.11s, Nijika behind drums at focalX 0.72 / focalY 0.40 isolating Nijika cleanly) -> 10f spin-cw -> clip_014 (13.50s-15.25s, Kita wink/point CU, focalX 0.50) -> eye-line cut to clip_027 (24.04s, Kita warm closed-mouth gaze, focalX 0.48). Act 3 Mid-Song Groove Reset & Alternating Spin-Whip Climax (f344-f610, 5.73-10.17s): f344-f420 shifts down for 77f across the low-kick pocket (f352-f383 energy 0.25-0.31) using clip_025 (7.77s-10.50s WITH panX [-68, 68] lateral band glide at scale 1.20, zero spins) -> clip_026 (1.40s, medium) so viewer stamina resets; then f421-f610 launches alternating 10f spin-cw / 8f whip-right / 10f spin-ccw / 8f zoom-in punches (preserving >= 20-28 crisp upright frames per beat, never chaining consecutive 16f spins) across clip_011, clip_003 (11.43s bright eye CU, focalX 0.43), clip_024 (2.70s guitar), and clip_014 (13.50s) with lens-flare sweep (no cluttered off-beat shutter wipes). Act 4 Starry Stage Resolve (f611-f733, 10.18-12.22s): Zooms out onto clip_026 (5.79s-12.30s starry blue stage backshot WITH panX [-55, 55] sweep across Nijika, Bocchi, and Ryo at scale 1.20, f611-f685) -> clip_029 (7.69s-8.65s calm Bocchi portrait, f686-f733). Framing mix: ~24% wide (clip_022 overhead, clip_025 panX, clip_026 starry panX), ~56% medium (clip_011, clip_014 hair, clip_026 Ryo, clip_024 Nijika, clip_027 Kita, clip_029), ~20% tight CU/detail (clip_023 footstep, clip_014 wink, clip_003 eye, clip_024 guitar).",
+            "evidence": [
+              {
+                "fact": "clip_015 (13.79s) crops Kita's head/eyes off above the top edge and clip_019 (8.20s-10.30s) has a black sleeve wipe into a butler comedy daydream; both are removed and replaced by clip_026 (1.40s-2.85s), clip_024 (8.11s Nijika), and clip_027 (24.04s Kita).",
+                "source": "out/catalog/bocchi-11slots-precise.png; out/catalog/bocchi-strips-page2.png; .agents/skills/anime-qa-and-house-rules/SKILL.md#L21-L24",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "In BeatCameraRig.tsx, 14-16f spin-cw/spin-ccw transitions across 38f beats blur 31 of 38 frames (~82%); reducing spin durationFrames to 8-10f and alternating spins with 8f whip/zoom cuts preserves 20-28 unblurred upright frames per 38f shot while keeping BeatCameraRig's 1.44x spin overscan guard.",
+                "source": "src/engine/BeatCameraRig.tsx#L168-L251; edits/bocchi-studio-amv/beats.json#L1617-L1694",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "ref3 contact sheets show ref3 achieves pop-bounce energy via directional lateral/zoom whip-snaps and slight tilt bounces rather than 172-deg rotations, while beats.json has lower kick strengths (0.255-0.318) across f352-f383 inside the f344-f420 groove reset before f421 (0.533) and f496 (0.759).",
+                "source": "out/ref-analysis/ref3/frames_0000_0059.png; out/ref-analysis/ref3/frames_0240_0299.png; edits/bocchi-studio-amv/beats.json#L1593-L1622",
+                "source_type": "music_or_ref_data"
+              },
+              {
+                "fact": "clip_022 (4.12s-6.25s) places all 4 members inside x ~ 0.36..0.62 (fitting 9:16 at scale 1.18 = 26.8% visible width), while clip_025 and clip_026 (5.79s+) use explicit panX sweeps at scale 1.20.",
+                "source": "out/catalog/bocchi-11slots-precise.png; out/catalog/bocchi-strips-page2.png; src/engine/FocalCrop.tsx#L71-L99",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "TikTok safeArea restricts text to left >= 0.06, right <= 0.85, top >= 0.10, bottom <= 0.78 with zero hard strokes; AnimeCCFilter clamps shadowCrush <= 0.75.",
+                "source": "src/engine/safeArea.ts#L10-L15; .agents/skills/anime-qa-and-house-rules/SKILL.md#L42-L44; src/engine/fx/AnimeCCFilter.tsx#L53",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "Alternating 10f spin-cw/spin-ccw pivots with 8f whip/zoom cuts on 38f climax beats may preserve ref3-level kinetic hook energy without the dizzying 82% motion-blur washout of chained 16f spins; requires spot-render comparison.",
+                "source": "hypothesis:alternating-10f-spin-plus-8f-whip-climax",
+                "source_type": "unverified_hypothesis"
+              }
+            ],
+            "id": "rotational-pop-kessoku",
+            "key_moments": [
+              "f0-f51: Unbroken 52f wide overhead gym shot of all 4 members (clip_022 4.12s, scale 1.18, cinestill-800t grade)",
+              "f52-f78: Dark footstep silhouette trough hold (clip_023 9.43s, desat-pulse cool silver, zero rotation)",
+              "f79: 10f spin-cw eruption + safe-zone pop-beat JP accent (\"結束\") into clip_011 guitar sweep",
+              "f117-f343: 4-member ensemble match-action relay (Kita hair-whip -> 10f spin-ccw -> Ryo stage -> Nijika drums at focalX 0.72 -> 10f spin-cw -> Kita wink -> Kita warm gaze)",
+              "f344-f420: Mid-song lateral-pan groove reset across clip_025 (panX [-68, 68]) without spins during the f352-f383 kick pocket",
+              "f421-f610: Alternating 10f spin-cw/ccw + 8f whip/zoom climax with lens-flare sweep and minimal safe-zone \"LIVE\" accent at f496",
+              "f611-f733: Zoom-out onto clip_026 (5.79s panX [-55, 55]) starry stage backshot -> clip_029 (7.69s) calm Bocchi portrait across f686/f724"
+            ],
+            "pacing_and_rest": "Pop-bounce rhythmic cadence featuring two deliberate breathers: a 27f dark silhouette footstep pause at f52-f78 (zero spin, desat-pulse chill) before the f79 drop, and a 77f mid-song lateral-pan groove reset at f344-f420 (spins paused during the f352-f383 lower-kick pocket) so the alternating spin-and-whip climax (f421-f610) lands with fresh kinetic snap and >= 20 upright frames per beat.",
+            "premise": "A kinetic 4-member ensemble AMV fusing pop-spin-bounce energy with clean 9:16 pan choreography, pairing alternating 10f BeatCameraRig spins and 8f directional whips with all-band match-action continuity and two restrained safe-zone title accents.",
+            "primary_visual_motif": "Alternating 10f bidirectional spin-cw/spin-ccw pivots and [-4.2, 4.2] Dutch tilt bounces paired with ensemble panX sweeps, pop-clarity CC (saturation 1.22, pop 0.45), and 2 safe-zone typographic hits.",
+            "technical_footprint": "Style base: pop-spin-bounce + ae-flow-overdrive at 60fps (9:16 1080x1920). Retime: constant 1.0x across action shots (0.85x minterpolate optionally only on low-motion clip_026 5.79s motionScore 0.0507 outro). Camera: BeatCameraRig spin-cw/spin-ccw (8-10f @ 60fps, never chained consecutively without an 8f whip/zoom/hard-cut spacer), zoom-in/out (8f), whip-left/right (8f), punchOnStart 0.08, rotateDeg [-4.2, 4.2] ([-2.0, 2.0] on clip_022 wide), shake intensity 10-12 (decay 12f), motionBlurAmount 0.65, overscan scale 1.18 (clip_022 wide, no spin overhead) and 1.20-1.24 (all spin/pan shots). FX: desat-pulse at f52-f78, flash at f79 and f496 (<= 2 flashes/sec), lens-flare sweep at f496-f534. CC: sharpen 0.54, pop 0.45, saturation 1.22, shadowCrush 0.62, blackCrushOffset 0.06, deep2 glow 0.35 (threshold 0.75). Text: 2 short safe-zone items (\"結束\" f79-f112, \"LIVE\" f496-f530, x: 0.14..0.78, y: 0.16..0.72) with pop-beat entrance and zero stroke.",
+            "title": "Spotlight Kaleidoscope (Alternating Spin-Whip Ensemble)",
+            "trade_offs": "Gains full-band emotional warmth, readable upright poses between shorter 10f spins, and unmistakable hook accents. Sacrifices pure-visual minimalism (uses 2 short text beats) and reduces raw spin density compared to chaining 16f spins on every climax beat."
+          },
+          {
+            "amv_story_and_footage_arc": "Accepted all 3 Challenger Fatal Flaws and misplaced-breather critique structurally while keeping Concept 3's psychological duality, B&W flashpoint, and crossfade warmth. Act 1 Unbroken Tatami Isolation (f0-f78, 0.00-1.30s): Opens on a single unbroken 52f establishing shot of clip_029 (3.62s-4.50s, lonely tatami room, wide, focalX 0.36 / focalY 0.66, slow zoom [1.0, 1.08], bleach-bypass grade) -> cuts at f52-f78 to clip_023 (9.43s dark silhouette footstep, detail, 0.75x minterpolate safe at motionScore 0.0525, zero shake) for the pre-drop trough. Act 2 High-Contrast Stage Clash (f79-f495, 1.32-8.25s): Hard-cut + split-curtain impact slam at f79 into clip_011 (1.50s-3.50s, bright sky guitar solo, focalX 0.45 / panX [12, -14]) -> dark contrast clip_023 (12.34s cool blue backlit corridor, wide, focalX 0.50) -> clip_024 (2.70s-4.50s, black Les Paul detail) -> clip_025 (2.92s-5.20s, band rehearsal WITH panX [-68, 68] sweep at scale 1.20) -> clip_014 (4.80s-6.55s, Kita hair-flip turn replacing removed clip_020 white-out maid gag) -> clip_027 (11.31s, Marshall amp stack, 1.0x crisp zoom-out at f270-f306 without halting energy) -> split-curtain at f307 into clip_026 (1.40s-2.85s, Ryo dark stage light strictly < 2.85s) and clip_027 (24.04s, Kita warm closed-mouth gaze replacing 18.38s lip-flap). Act 3 Monochrome Flashpoint in Real Energy Dip -> Prism Release (f496-f610, 8.27-10.17s): Shifts the psychological pause to beats.json's genuine f494 / f502-f504 trough via a full 28-frame (f496-f523, 0.47s) monochrome B&W shot on clip_003 (10.98s-11.45s at 1.0x, focalX 0.43, grayscale: 1, contrast: 1.85, glow: 0.88 + bloom-swell bell) so Bocchi's eyes complete the full closed-to-open snap right before exploding at f524/f534 into a dual-tone climax (clip_011, clip_014 13.50s wink, clip_029 5.88s shirt hands) where twitch (lightAmount 0.28) and split-curtain alternate across beats rather than stacking over sakuga poses. Act 4 Crossfade Warm Aftermath (f611-f733, 10.18-12.22s): Uses explicit 14f transitionIn.type: \"crossfade\" (true dissolve in AnimeEdit.tsx) into clip_028 (2.28s twilight sky/powerlines wide, f611-f668, interpolation: \"none\") -> clip_029 (7.69s-8.65s Bocchi calm direct look, f669-f733, focalX 0.50 / focalY 0.38, interpolation: \"none\", kodak-2383 warmth). Framing mix: ~25% wide (clip_029 room, clip_023 corridor, clip_025 panX, clip_028 sky), ~54% medium (clip_011, clip_014, clip_026, clip_027 Kita, clip_029 direct gaze), ~21% tight CU/detail (clip_023 footstep, clip_024 guitar, clip_027 amp, clip_003 B&W eye-open, clip_029 shirt hands).",
+            "evidence": [
+              {
+                "fact": "beats.json shows a 52f unbroken intro groove (f0-f51) before the f52-f78 trough, and a secondary energy dip at f494 (0.1314) and f502-f504 (0.1179-0.1481) right before f524 (0.3814) / f534 (0.6845), whereas f270-f306 remains high-energy.",
+                "source": "edits/bocchi-studio-amv/beats.json#L3-L79; edits/bocchi-studio-amv/beats.json#L494-L525; edits/bocchi-studio-amv/beats.json#L1641-L1664",
+                "source_type": "music_or_ref_data"
+              },
+              {
+                "fact": "clip_020 (11.30s-12.15s) turns into an overexposed maid white-out leading into a 3D polygon gag, and clip_027 (18.38s) has Bocchi/Kita separated by 47% width with open-mouth lip-flap; both are replaced by clip_014 (4.80s-6.55s) and clip_027 (24.04s).",
+                "source": "out/catalog/bocchi-solo-candidates.png; out/catalog/bocchi-11slots-precise.png; out/catalog/bocchi-strips-page2.png",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "clip_003 (10.98s-11.45s) eye-open spans ~0.47s (~28f at 60fps 1.0x), and AnimeEdit.tsx overlaps prevShot only when transitionIn.type === \"crossfade\" (whereas focus-rack in BeatCameraRig.tsx is an opaque blur snap).",
+                "source": "out/catalog/bocchi-solo-candidates.png; src/compositions/AnimeEdit.tsx#L97-L103; src/engine/BeatCameraRig.tsx#L182-L189",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "Restricting minterpolate to low-motion static/detail holds (clip_023 9.43s motionScore 0.0525) while keeping interpolation: \"none\" on clip_021/clip_028/clip_029 avoids optical-flow lineart smearing on 23.976fps anime.",
+                "source": "edits/bocchi-studio-amv/clips.catalog.json#L374-L520; https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHYtC3kJSoxdfhjYCa5hB57zn86BFTJsr2nsP-y3tnoGV0CTLtazMjSZ3-cL0rNudQRFNB6YRXQ3lG2u25OmX9tl5mtqY1Jqc10cIvKZfsjHC8UjSPj1JE-UUe6n6x-ICeyMubG20c5QVxztp_atQ==",
+                "source_type": "web_search"
+              },
+              {
+                "fact": "AnimeCCFilter.tsx clamps shadowCrush at 0.75 and lint-edit.mjs exempts twitch from strobe rate when lightAmount < 0.5.",
+                "source": "src/engine/fx/AnimeCCFilter.tsx#L53; scripts/lint-edit.mjs#L259-L268",
+                "source_type": "workspace_file"
+              },
+              {
+                "fact": "Placing a 28f monochrome grayscale: 1 eye-open shot (f496-f523) directly across the f502-f504 acoustic dip before alternating twitch and split-curtain at f524-f610 may maximize cathartic contrast without obscuring sakuga; requires spot-render inspection.",
+                "source": "hypothesis:28f-monochrome-flashpoint-across-f502-dip",
+                "source_type": "unverified_hypothesis"
+              }
+            ],
+            "id": "shutter-prism-duality",
+            "key_moments": [
+              "f0-f51: Unbroken 52f lonely tatami room (clip_029 3.62s, focalX 0.36 / focalY 0.66, zoom [1.0, 1.08], bleach-bypass grade)",
+              "f52-f78: Dark footstep trough hold (clip_023 9.43s, 0.75x minterpolate at motionScore 0.0525, desat-pulse silver chill, zero shake)",
+              "f79: Hard-cut + split-curtain detonation from dark footstep into clip_011 sky guitar solo (bright-vs-dark clash begins)",
+              "f270-f306: Crisp 1.0x Marshall amp zoom-out (clip_027 11.31s) bridging into f307 split-curtain Ryo stage reveal (clip_026 1.40s)",
+              "f496-f523: Full 28f monochrome B&W flashpoint across clip_003 complete eye-open (10.98s-11.45s @ 1.0x, grayscale: 1, contrast: 1.85, glow: 0.88 + bloom-swell) synced to the f494/f502-f504 dip",
+              "f524-f610: Dual-tone prism release alternating twitch (lightAmount 0.28) and split-curtain on separate beats + deep2 halation 0.42",
+              "f611-f733: True 14f crossfade dissolve into clip_028 (2.28s) twilight sky -> clip_029 (7.69s) calm direct gaze under kodak-2383 warmth"
+            ],
+            "pacing_and_rest": "Stepped-contrast psychological pacing locked directly to beats.json's real troughs: unbroken 52f tatami isolation (f0-f51) -> 27f dark footstep breather (f52-f78) -> high-contrast drop & stage clash (f79-f495, keeping 1.0x/1.45x energy through f270-f306) -> 28f B&W eye-open suspension across the real f502-f504 energy dip (f496-f523) -> alternating twitch/curtain climax (f524-f610) -> 14f crossfade dusk & direct-gaze aftermath (f611-f733).",
+            "premise": "A pure-visual psychological duality AMV contrasting Bocchi's bleach-bypass tatami isolation against electric stage warmth, culminating in a complete 28-frame monochrome eye-open flashpoint inside the f502-f504 energy dip and a true crossfade analog aftermath.",
+            "primary_visual_motif": "Cold-vs-warm optical polarity (bleach-bypass / cool corridor vs. deep2 halation) bridged by split-curtain reveals, a 28f monochrome grayscale eye-open flashpoint, and true crossfade release.",
+            "technical_footprint": "Style base: ae-flow-overdrive + hard-beat-impact hybrid at 60fps (9:16 1080x1920). Retime: 0.75x minterpolate strictly on low-motion detail hold (f52-f78 clip_023 9.43s motionScore 0.0525), constant 1.0x on f0-f51, f270-f306, f496-f523 (exact 28f eye-open), and f611-f733 (clip_028/clip_029), plus 1.45x->0.8x velocity (interpolation: \"none\") on drop/climax bursts. Camera: BeatCameraRig hard-cut + zoom-in/out (8-10f @ 60fps), whip-left/up on climax, true 14f crossfade into f611 aftermath, punchOnStart 0.08, shake intensity 11-14 (decay 14f), rotateDeg [-2.8, 2.8], overscan scale 1.18 (clip_029 room, clip_028 sky) and 1.20-1.24 (action/pan shots). FX: desat-pulse (f52-f78), split-curtain (f79, f307, and alternating beats in f534-f610), 28f grayscale: 1 + bloom-swell (f496-f523), twitch with lightAmount 0.28 (non-strobe, alternating with split-curtain), max 2 flashes/sec. CC: sharpen 0.56, shadowCrush 0.74, blackCrushOffset 0.11, deep2 glow 0.38 (threshold 0.74), halation 0.42 in climax, kodak-2383 outro. Text: empty textTrack.",
+            "title": "Stage Fright vs. Spotlight (Tatami Shadow to Monochrome Flashpoint)",
+            "trade_offs": "Gains the sharpest psychological narrative contrast, zero optical-flow smearing on medium/action clips, and an un-truncated 28f eye-open B&W peak aligned to beats.json's f502-f504 dip. Sacrifices continuous 360-spin/whip momentum across every cut and removes Concept 1's velocity speed-ramp flight."
+          }
+        ],
+        "memory_applied": [
+          "[rule/amv-composition-movement] Preserved high-energy full-frame BeatCameraRig movement across all 3 revised concepts (whip-left/right/up, alternating 10f spin-cw/ccw, zoom-in/out punches, rotateDeg Dutch swings, beat-synced shake, dynamic focalX + horizontal panX choreography across 9:16 crops, and overscan scale >= 1.18-1.26 passing computeMinSafeScale) while enforcing 25% wide / 55% medium / 20% tight CU framing and zero black borders."
+        ],
+        "song_read": "12.224s (733 frames @ 60fps, ~163.6 BPM) anime rock cut from prepared/bocchi-studio-amv.mp3. Opens with an unbroken 52f mid-groove (f0-f51, snare f3, kick f13), drops into a genuine 0.45s acoustic trough (f52-f78, energy 0.057-0.1168), and detonates on the strength-1.0 drop slam at f79 (1.32s, energy peaking 1.0 at f90). Sustained kicks drive every ~37-38f (f117, f193, f231, f269, f307, f344, f421, f458) with a lighter kick pocket across f352-f383 (0.255-0.318) before a secondary dip at f494 (0.1314) and f502-f504 (0.1179-0.1481) framing the climax micro-kick sequence (f496 strength 0.759, f503, f524, f534 strength 0.6845, f541, f553, f572, f610) and resolving across f611-f733 (kicks at f686 and f724)."
+      },
+      "critique": {
+        "concept_reviews": [
+          {
+            "concept_id": "kessoku-ignition-overdrive",
+            "fatal_flaws": [
+              {
+                "claim": "Act 3 micro-kick shots of 7f (f496-f502, f534-f540) and 10f (f524-f533) collide with 8-10f BeatCameraRig whip/zoom transitions and pre-cut expoIn tails, leaving 100% of frames inside overlapping directional blur and displacement with zero readable key poses.",
+                "evidence": {
+                  "fact": "In BeatCameraRig.tsx, incoming whip/zoom runs across localFrame < inDur (8-10f) with blurX up to 46px / translateX up to 254px, while contiguous nextTransition fires pre-cut expoIn acceleration across the final Math.max(2, Math.floor(durationFrames * 0.42)) frames (overlapping incoming whipSnap on 7f and 10f shots).",
+                  "source": "src/engine/BeatCameraRig.tsx#L123-L261; edits/bocchi-studio-amv/beats.json#L1641-L1694",
+                  "source_type": "workspace_file"
+                },
+                "fix": "Keep camera cuts at >= 18-24f (or drop transitionIn.durationFrames to 0-4f hard-cut/punch on 7-12f micro-hits) and drive the 7f sub-beats (f503, f541) via non-blurring time-slice phase toggles or 1-frame optical FX accents instead of 8-10f BeatCameraRig whips."
+              },
+              {
+                "claim": "Splitting clip_003 across f52-f78 (10.98s-11.42s, 26.4f at 1.0x) into f79-f116 (11.43s-12.05s) with an incoming 8-10f zoom-in at f79 fails prep:clips/lint:edit CLIP_TOO_SHORT (requires 35-37f including outgoingOverlapFrames) or leaks open-eye frames into f71-f78 before resetting at f79.",
+                "evidence": {
+                  "fact": "prep-clips.mjs adds nextShot.transitionIn.durationFrames (8-10f for zoom-in at f79) to shotFrames (27f), requiring 35-37 baked frames (>= 0.58s at 1.0x), whereas [10.98s, 11.42s] yields only 26 frames and fails actualFrames < requiredFrames unless holdLastFrame: true or outSec >= 11.58s (which exposes 11.43s open eyes before the f79 cut).",
+                  "source": "scripts/prep-clips.mjs#L137-L151; scripts/prep-clips.mjs#L204-L244; scripts/lint-edit.mjs#L121-L166",
+                  "source_type": "workspace_file"
+                },
+                "fix": "Change f79 transitionIn.type to \"hard-cut\" (durationFrames: 0, outgoingOverlapFrames = 0) while firing punchOnStart: 0.08 + shake + 1f impact-frame + 1f flash directly on f79, OR enable holdLastFrame: true on f52-f78 after clamping outSec at 11.42s."
+              }
+            ],
+            "feasibility_verdict": "needs_changes",
+            "hidden_assumptions": [
+              "Assumes clip_025 panX [-68, 68] at focalX 0.50 / scale 1.20 sweeps all 4 band members, whereas FocalCrop.tsx yields 26.37% visible width at scale 1.20 so [-68, 68] translates -734px..+734px (right-to-left across x ~ 0.19..0.81), clipping Bocchi's left side (x ~ 0.05..0.19) and Nijika's right side (x ~ 0.81..0.98) in bocchi-strips-page2.png.",
+              "Assumes f52 is a valid lint-clean cut point; beats.json has zero beats between f13 and f79, so cutting at f52 triggers an OFF_BEAT_CUT warning (27f from f79 vs 4f tolerance at 60fps in lint-edit.mjs and ae-flow-overdrive.ts).",
+              "Assumes panX [-68, 68] is automatically clamped by FocalCrop.tsx, whereas basePanX is added outside clamp(desiredShiftX, -maxShiftX, maxShiftX) in FocalCrop.tsx#L98, requiring manual overscan margin checking against whip and shake."
+            ],
+            "minor_weaknesses": [
+              "clip_014 window starting at 4.80s catches partial edge-cut and hand-over-face frames before Kita's clean hair-flip begins around 5.25s in out/catalog/bocchi-11slots-precise.png.",
+              "Stacking time-warp-rgb (3 OffthreadVideo passes) + time-slice (2 displaced bands = 9 total OffthreadVideo renders per frame in AnimeEdit.tsx#L327-L492) + deep2 SVG Gaussian blurs creates heavy Chromium screenshot overhead during f496-f610 (verified via Remotion performance docs: https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGyjSaGC2BCJWQRXcN6VafbvZfs9u3LwRpICDVfnEZoz6PgiRwOC3s7yjbsyfrTJOl8f5otAyuqrWDNiuY57Mkl5i2gXSuQ9HDwkQSqQH3WuHqXI9Z46KLVowGc9UOoSYT57_bX5zmcPcJQJZ1rtkS_sfwAHz4UtFgX)."
+            ]
+          },
+          {
+            "concept_id": "rotational-pop-kessoku",
+            "fatal_flaws": [
+              {
+                "claim": "Act 4's clip_026 (5.79s-12.30s) starry stage shot with panX [-55, 55] at scale 1.20 slices both Nijika and Ryo in half at opposite edges while panning mostly across empty sky.",
+                "evidence": {
+                  "fact": "In FocalCrop.tsx at scale 1.20 (scaledW = 3.7926, visible width = 26.37%), panX [-55, 55] around focalX 0.50 shifts the viewport center only across x = [0.355, 0.645], covering total source X [0.223, 0.777]. In out/catalog/bocchi-strips-page2.png (clip_026 5.79s..12.30s), Nijika occupies x ~ 0.05..0.32, Ryo occupies x ~ 0.74..0.95, and Bocchi sits near the bottom y ~ 0.80..1.00.",
+                  "source": "src/engine/FocalCrop.tsx#L71-L99; out/catalog/bocchi-strips-page2.png",
+                  "source_type": "workspace_file"
+                },
+                "fix": "Either widen the lateral sweep to panX [-105, 105] with focalY 0.62 (staying within the 139.6% non-black horizontal margin when no whip/spin runs on the outro shot) so visible X reaches [0.091, 0.909], or replace clip_026 5.79s with clip_028 (6.07s-8.50s) where all 4 members walk inside x ~ 0.12..0.88."
+              }
+            ],
+            "feasibility_verdict": "needs_changes",
+            "hidden_assumptions": [
+              "Assumes ref3 uses rotational pop-bounces matching 10f 86-deg spin-cw/ccw transitions, whereas out/ref-analysis/ref3/frames_0000_0059.png and frames_0240_0299.png show ref3 is an MS Paint / comic cutout edit driven by 2-3f zoom/lateral snaps and slight tilts with zero 86-deg rotations.",
+              "Assumes clip_025 (7.77s-10.50s) panX [-68, 68] at scale 1.20 captures all 4 band members, whereas it spans only x ~ 0.19..0.81 and moves right-to-left, clipping Bocchi (far left) and Nijika (far right).",
+              "Assumes clip_024 (8.11s Nijika drums) remains clean without specifying an explicit outSec clamp; out/catalog/bocchi-strips-page2.png shows clip_024 transitions into a blue/yellow coin-eyes comedy gag by 13.18s.",
+              "Assumes f52 is a beat-aligned cut, whereas beats.json has no beat between f13 and f79, generating an OFF_BEAT_CUT warning in lint-edit.mjs."
+            ],
+            "minor_weaknesses": [
+              "Specifying text placement as a broad range (x: 0.14..0.78, y: 0.16..0.72) risks \"結束\" or \"LIVE\" overlapping Bocchi's guitar/eyes during f79-f112 or f496-f530 unless pinned to upper sky negative space (y: 0.14..0.22).",
+              "Using 0.85x minterpolate (mc_mode=aobmc in scripts/lib/retime/ffmpeg-minterpolate.mjs#L26) on clip_026 5.79s (whose 0.0507 motionScore is a whole-clip average) risks warping crisp anime stars and hair outlines (verified via FFmpeg minterpolate docs: https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHf_XYKmFp0zZ7LkI7z3NqDeyfNus6YlNjwmE6XpX2hNenmxsYZHWTkF2EqFw4WpCs2hW1YgAXTiOllYOtzoib6Yl4z8u9aCBdNfcP9PUN5s7XshnL6d__P1PK3tzBWDFxmM0FjBivgeZOcrc9k60U6NmKq00x82Q==)."
+            ]
+          },
+          {
+            "concept_id": "shutter-prism-duality",
+            "fatal_flaws": [
+              {
+                "claim": "Act 3 places a 28f monochrome stillness hold (f496-f523, clip_003 at 1.0x) directly on the strongest Act 3 climax kick (f496, strength 0.759) and across the 0.8154 energy surge at f505-f509, misreading a normal 3-frame inter-beat decay (f502-f504) as an acoustic trough.",
+                "evidence": {
+                  "fact": "In beats.json, f496 is the strongest Act 3 kick (strength 0.759, energy 0.4518), f502-f504 (energy 0.1179-0.1481) is only a 3-frame (50ms) pre-hit valley identical to every beat cycle (compare f152-153, f190-191, f303-305, f455-456), and energy immediately surges to 0.7122-0.8154 across f505-f509 right inside the proposed static B&W hold.",
+                  "source": "edits/bocchi-studio-amv/beats.json#L494-L512; edits/bocchi-studio-amv/beats.json#L1641-L1664",
+                  "source_type": "music_or_ref_data"
+                },
+                "fix": "Move the 28f monochrome clip_003 eye-open suspension either into the true 27f acoustic trough (f52-f78, energy 0.057-0.1168) before the f79 drop, or run it across f468-f495 (ending at f495) so the eye-open snap detonates into full color right ON the f496 (strength 0.759) climax kick."
+              },
+              {
+                "claim": "Act 4's clip_029 (7.69s-8.65s at 1.0x) across f669-f733 (64 frames = 1.07s) supplies only 57-58 source frames (0.96s), failing prep:clips and lint:edit CLIP_TOO_SHORT without extending outSec or enabling holdLastFrame.",
+                "evidence": {
+                  "fact": "clips.catalog.json confirms clip_029 runs to 9.0507s, while 7.69s-8.65s is only 0.96s (~57.6 frames at 60fps 1.0x), fewer than the 64 frames required for f669-f733 in prep-clips.mjs#L240-L244 and lint-edit.mjs#L157-L166. Additionally, cutting at f669 misses beats.json's outro kick at f686 by 17 frames.",
+                  "source": "edits/bocchi-studio-amv/clips.catalog.json#L510-L514; scripts/prep-clips.mjs#L240-L244; scripts/lint-edit.mjs#L157-L166; edits/bocchi-studio-amv/beats.json#L1696-L1705",
+                  "source_type": "workspace_file"
+                },
+                "fix": "Snap the crossfade cut from f669 to the real outro kick at f686 (yielding 47f for f686-f733, well inside 7.69s-8.85s) and extend clip_029 outSec to >= 8.85s (within its 9.05s duration), while verifying clip_028 (2.28s) stays in the sky scene across 75f + 14f overlap (1.48s = 2.28s-3.76s)."
+              }
+            ],
+            "feasibility_verdict": "needs_changes",
+            "hidden_assumptions": [
+              "Assumes focalY 0.66 on clip_029 (3.62s tatami wide at scale 1.18) shifts the vertical crop to 0.66, whereas FocalCrop.tsx clamps vertical translation to maxShiftY = (1.18 - 1.14) * 0.5 = 2% (effective focalY ~ 0.517) to preserve vertical overscan.",
+              "Assumes clip_023's catalog motionScore (0.0525) guarantees low local motion at 9.43s for 0.75x minterpolate, whereas motionScore is averaged across the full 14.51s clip (mostly static dialogue and hallway).",
+              "Assumes clip_025 (2.92s-5.20s) panX [-68, 68] captures all 4 members cleanly without clipping the outer left/right edges at scale 1.20."
+            ],
+            "minor_weaknesses": [
+              "Stacking shadowCrush 0.74 (gamma exponent 1.577 in AnimeCCFilter.tsx#L64) + contrast 1.85 in ColorGradeLayer.tsx#L22 + glow 0.88 + bloom-swell (screen opacity 0.65 + brightness 1.45 in BloomSwellFX.tsx#L68-L77) during f496-f523 will crush midtones to harsh 1-bit black/white rather than preserving anime lineart gradients (MagicBulletConfig.ts noir-silver uses contrastMul 1.32).",
+              "Applying 0.75x minterpolate (mc_mode=aobmc) to clip_023 9.43s footstep risks warping crisp shoe/shadow lineart compared to clean 1.0x frame stepping (https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHf_XYKmFp0zZ7LkI7z3NqDeyfNus6YlNjwmE6XpX2hNenmxsYZHWTkF2EqFw4WpCs2hW1YgAXTiOllYOtzoib6Yl4z8u9aCBdNfcP9PUN5s7XshnL6d__P1PK3tzBWDFxmM0FjBivgeZOcrc9k60U6NmKq00x82Q==)."
+            ]
+          }
+        ],
+        "confidence": "high",
+        "counter_direction": {
+          "core_pitch": "Cut Act 1 strictly on beats.json's real f13 kick (strength 0.3907) instead of an off-beat f52 cut: open f0-f12 on clip_029 (3.62s tatami wide) -> snap on f13 into clip_003 (10.45s-11.42s, 66f hold at ~0.88x interpolation: \"none\" with holdLastFrame: true, eyes closed) so the shot physically settles and drains color via desat-pulse across the genuine f52-f78 energy trough (0.057-0.1168) without cutting off-beat or starving outgoing overlap. At f79 (drop strength 1.0), fire a 0f hard-cut + punchOnStart (0.09) + shake (12, decay 14f) + 1f impact-frame + 1f flash onto clip_003 (11.43s-12.05s) eye snap-open, then drive Act 2 (f117-f495) with directional BeatCameraRig whips across solo/band/instrument shots (widening clip_025 to panX [-96, 96] so all 4 members fit without edge slicing). In Act 3 (f496-f610), lock camera whip-pans (5-6f duration) exclusively to the strong >= 19f beats (f496 0.759, f524 0.381, f553, f572 0.524, f610 0.426) while hitting the tight 7f sub-kicks (f503, f534/f541) with non-blurring time-slice phase flips + punchOnStart/twitch (lightAmount 0.25) so every shot retains 14-32 unblurred upright frames. Resolve Act 4 on f610 (clip_028 2.28s sky) -> f686 kick (12f crossfade into clip_029 7.69s-8.85s direct gaze).",
+          "evidence": [
+            {
+              "fact": "beats.json has beats at f3 (0.7463 snare), f13 (0.3907 kick), and f79 (1.0 drop) with zero beats between f13 and f79, and outro kicks at f610 (0.4261) and f686 (0.456); cutting at f13 and f686 eliminates all OFF_BEAT_CUT warnings in lint-edit.mjs#L469-L496.",
+              "source": "edits/bocchi-studio-amv/beats.json#L1479-L1496; edits/bocchi-studio-amv/beats.json#L1690-L1705; scripts/lint-edit.mjs#L469-L496",
+              "source_type": "music_or_ref_data"
+            },
+            {
+              "fact": "Using hard-cut (durationFrames: 0) at f79 avoids outgoingOverlapFrames on f13-f78 and prevents overlapping 8-10f BeatCameraRig whip blur from swallowing 100% of 7-10f micro-kick shots in Act 3.",
+              "source": "src/engine/BeatCameraRig.tsx#L123-L261; scripts/prep-clips.mjs#L137-L151",
+              "source_type": "workspace_file"
+            },
+            {
+              "fact": "In FocalCrop.tsx at scale 1.20 (scaledW = 3.7926, visible width 26.37%), panX [-96, 96] reaches source X [0.115, 0.885] (leaving 43.6% horizontal overscan margin on hard-cut/zoom shots), cleanly covering all 4 band members in clip_025 without slicing outer characters.",
+              "source": "src/engine/FocalCrop.tsx#L71-L99; out/catalog/bocchi-strips-page2.png",
+              "source_type": "workspace_file"
+            },
+            {
+              "fact": "Driving 7f Act 3 sub-kicks with time-slice phase toggles + twitch inside 20-38f camera whip shots instead of cutting every 7f with 8-10f whips may preserve both 16th-note percussion snap and readable anime key poses; requires 3-second spot-render verification.",
+              "source": "hypothesis:hybrid-20f-whip-plus-7f-optical-subkicks",
+              "source_type": "unverified_hypothesis"
+            }
+          ],
+          "feasibility_notes": "100% deterministic Remotion/FFmpeg execution with interpolation: \"none\" (zero minterpolate lineart warping), 0 lint:edit errors (eliminates OFF_BEAT_CUT at f52/f669 and CLIP_TOO_SHORT on clip_003/clip_029), overscan scale >= 1.18-1.26, and <= 2 flashes/sec. Requires verifying clip_028 (2.28s-3.76s) stays inside the twilight sky scene before 6.07s and testing the Act 3 7f optical sub-kick accents via remotion still/spot-render.",
+          "flipped_assumption": "All 3 Creator concepts assume Act 1 must split off-beat at f52 (triggering OFF_BEAT_CUT and starving clip_003 overlap) and assume Act 3 must choose between either cutting every 7f with full camera whips (Concept 1 blur soup) or freezing across the f496 climax kick (Concept 3).",
+          "title": "Beat-Locked Breath + Hybrid Optical Sub-Kick Climax",
+          "why_it_works_musically": "Anchoring the intro cut to f13 (snare/kick groove) lets the viewer settle into Bocchi's closed eyes while the music physically collapses from 0.29 energy (f49) into the 0.057-0.116 trough (f52-f78) before detonating on the f79 drop, and separating macro camera whips (on f496/f524/f553/f572/f610) from optical slice/twitch micro-hits (on f503/f534/f541) matches the drum subdivision without smearing anime poses."
+        },
+        "requires_revision": true,
+        "unresolved_disagreements": [
+          "Pure-visual immersion (Concepts 1 & 3) vs. 2 safe-zone pop-beat text accents (Concept 2): both are technically viable if text is pinned to upper negative space (y: 0.14..0.22), so this remains a creative taste choice for the Director/user rather than a technical flaw.",
+          "Constant 1.0x vs. piecewise velocity speed-ramps with interpolation: \"none\" and motionBlurAmount 0.75 on 23.976fps anime: depends on whether 0.55x slow plateaus read smoothly under RSMB camera blur in a spot-render A/B check."
+        ]
+      },
+      "contrarian": null
+    }
+  ],
+  "synthesis": {
+    "dismissed_ungrounded_claims": [],
+    "questions_for_user": [
+      "Do you prefer pure-visual anime immersion (zero textTrack, recommended) or 2 restrained safe-zone title accents (\"結束\" at f79 and \"LIVE\" at f496 pinned to upper negative space y: 0.14..0.22)?",
+      "Should we keep pure directional velocity-whip overdrive (whip-left/right/up + zoom-in/out punches, keeping character faces upright) or include alternating 10f spin-cw/spin-ccw pivots on select drop/climax beats?",
+      "For our first visual spot-check render before the full 12.22s build, would you like to inspect Act 1 + Drop (f0-f150: f13 breath -> f79 eye-snap ignition) or Act 3 Climax (f480-f620: hybrid 5-6f camera whips + 7f optical sub-kicks + 0.55x velocity motion blur)?"
+    ],
+    "recommended_direction": {
+      "pacing_arc": "Act 1 Beat-Locked Tension & Breath (f0-f78, 0.00-1.30s): Establish f0-f12 on clip_029 (5.88s-6.90s shirt hands, zoom [1.0, 1.12], midnight-violet) and cut cleanly on beats.json's real f13 kick (strength 0.3907) into clip_003 (10.45s-11.42s closed eyes, focalX 0.43, holdLastFrame: true, desat-pulse, zero shake) so the shot settles across the genuine f52-f78 acoustic trough (energy 0.057-0.1168) with zero OFF_BEAT_CUT warnings. Act 2 Drop Ignition & Directional Velocity Chain (f79-f495, 1.32-8.25s): Detonate at f79 (strength 1.0) via a 0f hard-cut + punchOnStart (0.09) + shake (intensity 12, decay 14f) + 1f impact-frame + 1f flash onto clip_003 eye snap-open (11.43s-12.05s, focalX 0.43), then drive 18-38f beat-locked directional whips (8f whip-left/right/up, zoom-in/out) across clip_011 (1.50s-4.50s sky Les Paul solo, panX [12, -14]), clip_024 (2.70s-4.50s black Les Paul detail), clip_022 (4.12s-6.00s overhead 4-member gym wide at scale 1.18, focalX 0.49), clip_025 (2.92s-5.20s band rehearsal with widened panX [-96, 96] at scale 1.20 under zoom-in/hard-cut so all 4 members fit without edge slicing), clip_014 (5.25s-6.55s Kita hair-flip), clip_027 (24.04s Kita warm closed-mouth gaze), and clip_026 (1.40s-2.85s Ryo upward gaze strictly < 2.85s). Act 3 Hybrid Optical-Subkick Climax (f496-f610, 8.27-10.17s): Lock 5-6f directional BeatCameraRig whips and zoom punches to the >= 19f major beats (f496 0.759, f524 0.3814, f553, f572 0.5238, f610 0.4261) while hitting the tight 7f sub-kicks (f503, f534/f541) with non-blurring time-slice phase flips + twitch (lightAmount 0.25) + punchOnStart, preserving 14-32 unblurred upright anime frames per shot and avoiding 9-pass render stacking (reserve time-warp-rgb only for peak accent f572 if needed). Act 4 Twilight Exhale (f611-f733, 10.18-12.22s): Cut at f610 into clip_028 (2.28s-3.76s twilight sky wide, verified clean sky framing) -> 12f true crossfade at beats.json's real f686 kick (strength 0.456) into clip_029 (7.69s-8.85s calm direct gaze, 1.0x interpolation: \"none\", warm-anime-gold/kodak-2383 bookend). Framing mix: ~25% wide (clip_022, clip_025 panX, clip_028 sky), ~55% medium (clip_011, clip_014, clip_026, clip_027 Kita, clip_029 outro), ~20% tight CU/detail (clip_029 hands, clip_003 eyes, clip_024 guitar, clip_027 amp).",
+      "primary_actions_plan": [
+        "Verify clip_028 (2.28s-3.76s) and clip_014 (5.25s-6.55s) exact cut windows against contact sheets before authoring edits/bocchi-studio-amv/edit.json so zero gag/caption/transition frames leak in.",
+        "Build edits/bocchi-studio-amv/edit.json with pure beat-locked cut points (f13, f79, f117, f193, f269, f307, f344, f421, f458, f496, f524, f553, f572, f610, f686), interpolation: \"none\" (zero minterpolate lineart warping), shadowCrush 0.72 + blackCrushOffset 0.10, overscan scale >= 1.18 (wide) / 1.20-1.26 (whips/pans), and <= 2 flashes/sec.",
+        "Run pnpm run prep:clips and pnpm run lint:edit verifying 0 errors and 0 OFF_BEAT_CUT / CLIP_TOO_SHORT issues.",
+        "Render targeted prototype spot-checks (Act 1+Drop f0-f150 and Act 3 Climax f480-f620) to validate the three unverified hypotheses visually before rendering the full 12.22s master and running edit-evaluator QA."
+      ],
+      "rest_and_holds": "Genuine pre-drop suspension across f13-f78 anchored on clip_003 closed eyes (holdLastFrame: true, desat-pulse, zero shake) collapsing into the f52-f78 acoustic trough (energy 0.057-0.1168), plus a 123f twilight exhale across f610-f733 (clip_028 sky -> f686 12f crossfade -> clip_029 calm direct gaze). No artificial mid-drop pauses interrupt the Act 2-to-Act 3 momentum build.",
+      "risk_mitigations": [
+        "Eliminates CLIP_TOO_SHORT at f78->f79 and f669->f686 by using 0f hard-cut at f79 (zero outgoingOverlapFrames on clip_003 closed-eye shot + holdLastFrame: true) and snapping the Act 4 crossfade to f686 (47f outro within clip_029 7.69s-8.85s).",
+        "Eliminates OFF_BEAT_CUT warnings by moving off-beat f52 and f669 cuts onto verified beats.json kicks at f13 and f686.",
+        "Eliminates Act 3 100%-blur soup by separating macro 5-6f BeatCameraRig whips (>= 19f intervals) from non-blurring 7f time-slice/twitch optical sub-kicks, and avoids Chromium render stalls by not stacking time-warp-rgb + time-slice simultaneously across all of Act 3.",
+        "Protects 9:16 horizontal framing on ensemble shots by pairing scale 1.18 focalX 0.49 on clip_022 with widened panX [-96, 96] on clip_025 under zoom-in/hard-cut (leaving overscan margin >= 1.20), and clamps clip_026 strictly < 2.85s and clip_024 < 13.18s.",
+        "Avoids AnimeCCFilter shadowCrush 0.75 clamping and minterpolate lineart warping by capping shadowCrush at 0.72 and using interpolation: \"none\" globally."
+      ],
+      "source_elements": [
+        "Concept 1 (kessoku-ignition-overdrive): Pure-visual narrative velocity-whip guitar ignition arc (clip_029 hands -> clip_003 eye-open -> clip_011 guitar -> clip_024/022/025/014/027/026 -> Act 3 climax -> clip_028/029 exhale), piecewise velocity (1.55 -> 0.55 -> 1.65) with interpolation: \"none\", shadowCrush 0.72 + deep2 glow + halation 0.35.",
+        "Challenger Counter-Direction (Beat-Locked Breath + Hybrid Optical Sub-Kick Climax): f13 beat-locked intro cut with holdLastFrame on clip_003, 0f hard-cut + punchOnStart at f79 drop, widened panX [-96, 96] on clip_025, 5-6f macro whips on >= 19f beats paired with 7f non-blurring time-slice + twitch optical sub-kicks in Act 3, and f686 crossfade outro.",
+        "Concept 2 (rotational-pop-kessoku) & Concept 3 (shutter-prism-duality): Verified clean clip selections (clip_014 5.25s/13.50s, clip_027 24.04s/11.31s, clip_026 < 2.85s, clip_029 7.69s-8.85s) and true AnimeEdit.tsx 12f crossfade dissolve for the twilight aftermath."
+      ],
+      "title": "Backstage Shadow to Beat-Locked Overdrive (Hybrid Velocity-Whip + Optical Sub-Kick AMV)"
+    },
+    "scores": {
+      "coherence": 9,
+      "feasibility": 9,
+      "impact": 9,
+      "novelty": 8,
+      "originality": 8
+    },
+    "strongest_alternative": {
+      "title": "Spotlight Kaleidoscope (Alternating 10f Spin-Whip Ensemble + Safe-Zone Title Accents)",
+      "trade_off_vs_recommended": "Gains distinctive pop-spin-bounce 10f spin-cw/spin-ccw rotational hooks, stronger 4-member ensemble balance (including clip_024 8.11s Nijika drums and clip_028 6.07s / clip_026 5.79s panX [-105, 105] band outro), a mid-song f344-f420 groove reset, and 2 restrained safe-zone title beats (\"結束\", \"LIVE\"). Sacrifices pure-visual anime immersion, loses some upright lineart clarity during 10f 86-deg spin windows and pre-cut acceleration tails, and trades away continuous accelerating overdrive for a mid-edit groove reset.",
+      "why_consider_it": "If the user wants explicit Kessoku Band ensemble energy with rotational pop-bounce flair and subtle anime title typography rather than a solo-anchored, text-free velocity-whip flow, this direction delivers unmistakable TikTok hook personality while remaining 100% lint-clean when paired with Challenger's panX and f13/f686 beat-lock fixes."
+    },
+    "unresolved_disagreements": [
+      "Pure-visual anime immersion (Recommended) vs. 2 safe-zone pop-beat title accents (\"結束\" at f79, \"LIVE\" at f496 in upper negative space y: 0.14..0.22): both are technically compliant with safeArea.ts and house rules, so this is a creative taste choice for the user.",
+      "Act 1 cut placement: beat-locked f13 cut with holdLastFrame on clip_003 (0 OFF_BEAT_CUT warnings, recommended) vs. holding clip_029 unbroken across f0-f51 and cutting off-beat at f52.",
+      "Retime feel on 23.976fps anime: piecewise velocity (1.55 -> 0.55 -> 1.65) with interpolation: \"none\" and motionBlurAmount 0.75 vs. constant 1.0x across all action shots — depends on whether 0.55x slow plateaus read smoothly in spot-render inspection.",
+      "Directional whip + zoom-punch purity (Recommended) vs. alternating 10f spin-cw/spin-ccw rotational pivots on major drop/climax beats."
+    ],
+    "unverified_hypotheses_to_test": [
+      "piecewise-velocity-0.55x-with-rsmb-0.75: Does piecewise velocity (1.55 -> 0.55 -> 1.65) with interpolation: \"none\" and BeatCameraRig motionBlurAmount 0.75 mask 23.976fps cel stepping on slow plateaus without noticeable frame stutter?",
+      "hybrid-climax-whip-plus-7f-optical-subkicks: Does separating 5-6f macro BeatCameraRig whips (f496, f524, f553, f572, f610) from 7f time-slice phase flips + twitch (lightAmount 0.25) on sub-kicks (f503, f534/f541) deliver 16th-note percussion punch while keeping anime key poses sharp?",
+      "clip003-f79-hard-cut-punch-continuity: Does holding clip_003 (10.45s-11.42s, holdLastFrame: true) from f13-f78 and firing a 0f hard-cut + punchOnStart (0.09) + shake + 1f impact-frame + 1f flash onto clip_003 (11.43s-12.05s) at f79 read as a seamless, explosive eye-snap drop ignition?"
+    ]
+  },
+  "qa_history": [
+    {
+      "slug": "bocchi-studio-amv",
+      "workspace_type": "anime-edit",
+      "verdict": "fail",
+      "inspected_artifacts": [
+        "d:/code/anime-edit-skill-maker/out/bocchi-studio-amv.mp4",
+        "d:/code/anime-edit-skill-maker/out/qa/bocchi-studio-amv-overview.png",
+        "d:/code/anime-edit-skill-maker/out/qa/bocchi-studio-amv-transitions.png",
+        "d:/code/anime-edit-skill-maker/edits/bocchi-studio-amv/edit.resolved.json",
+        "d:/code/anime-edit-skill-maker/edits/bocchi-studio-amv/beats.json"
+      ],
+      "fatal_defects": [
+        {
+          "location": "shot_014_act2_kita_wink (f421-f458)",
+          "category": "framing-suffocating-ecu",
+          "description": "Tight 16:9 close-up scaled to 1.16 with zoom [1, 1.08] turns Kita into a single-eye mugshot in 9:16.",
+          "fix": "Replace shot_014 with a wider medium/waist-up performance window so both eyes, hair, and shoulders remain visible."
+        },
+        {
+          "location": "shot_012_act2_bocchi_stage_cu (f360-f383) and shot_019_act3_climax_bocchi_eyes (f572-f610)",
+          "category": "framing-cropped-eye",
+          "description": "focalX: 0.46 with scale: 1.22 shifts 9:16 crop too far left on clip_027, slicing Bocchi's right eye at the right border.",
+          "fix": "Shift focalX rightward (0.53-0.58) so both eyes sit cleanly inside the frame, and swap shot_019 to a fresh climax shot."
+        },
+        {
+          "location": "shot_013_act2_guitar_tilt (f383-f421)",
+          "category": "framing-cropped-head",
+          "description": "focalY: 0.43 with scale: 1.20 on clip_011 crops off Bocchi's hairclip, forehead, and upper half of her eyes at the top border.",
+          "fix": "Adjust focalY lower and/or adjust inSec so full head, hairclip, and eyes clear the top edge cleanly."
+        }
+      ],
+      "minor_defects": [
+        {
+          "location": "shot_007 and shot_011",
+          "category": "framing-edge-crowding",
+          "description": "Kita's cheek/eye press closely against right edge.",
+          "fix": "Center focalX and keep scale around 1.16-1.18."
+        },
+        {
+          "location": "shot_016..shot_019 and shot-size ratio",
+          "category": "pacing-clip-reuse-and-cu-heavy",
+          "description": "Act 3 recycles Act 2 clips and tight CUs hit 43% vs 20% target.",
+          "fix": "Replace Act 3 recycled shots and excess ECUs with fresh medium/wide scenepack shots."
+        },
+        {
+          "location": "bocchi-studio-amv-transitions.png",
+          "category": "qa-artifact-coverage-gap",
+          "description": "85-frame cap omitted Cuts 12-20 and Act 3 time-slice bursts.",
+          "fix": "Output complete transition coverage plus Act 3 burst stills."
+        }
+      ],
+      "scores": {
+        "novelty": 7,
+        "feasibility": 9,
+        "coherence": 6,
+        "impact": 7,
+        "originality": 7
+      },
+      "lessons_learned": [
+        {
+          "category": "framing",
+          "kind": "failure",
+          "summary": "16:9 tight close-ups become suffocating mugshots or slice eyes/heads when scaled >= 1.16 in 9:16 vertical crops.",
+          "actionable_rule": "Never put scale >= 1.20 or inward zoom on an already tight 16:9 anime ECU for 9:16; verify all 4 face boundaries (hairclip/top, chin, and both outer eye corners) on contact sheets before rendering.",
+          "evidence": "out/qa/bocchi-studio-amv-overview.png"
+        },
+        {
+          "category": "audio-qa",
+          "kind": "rule",
+          "summary": "FFmpeg EBU R128 short-term loudness reports -120.7 LUFS at t=1s and t=2s before its 3-second integration window fills, which is not an audio dropout.",
+          "actionable_rule": "Cross-check 1s/2s -120.7 LUFS readings against beats.json frame-level energy[0..120] before flagging an intro audio dropout.",
+          "evidence": "edits/bocchi-studio-amv/beats.json"
+        },
+        {
+          "category": "qa-coverage",
+          "kind": "rule",
+          "summary": "A transition sheet capped below the total cut count leaves Act 3 whip/time-slice corners unverified.",
+          "actionable_rule": "Verify transitions.png covers every shot boundary in edit.resolved.json and render explicit spot-check stills at every short time-slice window.",
+          "evidence": "out/qa/bocchi-studio-amv-transitions.png"
+        }
+      ],
+      "recorded_at": "2026-12-01T07:20:59+00:00"
+    },
+    {
+      "slug": "bocchi-studio-amv",
+      "workspace_type": "anime-edit",
+      "verdict": "pass",
+      "inspected_artifacts": [
+        "d:/code/anime-edit-skill-maker/out/bocchi-studio-amv.mp4",
+        "d:/code/anime-edit-skill-maker/out/qa/bocchi-studio-amv-overview.png",
+        "d:/code/anime-edit-skill-maker/out/qa/bocchi-studio-amv-transitions.png",
+        "d:/code/anime-edit-skill-maker/out/qa/bocchi-studio-amv-transitions-part2.png",
+        "d:/code/anime-edit-skill-maker/out/qa/bocchi-studio-amv-subkicks.png",
+        "d:/code/anime-edit-skill-maker/edits/bocchi-studio-amv/edit.resolved.json",
+        "d:/code/anime-edit-skill-maker/edits/bocchi-studio-amv/beats.json"
+      ],
+      "fatal_defects": [],
+      "minor_defects": [],
+      "scores": {
+        "novelty": 8,
+        "feasibility": 10,
+        "coherence": 9,
+        "impact": 9,
+        "originality": 8
+      },
+      "lessons_learned": [
+        {
+          "category": "framing",
+          "kind": "win",
+          "summary": "Keeping scale at 1.16 with tight zoom (1.0-1.04) and verified focalX/focalY eliminates 9:16 edge eye-slicing while preserving overscan.",
+          "actionable_rule": "Pair scale 1.16 and conservative zoom [1.0, 1.04] with per-shot focalX/focalY tuned on contact sheets for 16:9-to-9:16 anime crops.",
+          "evidence": "out/qa/bocchi-studio-amv-overview.png"
+        },
+        {
+          "category": "qa-coverage",
+          "kind": "win",
+          "summary": "Splitting transition sheets across all 20 cuts plus a dedicated subkick burst sheet verifies every whip and 4-frame time-slice corner.",
+          "actionable_rule": "When a timeline exceeds 11 cuts or uses short 4-frame time-slice/twitch bursts, generate a part-2 transition sheet and targeted burst stills before final QA.",
+          "evidence": "out/qa/bocchi-studio-amv-transitions-part2.png"
+        }
+      ],
+      "recorded_at": "2026-12-01T07:48:59+00:00"
+    }
+  ],
+  "latest_qa": {
+    "slug": "bocchi-studio-amv",
+    "workspace_type": "anime-edit",
+    "verdict": "pass",
+    "inspected_artifacts": [
+      "d:/code/anime-edit-skill-maker/out/bocchi-studio-amv.mp4",
+      "d:/code/anime-edit-skill-maker/out/qa/bocchi-studio-amv-overview.png",
+      "d:/code/anime-edit-skill-maker/out/qa/bocchi-studio-amv-transitions.png",
+      "d:/code/anime-edit-skill-maker/out/qa/bocchi-studio-amv-transitions-part2.png",
+      "d:/code/anime-edit-skill-maker/out/qa/bocchi-studio-amv-subkicks.png",
+      "d:/code/anime-edit-skill-maker/edits/bocchi-studio-amv/edit.resolved.json",
+      "d:/code/anime-edit-skill-maker/edits/bocchi-studio-amv/beats.json"
+    ],
+    "fatal_defects": [],
+    "minor_defects": [],
+    "scores": {
+      "novelty": 8,
+      "feasibility": 10,
+      "coherence": 9,
+      "impact": 9,
+      "originality": 8
+    },
+    "lessons_learned": [
+      {
+        "category": "framing",
+        "kind": "win",
+        "summary": "Keeping scale at 1.16 with tight zoom (1.0-1.04) and verified focalX/focalY eliminates 9:16 edge eye-slicing while preserving overscan.",
+        "actionable_rule": "Pair scale 1.16 and conservative zoom [1.0, 1.04] with per-shot focalX/focalY tuned on contact sheets for 16:9-to-9:16 anime crops.",
+        "evidence": "out/qa/bocchi-studio-amv-overview.png"
+      },
+      {
+        "category": "qa-coverage",
+        "kind": "win",
+        "summary": "Splitting transition sheets across all 20 cuts plus a dedicated subkick burst sheet verifies every whip and 4-frame time-slice corner.",
+        "actionable_rule": "When a timeline exceeds 11 cuts or uses short 4-frame time-slice/twitch bursts, generate a part-2 transition sheet and targeted burst stills before final QA.",
+        "evidence": "out/qa/bocchi-studio-amv-transitions-part2.png"
+      }
+    ],
+    "recorded_at": "2026-12-01T07:48:59+00:00"
+  },
+  "updated_at": "2026-12-01T07:48:59+00:00"
+}

@@ -1,0 +1,808 @@
+{
+  "meta": {
+    "slug": "test-popspin",
+    "title": "BOCCHI",
+    "style": "pop-spin-bounce",
+    "aspect": "4:5",
+    "width": 1080,
+    "height": 1350,
+    "fps": 30,
+    "durationFrames": 225,
+    "seed": 14
+  },
+  "audio": {
+    "src": "prepared/test-popspin.mp3",
+    "volume": 0.92,
+    "fadeInFrames": 0,
+    "fadeOutFrames": 15,
+    "sfx": []
+  },
+  "shots": [
+    {
+      "id": "shot_001",
+      "clipId": "wide_bocchi_room",
+      "startFrame": 0,
+      "endFrame": 29,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
+        "inSec": 2.9652,
+        "outSec": 4.1652
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.38,
+        "focalY": 0.54,
+        "scale": 1.15,
+        "zoom": [
+          1.1,
+          1
+        ],
+        "rotateDeg": [
+          -4.5,
+          4.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08
+      },
+      "transitionIn": {
+        "type": "hard-cut",
+        "durationFrames": 0
+      }
+    },
+    {
+      "id": "shot_002",
+      "clipId": "med_crimson_peace",
+      "startFrame": 29,
+      "endFrame": 43,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (10).mp4",
+        "inSec": 15.3337,
+        "outSec": 16.0004
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.75,
+        "focalY": 0.44,
+        "scale": 1.15,
+        "zoom": [
+          1,
+          1.1
+        ],
+        "rotateDeg": [
+          4.5,
+          -4.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "shake": {
+          "intensity": 8,
+          "decayFrames": 7,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "spin-ccw",
+        "durationFrames": 5
+      }
+    },
+    {
+      "id": "shot_003",
+      "clipId": "cu_eyes_open",
+      "startFrame": 43,
+      "endFrame": 61,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (11).mp4",
+        "inSec": 10.5461,
+        "outSec": 11.3794
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.42,
+        "focalY": 0.48,
+        "scale": 1.15,
+        "zoom": [
+          1.1,
+          1
+        ],
+        "rotateDeg": [
+          -4.5,
+          4.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "shake": {
+          "intensity": 8,
+          "decayFrames": 7,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "flash",
+        "durationFrames": 4
+      }
+    },
+    {
+      "id": "shot_004",
+      "clipId": "med_dark_aura_b",
+      "startFrame": 61,
+      "endFrame": 75,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
+        "inSec": 6.61,
+        "outSec": 7.2767
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.42,
+        "scale": 1.15,
+        "zoom": [
+          1,
+          1.1
+        ],
+        "rotateDeg": [
+          4.5,
+          -4.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "shake": {
+          "intensity": 8,
+          "decayFrames": 7,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-out",
+        "durationFrames": 5
+      }
+    },
+    {
+      "id": "shot_005",
+      "clipId": "det_lespaul_strum",
+      "startFrame": 75,
+      "endFrame": 86,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (30).mp4",
+        "inSec": 5.1117,
+        "outSec": 5.6784
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.48,
+        "scale": 1.15,
+        "zoom": [
+          1.1,
+          1
+        ],
+        "rotateDeg": [
+          -4.5,
+          4.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "shake": {
+          "intensity": 8,
+          "decayFrames": 7,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-out",
+        "durationFrames": 4
+      }
+    },
+    {
+      "id": "shot_006",
+      "clipId": "cu_stage_eyes",
+      "startFrame": 86,
+      "endFrame": 100,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
+        "inSec": 25.0004,
+        "outSec": 25.6671
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.46,
+        "focalY": 0.48,
+        "scale": 1.15,
+        "zoom": [
+          1,
+          1.1
+        ],
+        "rotateDeg": [
+          4.5,
+          -4.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "shake": {
+          "intensity": 8,
+          "decayFrames": 7,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "flash",
+        "durationFrames": 4
+      }
+    },
+    {
+      "id": "shot_007",
+      "clipId": "med_maid_sparkle_b",
+      "startFrame": 100,
+      "endFrame": 119,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (17).mp4",
+        "inSec": 8.9869,
+        "outSec": 9.9202
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.42,
+        "scale": 1.15,
+        "zoom": [
+          1.1,
+          1
+        ],
+        "rotateDeg": [
+          -4.5,
+          4.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "shake": {
+          "intensity": 8,
+          "decayFrames": 7,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "flash",
+        "durationFrames": 4
+      }
+    },
+    {
+      "id": "shot_008",
+      "clipId": "det_heart_hands",
+      "startFrame": 119,
+      "endFrame": 137,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
+        "inSec": 0.3208,
+        "outSec": 1.1541
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.5,
+        "scale": 1.15,
+        "zoom": [
+          1,
+          1.1
+        ],
+        "rotateDeg": [
+          4.5,
+          -4.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "shake": {
+          "intensity": 8,
+          "decayFrames": 7,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "spin-ccw",
+        "durationFrames": 7
+      }
+    },
+    {
+      "id": "shot_009",
+      "clipId": "med_guitar_waist",
+      "startFrame": 137,
+      "endFrame": 156,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
+        "inSec": 4.6978,
+        "outSec": 5.6311
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.54,
+        "focalY": 0.4,
+        "scale": 1.15,
+        "zoom": [
+          1.1,
+          1
+        ],
+        "rotateDeg": [
+          -4.5,
+          4.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "shake": {
+          "intensity": 8,
+          "decayFrames": 7,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-out",
+        "durationFrames": 5
+      }
+    },
+    {
+      "id": "shot_010",
+      "clipId": "wide_marshall_amp",
+      "startFrame": 156,
+      "endFrame": 180,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
+        "inSec": 10.671,
+        "outSec": 11.7043
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.54,
+        "focalY": 0.5,
+        "scale": 1.15,
+        "zoom": [
+          1,
+          1.1
+        ],
+        "rotateDeg": [
+          4.5,
+          -4.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "shake": {
+          "intensity": 8,
+          "decayFrames": 7,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "spin-cw",
+        "durationFrames": 7
+      }
+    },
+    {
+      "id": "shot_011",
+      "clipId": "det_kessoku_tshirt",
+      "startFrame": 180,
+      "endFrame": 194,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
+        "inSec": 4.9949,
+        "outSec": 5.6616
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.5,
+        "scale": 1.15,
+        "zoom": [
+          1.1,
+          1
+        ],
+        "rotateDeg": [
+          -4.5,
+          4.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "shake": {
+          "intensity": 8,
+          "decayFrames": 7,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "spin-ccw",
+        "durationFrames": 5
+      }
+    },
+    {
+      "id": "shot_012",
+      "clipId": "med_dark_aura_a",
+      "startFrame": 194,
+      "endFrame": 218,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
+        "inSec": 1.8019,
+        "outSec": 2.7352
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.42,
+        "scale": 1.15,
+        "zoom": [
+          1,
+          1.1
+        ],
+        "rotateDeg": [
+          4.5,
+          -4.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "shake": {
+          "intensity": 8,
+          "decayFrames": 7,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "flash",
+        "durationFrames": 4
+      }
+    },
+    {
+      "id": "shot_013",
+      "clipId": "det_lespaul_strum",
+      "startFrame": 218,
+      "endFrame": 225,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (30).mp4",
+        "inSec": 5.2771,
+        "outSec": 5.5771
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.48,
+        "scale": 1.15,
+        "zoom": [
+          1.1,
+          1
+        ],
+        "rotateDeg": [
+          -4.5,
+          4.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "shake": {
+          "intensity": 8,
+          "decayFrames": 7,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-out",
+        "durationFrames": 2
+      }
+    }
+  ],
+  "fxTrack": [
+    {
+      "id": "fx_001",
+      "startFrame": 0,
+      "endFrame": 10,
+      "type": "bloom-swell",
+      "params": {
+        "intensity": 0.45,
+        "color": "#ffdcf0"
+      }
+    },
+    {
+      "id": "fx_002",
+      "startFrame": 4,
+      "endFrame": 7,
+      "type": "flash",
+      "params": {
+        "opacity": 0.45
+      }
+    },
+    {
+      "id": "fx_003",
+      "startFrame": 10,
+      "endFrame": 16,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_004",
+      "startFrame": 24,
+      "endFrame": 30,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_005",
+      "startFrame": 29,
+      "endFrame": 35,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_006",
+      "startFrame": 33,
+      "endFrame": 39,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_007",
+      "startFrame": 43,
+      "endFrame": 49,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_008",
+      "startFrame": 48,
+      "endFrame": 54,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_009",
+      "startFrame": 61,
+      "endFrame": 67,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_010",
+      "startFrame": 67,
+      "endFrame": 73,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_011",
+      "startFrame": 86,
+      "endFrame": 92,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_012",
+      "startFrame": 94,
+      "endFrame": 100,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_013",
+      "startFrame": 104,
+      "endFrame": 110,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_014",
+      "startFrame": 108,
+      "endFrame": 114,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_015",
+      "startFrame": 119,
+      "endFrame": 125,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_016",
+      "startFrame": 123,
+      "endFrame": 129,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_017",
+      "startFrame": 142,
+      "endFrame": 148,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_018",
+      "startFrame": 150,
+      "endFrame": 156,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_019",
+      "startFrame": 156,
+      "endFrame": 162,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_020",
+      "startFrame": 161,
+      "endFrame": 167,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_021",
+      "startFrame": 180,
+      "endFrame": 186,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_022",
+      "startFrame": 194,
+      "endFrame": 200,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_023",
+      "startFrame": 199,
+      "endFrame": 205,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_024",
+      "startFrame": 218,
+      "endFrame": 224,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    },
+    {
+      "id": "fx_025",
+      "startFrame": 222,
+      "endFrame": 225,
+      "type": "vignette-pulse",
+      "params": {
+        "intensity": 0.25
+      }
+    }
+  ],
+  "textTrack": [
+    {
+      "id": "txt_001",
+      "startFrame": 0,
+      "endFrame": 45,
+      "text": "BOCCHI",
+      "role": "title",
+      "x": 0.5,
+      "y": 0.36,
+      "fontSize": 67,
+      "entrance": "pop-beat",
+      "exit": "cut",
+      "color": "#ffffff",
+      "align": "center"
+    },
+    {
+      "id": "txt_002",
+      "startFrame": 4,
+      "endFrame": 28,
+      "text": "FLOW",
+      "role": "punch",
+      "x": 0.5,
+      "y": 0.52,
+      "fontSize": 81,
+      "entrance": "pop-beat",
+      "exit": "cut",
+      "color": "#f59e0b",
+      "align": "center"
+    }
+  ]
+}

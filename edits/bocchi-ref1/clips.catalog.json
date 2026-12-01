@@ -1,0 +1,499 @@
+{
+  "slug": "bocchi-ref1",
+  "generatedAt": "2026-11-26T05:13:06.716Z",
+  "clips": [
+    {
+      "id": "clip_001",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (1).mp4",
+      "inSec": 0,
+      "outSec": 22.3557,
+      "durationSec": 22.3557,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.3287,
+      "brightness": 0.5698,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 0
+    },
+    {
+      "id": "clip_002",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (10).mp4",
+      "inSec": 0,
+      "outSec": 21.73,
+      "durationSec": 21.73,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.2107,
+      "brightness": 0.0827,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 1
+    },
+    {
+      "id": "clip_003",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (11).mp4",
+      "inSec": 0,
+      "outSec": 16.8919,
+      "durationSec": 16.8919,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.0986,
+      "brightness": 0.5984,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 2
+    },
+    {
+      "id": "clip_004",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (12).mp4",
+      "inSec": 0,
+      "outSec": 20.2703,
+      "durationSec": 20.2703,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.1184,
+      "brightness": 0.6307,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 3
+    },
+    {
+      "id": "clip_005",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (13).mp4",
+      "inSec": 0,
+      "outSec": 15.2235,
+      "durationSec": 15.2235,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.3433,
+      "brightness": 0.7878,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 4
+    },
+    {
+      "id": "clip_006",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (14).mp4",
+      "inSec": 0,
+      "outSec": 17.3924,
+      "durationSec": 17.3924,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.2771,
+      "brightness": 0.7329,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 5
+    },
+    {
+      "id": "clip_007",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (15).mp4",
+      "inSec": 0,
+      "outSec": 31.5732,
+      "durationSec": 31.5732,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.4914,
+      "brightness": 0.6245,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 6
+    },
+    {
+      "id": "clip_008",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (16).mp4",
+      "inSec": 0,
+      "outSec": 15.6406,
+      "durationSec": 15.6406,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.4332,
+      "brightness": 0.4678,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 7
+    },
+    {
+      "id": "clip_009",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (17).mp4",
+      "inSec": 0,
+      "outSec": 13.013,
+      "durationSec": 13.013,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.3262,
+      "brightness": 0.8053,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 8
+    },
+    {
+      "id": "clip_010",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (18).mp4",
+      "inSec": 0,
+      "outSec": 21.9803,
+      "durationSec": 21.9803,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.0202,
+      "brightness": 0.5859,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 9
+    },
+    {
+      "id": "clip_011",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
+      "inSec": 0,
+      "outSec": 13.4301,
+      "durationSec": 13.4301,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.5145,
+      "brightness": 0.5307,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 10
+    },
+    {
+      "id": "clip_012",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (2).mp4",
+      "inSec": 0,
+      "outSec": 10.4271,
+      "durationSec": 10.4271,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.1546,
+      "brightness": 0.7493,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 11
+    },
+    {
+      "id": "clip_013",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
+      "inSec": 0,
+      "outSec": 24.0657,
+      "durationSec": 24.0657,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.357,
+      "brightness": 0.6393,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 12
+    },
+    {
+      "id": "clip_014",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (21).mp4",
+      "inSec": 0,
+      "outSec": 36.2863,
+      "durationSec": 36.2863,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.3097,
+      "brightness": 0.795,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 13
+    },
+    {
+      "id": "clip_015",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (22).mp4",
+      "inSec": 0,
+      "outSec": 16.2245,
+      "durationSec": 16.2245,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.1089,
+      "brightness": 0.753,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 14
+    },
+    {
+      "id": "clip_016",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (23).mp4",
+      "inSec": 0,
+      "outSec": 19.311,
+      "durationSec": 19.311,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.0373,
+      "brightness": 0.6746,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 15
+    },
+    {
+      "id": "clip_017",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (24).mp4",
+      "inSec": 0,
+      "outSec": 26.5682,
+      "durationSec": 26.5682,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.5651,
+      "brightness": 0.8273,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 16
+    },
+    {
+      "id": "clip_018",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (25).mp4",
+      "inSec": 0,
+      "outSec": 12.4291,
+      "durationSec": 12.4291,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.1928,
+      "brightness": 0.7833,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 17
+    },
+    {
+      "id": "clip_019",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (26).mp4",
+      "inSec": 0,
+      "outSec": 22.1888,
+      "durationSec": 22.1888,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.1834,
+      "brightness": 0.6715,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 18
+    },
+    {
+      "id": "clip_020",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (27).mp4",
+      "inSec": 0,
+      "outSec": 18.7688,
+      "durationSec": 18.7688,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.3878,
+      "brightness": 0.7269,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 19
+    },
+    {
+      "id": "clip_021",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (28).mp4",
+      "inSec": 0,
+      "outSec": 26.5682,
+      "durationSec": 26.5682,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.383,
+      "brightness": 0.4601,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 20
+    },
+    {
+      "id": "clip_022",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (29).mp4",
+      "inSec": 0,
+      "outSec": 10.302,
+      "durationSec": 10.302,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.1577,
+      "brightness": 0.4992,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 21
+    },
+    {
+      "id": "clip_023",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (3).mp4",
+      "inSec": 0,
+      "outSec": 14.5145,
+      "durationSec": 14.5145,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.0525,
+      "brightness": 0.7244,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 22
+    },
+    {
+      "id": "clip_024",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (30).mp4",
+      "inSec": 0,
+      "outSec": 20.2703,
+      "durationSec": 20.2703,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.3131,
+      "brightness": 0.3443,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 23
+    },
+    {
+      "id": "clip_025",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (31).mp4",
+      "inSec": 0,
+      "outSec": 19.4361,
+      "durationSec": 19.4361,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.0125,
+      "brightness": 0.4439,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 24
+    },
+    {
+      "id": "clip_026",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (32).mp4",
+      "inSec": 0,
+      "outSec": 14.4728,
+      "durationSec": 14.4728,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.0507,
+      "brightness": 0.3628,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 25
+    },
+    {
+      "id": "clip_027",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
+      "inSec": 0,
+      "outSec": 28.2783,
+      "durationSec": 28.2783,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.2098,
+      "brightness": 0.5234,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 26
+    },
+    {
+      "id": "clip_028",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (34).mp4",
+      "inSec": 0,
+      "outSec": 15.1818,
+      "durationSec": 15.1818,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.1354,
+      "brightness": 0.4233,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 27
+    },
+    {
+      "id": "clip_029",
+      "sourcePath": "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
+      "inSec": 0,
+      "outSec": 9.0507,
+      "durationSec": 9.0507,
+      "width": 1920,
+      "height": 1080,
+      "fps": 23.976,
+      "motionScore": 0.2657,
+      "brightness": 0.4102,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "thumbnailIndex": 28
+    }
+  ]
+}

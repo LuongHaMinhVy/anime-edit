@@ -1,0 +1,1758 @@
+{
+  "meta": {
+    "slug": "bocchi-studio-amv",
+    "title": "Backstage Shadow to Beat-Locked Overdrive",
+    "style": "ae-flow-overdrive",
+    "aspect": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "durationFrames": 733,
+    "seed": 2026
+  },
+  "audio": {
+    "src": "prepared/bocchi-studio-amv.mp3",
+    "volume": 0.94,
+    "fadeInFrames": 2,
+    "fadeOutFrames": 18,
+    "sfx": []
+  },
+  "shots": [
+    {
+      "id": "shot_001_act1_shirt_tension",
+      "clipId": "clip_029",
+      "startFrame": 0,
+      "endFrame": 13,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
+        "inSec": 5.88,
+        "outSec": 6.9
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.52,
+        "scale": 1.18,
+        "zoom": [
+          1,
+          1.12
+        ]
+      },
+      "transitionIn": {
+        "type": "hard-cut",
+        "durationFrames": 0
+      },
+      "gradeOverride": {
+        "filmLook": "midnight-violet",
+        "sharpen": 0.48,
+        "unsharpRadius": 1.1,
+        "contrast": 1.12,
+        "saturation": 1.08,
+        "brightness": 0.98,
+        "shadowCrush": 0.62,
+        "blackCrushOffset": 0.085,
+        "glow": 0.44,
+        "glowQuality": "deep2",
+        "glowRadius": 13,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.42,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_002_act1_closed_eyes_breath",
+      "clipId": "clip_003",
+      "startFrame": 13,
+      "endFrame": 79,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (11).mp4",
+        "inSec": 10.45,
+        "outSec": 11.02
+      },
+      "holdLastFrame": true,
+      "retime": {
+        "mode": "constant",
+        "rate": 0.85,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.425,
+        "focalY": 0.47,
+        "scale": 1.04,
+        "zoom": [
+          1,
+          1.06
+        ]
+      },
+      "transitionIn": {
+        "type": "hard-cut",
+        "durationFrames": 0
+      },
+      "gradeOverride": {
+        "filmLook": "midnight-violet",
+        "sharpen": 0.48,
+        "unsharpRadius": 1.1,
+        "contrast": 1.12,
+        "saturation": 1.08,
+        "brightness": 0.98,
+        "shadowCrush": 0.62,
+        "blackCrushOffset": 0.085,
+        "glow": 0.44,
+        "glowQuality": "deep2",
+        "glowRadius": 13,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.42,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_003_act2_drop_eyes_snap",
+      "clipId": "clip_003",
+      "startFrame": 79,
+      "endFrame": 108,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (11).mp4",
+        "inSec": 11.35,
+        "outSec": 12.15
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.75
+          },
+          {
+            "t": 0.28,
+            "speed": 0.68
+          },
+          {
+            "t": 0.72,
+            "speed": 0.76
+          },
+          {
+            "t": 1,
+            "speed": 1.8
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.425,
+        "focalY": 0.47,
+        "scale": 1.15,
+        "zoom": [
+          1.04,
+          1
+        ],
+        "rotateDeg": [
+          -1,
+          0.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.09,
+        "motionBlurAmount": 0.75,
+        "shake": {
+          "intensity": 12,
+          "decayFrames": 14,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "hard-cut",
+        "durationFrames": 0
+      },
+      "gradeOverride": {
+        "filmLook": "fuji-velvia",
+        "sharpen": 0.52,
+        "unsharpRadius": 1.15,
+        "contrast": 1.14,
+        "saturation": 1.14,
+        "brightness": 1,
+        "shadowCrush": 0.65,
+        "blackCrushOffset": 0.085,
+        "glow": 0.5,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.36,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_004_act2_guitar_sky",
+      "clipId": "clip_011",
+      "startFrame": 108,
+      "endFrame": 125,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
+        "inSec": 3.85,
+        "outSec": 5.55
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.45
+          },
+          {
+            "t": 0.25,
+            "speed": 0.56
+          },
+          {
+            "t": 0.75,
+            "speed": 0.62
+          },
+          {
+            "t": 1,
+            "speed": 1.55
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.54,
+        "focalY": 0.36,
+        "scale": 1.16,
+        "zoom": [
+          1,
+          1.04
+        ],
+        "rotateDeg": [
+          1.1,
+          -0.6
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "motionBlurAmount": 0.75,
+        "shake": {
+          "intensity": 9,
+          "decayFrames": 10,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "whip-right",
+        "durationFrames": 6
+      },
+      "gradeOverride": {
+        "filmLook": "fuji-velvia",
+        "sharpen": 0.52,
+        "unsharpRadius": 1.15,
+        "contrast": 1.14,
+        "saturation": 1.14,
+        "brightness": 1,
+        "shadowCrush": 0.65,
+        "blackCrushOffset": 0.085,
+        "glow": 0.5,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.36,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_005_act2_gym_wide",
+      "clipId": "clip_022",
+      "startFrame": 125,
+      "endFrame": 155,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (29).mp4",
+        "inSec": 3.8,
+        "outSec": 6.2
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.45
+          },
+          {
+            "t": 0.25,
+            "speed": 0.56
+          },
+          {
+            "t": 0.75,
+            "speed": 0.62
+          },
+          {
+            "t": 1,
+            "speed": 1.55
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.58,
+        "focalY": 0.38,
+        "scale": 1.16,
+        "zoom": [
+          1.06,
+          1
+        ],
+        "rotateDeg": [
+          -1,
+          0.6
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.09,
+        "motionBlurAmount": 0.75,
+        "shake": {
+          "intensity": 10,
+          "decayFrames": 12,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-out",
+        "durationFrames": 8
+      },
+      "gradeOverride": {
+        "filmLook": "midnight-violet",
+        "sharpen": 0.52,
+        "unsharpRadius": 1.15,
+        "contrast": 1.16,
+        "saturation": 1.16,
+        "brightness": 0.98,
+        "shadowCrush": 0.68,
+        "blackCrushOffset": 0.095,
+        "glow": 0.52,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.44,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_006_act2_lespaul_strum",
+      "clipId": "clip_024",
+      "startFrame": 155,
+      "endFrame": 183,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (30).mp4",
+        "inSec": 3.8,
+        "outSec": 5.9
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.75
+          },
+          {
+            "t": 0.28,
+            "speed": 0.68
+          },
+          {
+            "t": 0.72,
+            "speed": 0.76
+          },
+          {
+            "t": 1,
+            "speed": 1.8
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.48,
+        "scale": 1.16,
+        "zoom": [
+          1,
+          1.08
+        ],
+        "rotateDeg": [
+          1.2,
+          -0.7
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.09,
+        "motionBlurAmount": 0.75,
+        "shake": {
+          "intensity": 10,
+          "decayFrames": 12,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-in",
+        "durationFrames": 8
+      },
+      "gradeOverride": {
+        "filmLook": "midnight-violet",
+        "sharpen": 0.52,
+        "unsharpRadius": 1.15,
+        "contrast": 1.16,
+        "saturation": 1.16,
+        "brightness": 0.98,
+        "shadowCrush": 0.68,
+        "blackCrushOffset": 0.095,
+        "glow": 0.52,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.44,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_007_act2_kita_wind",
+      "clipId": "clip_014",
+      "startFrame": 183,
+      "endFrame": 231,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (21).mp4",
+        "inSec": 5.25,
+        "outSec": 6.55
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.45
+          },
+          {
+            "t": 0.25,
+            "speed": 0.56
+          },
+          {
+            "t": 0.75,
+            "speed": 0.62
+          },
+          {
+            "t": 1,
+            "speed": 1.55
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.61,
+        "focalY": 0.45,
+        "scale": 1.16,
+        "zoom": [
+          1.04,
+          1
+        ],
+        "rotateDeg": [
+          -1.1,
+          0.7
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "motionBlurAmount": 0.75,
+        "shake": {
+          "intensity": 9,
+          "decayFrames": 12,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "whip-left",
+        "durationFrames": 9
+      },
+      "gradeOverride": {
+        "filmLook": "fuji-velvia",
+        "sharpen": 0.52,
+        "unsharpRadius": 1.15,
+        "contrast": 1.14,
+        "saturation": 1.14,
+        "brightness": 1,
+        "shadowCrush": 0.65,
+        "blackCrushOffset": 0.085,
+        "glow": 0.5,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.36,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_008_act2_ryo_bass",
+      "clipId": "clip_026",
+      "startFrame": 231,
+      "endFrame": 269,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (32).mp4",
+        "inSec": 0.4,
+        "outSec": 2.7
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.45
+          },
+          {
+            "t": 0.25,
+            "speed": 0.56
+          },
+          {
+            "t": 0.75,
+            "speed": 0.62
+          },
+          {
+            "t": 1,
+            "speed": 1.55
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.58,
+        "focalY": 0.38,
+        "scale": 1.16,
+        "zoom": [
+          1,
+          1.06
+        ],
+        "rotateDeg": [
+          1,
+          -0.8
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.09,
+        "motionBlurAmount": 0.75,
+        "shake": {
+          "intensity": 10,
+          "decayFrames": 12,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "whip-up",
+        "durationFrames": 9
+      },
+      "gradeOverride": {
+        "filmLook": "midnight-violet",
+        "sharpen": 0.52,
+        "unsharpRadius": 1.15,
+        "contrast": 1.16,
+        "saturation": 1.16,
+        "brightness": 0.98,
+        "shadowCrush": 0.68,
+        "blackCrushOffset": 0.095,
+        "glow": 0.52,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.44,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_009_act2_band_pan_lr",
+      "clipId": "clip_025",
+      "startFrame": 269,
+      "endFrame": 297,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (31).mp4",
+        "inSec": 1.5,
+        "outSec": 5.5
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.45
+          },
+          {
+            "t": 0.25,
+            "speed": 0.56
+          },
+          {
+            "t": 0.75,
+            "speed": 0.62
+          },
+          {
+            "t": 1,
+            "speed": 1.55
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.46,
+        "scale": 1.16,
+        "zoom": [
+          1.02,
+          1.02
+        ],
+        "panX": [
+          70,
+          -70
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "motionBlurAmount": 0.75,
+        "shake": {
+          "intensity": 10,
+          "decayFrames": 12,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "whip-right",
+        "durationFrames": 8
+      },
+      "gradeOverride": {
+        "filmLook": "fuji-velvia",
+        "sharpen": 0.52,
+        "unsharpRadius": 1.15,
+        "contrast": 1.14,
+        "saturation": 1.14,
+        "brightness": 1,
+        "shadowCrush": 0.65,
+        "blackCrushOffset": 0.085,
+        "glow": 0.5,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.36,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_010_act2_marshall_amp",
+      "clipId": "clip_027",
+      "startFrame": 297,
+      "endFrame": 335,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
+        "inSec": 10.5,
+        "outSec": 12.8
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.45
+          },
+          {
+            "t": 0.25,
+            "speed": 0.56
+          },
+          {
+            "t": 0.75,
+            "speed": 0.62
+          },
+          {
+            "t": 1,
+            "speed": 1.55
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.55,
+        "focalY": 0.5,
+        "scale": 1.16,
+        "zoom": [
+          1,
+          1.08
+        ],
+        "rotateDeg": [
+          -1,
+          0.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.09,
+        "motionBlurAmount": 0.75,
+        "shake": {
+          "intensity": 9,
+          "decayFrames": 12,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-in",
+        "durationFrames": 8
+      },
+      "gradeOverride": {
+        "filmLook": "midnight-violet",
+        "sharpen": 0.52,
+        "unsharpRadius": 1.15,
+        "contrast": 1.16,
+        "saturation": 1.16,
+        "brightness": 0.98,
+        "shadowCrush": 0.68,
+        "blackCrushOffset": 0.095,
+        "glow": 0.52,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.44,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_011_act2_kita_mic",
+      "clipId": "clip_027",
+      "startFrame": 335,
+      "endFrame": 360,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (33).mp4",
+        "inSec": 22.7,
+        "outSec": 24.15
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.75
+          },
+          {
+            "t": 0.28,
+            "speed": 0.68
+          },
+          {
+            "t": 0.72,
+            "speed": 0.76
+          },
+          {
+            "t": 1,
+            "speed": 1.8
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.635,
+        "focalY": 0.46,
+        "scale": 1.16,
+        "zoom": [
+          1.04,
+          1
+        ],
+        "rotateDeg": [
+          1.1,
+          -0.6
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.09,
+        "motionBlurAmount": 0.75,
+        "shake": {
+          "intensity": 10,
+          "decayFrames": 12,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "whip-left",
+        "durationFrames": 8
+      },
+      "gradeOverride": {
+        "filmLook": "midnight-violet",
+        "sharpen": 0.52,
+        "unsharpRadius": 1.15,
+        "contrast": 1.16,
+        "saturation": 1.16,
+        "brightness": 0.98,
+        "shadowCrush": 0.68,
+        "blackCrushOffset": 0.095,
+        "glow": 0.52,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.44,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_012_act2_bocchi_pastel_cu",
+      "clipId": "clip_020",
+      "startFrame": 360,
+      "endFrame": 383,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (27).mp4",
+        "inSec": 11.2,
+        "outSec": 11.75
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.45
+          },
+          {
+            "t": 0.25,
+            "speed": 0.56
+          },
+          {
+            "t": 0.75,
+            "speed": 0.62
+          },
+          {
+            "t": 1,
+            "speed": 1.55
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.625,
+        "focalY": 0.46,
+        "scale": 1.16,
+        "zoom": [
+          1,
+          1.04
+        ],
+        "rotateDeg": [
+          -0.9,
+          0.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.09,
+        "motionBlurAmount": 0.75,
+        "shake": {
+          "intensity": 10,
+          "decayFrames": 10,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-in",
+        "durationFrames": 7
+      },
+      "gradeOverride": {
+        "filmLook": "midnight-violet",
+        "sharpen": 0.52,
+        "unsharpRadius": 1.15,
+        "contrast": 1.16,
+        "saturation": 1.16,
+        "brightness": 0.98,
+        "shadowCrush": 0.68,
+        "blackCrushOffset": 0.095,
+        "glow": 0.52,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.44,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_013_act2_guitar_tilt",
+      "clipId": "clip_011",
+      "startFrame": 383,
+      "endFrame": 421,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (19).mp4",
+        "inSec": 4.45,
+        "outSec": 5.88
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.45
+          },
+          {
+            "t": 0.25,
+            "speed": 0.56
+          },
+          {
+            "t": 0.75,
+            "speed": 0.62
+          },
+          {
+            "t": 1,
+            "speed": 1.55
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.54,
+        "focalY": 0.34,
+        "scale": 1.16,
+        "zoom": [
+          1.04,
+          1
+        ],
+        "rotateDeg": [
+          1.2,
+          -0.8
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.08,
+        "motionBlurAmount": 0.75,
+        "shake": {
+          "intensity": 9,
+          "decayFrames": 12,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-out",
+        "durationFrames": 8
+      },
+      "gradeOverride": {
+        "filmLook": "fuji-velvia",
+        "sharpen": 0.52,
+        "unsharpRadius": 1.15,
+        "contrast": 1.14,
+        "saturation": 1.14,
+        "brightness": 1,
+        "shadowCrush": 0.65,
+        "blackCrushOffset": 0.085,
+        "glow": 0.5,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.36,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_014_act2_kita_maid",
+      "clipId": "clip_013",
+      "startFrame": 421,
+      "endFrame": 458,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
+        "inSec": 19.95,
+        "outSec": 21.85
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.75
+          },
+          {
+            "t": 0.28,
+            "speed": 0.68
+          },
+          {
+            "t": 0.72,
+            "speed": 0.76
+          },
+          {
+            "t": 1,
+            "speed": 1.8
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.44,
+        "focalY": 0.44,
+        "scale": 1.16,
+        "zoom": [
+          1,
+          1.04
+        ],
+        "rotateDeg": [
+          -1.1,
+          0.6
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.09,
+        "motionBlurAmount": 0.75,
+        "shake": {
+          "intensity": 10,
+          "decayFrames": 12,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "whip-right",
+        "durationFrames": 8
+      },
+      "gradeOverride": {
+        "filmLook": "fuji-velvia",
+        "sharpen": 0.52,
+        "unsharpRadius": 1.15,
+        "contrast": 1.14,
+        "saturation": 1.14,
+        "brightness": 1,
+        "shadowCrush": 0.65,
+        "blackCrushOffset": 0.085,
+        "glow": 0.5,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.36,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_015_act2_band_pan_rl",
+      "clipId": "clip_025",
+      "startFrame": 458,
+      "endFrame": 496,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (31).mp4",
+        "inSec": 6,
+        "outSec": 10.5
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.45
+          },
+          {
+            "t": 0.25,
+            "speed": 0.56
+          },
+          {
+            "t": 0.75,
+            "speed": 0.62
+          },
+          {
+            "t": 1,
+            "speed": 1.55
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.46,
+        "scale": 1.16,
+        "zoom": [
+          1.02,
+          1.02
+        ],
+        "panX": [
+          -65,
+          65
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.09,
+        "motionBlurAmount": 0.75,
+        "shake": {
+          "intensity": 10,
+          "decayFrames": 12,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "whip-up",
+        "durationFrames": 9
+      },
+      "gradeOverride": {
+        "filmLook": "fuji-velvia",
+        "sharpen": 0.52,
+        "unsharpRadius": 1.15,
+        "contrast": 1.14,
+        "saturation": 1.14,
+        "brightness": 1,
+        "shadowCrush": 0.65,
+        "blackCrushOffset": 0.085,
+        "glow": 0.5,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.36,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_016_act3_ryo_nijika_peak",
+      "clipId": "clip_013",
+      "startFrame": 496,
+      "endFrame": 524,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (20).mp4",
+        "inSec": 18.1,
+        "outSec": 19.55
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.75
+          },
+          {
+            "t": 0.28,
+            "speed": 0.68
+          },
+          {
+            "t": 0.72,
+            "speed": 0.76
+          },
+          {
+            "t": 1,
+            "speed": 1.8
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.42,
+        "focalY": 0.45,
+        "scale": 1.16,
+        "zoom": [
+          1.04,
+          1
+        ],
+        "rotateDeg": [
+          -1.2,
+          0.7
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.1,
+        "motionBlurAmount": 0.65,
+        "shake": {
+          "intensity": 11,
+          "decayFrames": 12,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "whip-left",
+        "durationFrames": 8
+      },
+      "gradeOverride": {
+        "filmLook": "fuji-velvia",
+        "sharpen": 0.55,
+        "unsharpRadius": 1.15,
+        "contrast": 1.16,
+        "saturation": 1.18,
+        "brightness": 1,
+        "shadowCrush": 0.7,
+        "blackCrushOffset": 0.1,
+        "glow": 0.56,
+        "glowQuality": "deep2",
+        "glowRadius": 15,
+        "glowThreshold": 0.73,
+        "halation": 0.35,
+        "vignette": 0.4,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_017_act3_quartet_subkick",
+      "clipId": "clip_028",
+      "startFrame": 524,
+      "endFrame": 553,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (34).mp4",
+        "inSec": 4.5,
+        "outSec": 8.5
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.45
+          },
+          {
+            "t": 0.25,
+            "speed": 0.56
+          },
+          {
+            "t": 0.75,
+            "speed": 0.62
+          },
+          {
+            "t": 1,
+            "speed": 1.55
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.48,
+        "scale": 1.16,
+        "zoom": [
+          1,
+          1.04
+        ],
+        "panX": [
+          38,
+          -38
+        ],
+        "rotateDeg": [
+          1,
+          -0.6
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.09,
+        "motionBlurAmount": 0.65,
+        "shake": {
+          "intensity": 10,
+          "decayFrames": 10,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "whip-right",
+        "durationFrames": 7
+      },
+      "gradeOverride": {
+        "filmLook": "fuji-velvia",
+        "sharpen": 0.55,
+        "unsharpRadius": 1.15,
+        "contrast": 1.16,
+        "saturation": 1.18,
+        "brightness": 1,
+        "shadowCrush": 0.7,
+        "blackCrushOffset": 0.1,
+        "glow": 0.56,
+        "glowQuality": "deep2",
+        "glowRadius": 15,
+        "glowThreshold": 0.73,
+        "halation": 0.35,
+        "vignette": 0.4,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_018_act3_nijika_drums",
+      "clipId": "clip_024",
+      "startFrame": 553,
+      "endFrame": 572,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (30).mp4",
+        "inSec": 8.2,
+        "outSec": 10.8
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.75
+          },
+          {
+            "t": 0.28,
+            "speed": 0.68
+          },
+          {
+            "t": 0.72,
+            "speed": 0.76
+          },
+          {
+            "t": 1,
+            "speed": 1.8
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.72,
+        "focalY": 0.46,
+        "scale": 1.16,
+        "zoom": [
+          1.04,
+          1
+        ],
+        "rotateDeg": [
+          -1,
+          0.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.09,
+        "motionBlurAmount": 0.6,
+        "shake": {
+          "intensity": 10,
+          "decayFrames": 9,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "whip-up",
+        "durationFrames": 5
+      },
+      "gradeOverride": {
+        "filmLook": "fuji-velvia",
+        "sharpen": 0.55,
+        "unsharpRadius": 1.15,
+        "contrast": 1.16,
+        "saturation": 1.18,
+        "brightness": 1,
+        "shadowCrush": 0.7,
+        "blackCrushOffset": 0.1,
+        "glow": 0.56,
+        "glowQuality": "deep2",
+        "glowRadius": 15,
+        "glowThreshold": 0.73,
+        "halation": 0.35,
+        "vignette": 0.4,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_019_act3_backstage_resolve_climax",
+      "clipId": "clip_021",
+      "startFrame": 572,
+      "endFrame": 610,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (28).mp4",
+        "inSec": 20.2,
+        "outSec": 21.85
+      },
+      "retime": {
+        "mode": "velocity",
+        "curve": [
+          {
+            "t": 0,
+            "speed": 1.45
+          },
+          {
+            "t": 0.25,
+            "speed": 0.56
+          },
+          {
+            "t": 0.75,
+            "speed": 0.62
+          },
+          {
+            "t": 1,
+            "speed": 1.55
+          }
+        ],
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.27,
+        "focalY": 0.45,
+        "scale": 1.16,
+        "zoom": [
+          1,
+          1.05
+        ],
+        "rotateDeg": [
+          0.9,
+          -0.5
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.1,
+        "motionBlurAmount": 0.55,
+        "shake": {
+          "intensity": 10,
+          "decayFrames": 12,
+          "axis": "xy"
+        }
+      },
+      "transitionIn": {
+        "type": "zoom-in",
+        "durationFrames": 6
+      },
+      "gradeOverride": {
+        "filmLook": "fuji-velvia",
+        "sharpen": 0.55,
+        "unsharpRadius": 1.15,
+        "contrast": 1.16,
+        "saturation": 1.18,
+        "brightness": 1,
+        "shadowCrush": 0.7,
+        "blackCrushOffset": 0.1,
+        "glow": 0.56,
+        "glowQuality": "deep2",
+        "glowRadius": 15,
+        "glowThreshold": 0.73,
+        "halation": 0.35,
+        "vignette": 0.4,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_020_act4_twilight_sky",
+      "clipId": "clip_028",
+      "startFrame": 610,
+      "endFrame": 686,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (34).mp4",
+        "inSec": 1.5,
+        "outSec": 3.35
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.48,
+        "scale": 1.18,
+        "zoom": [
+          1.06,
+          1
+        ]
+      },
+      "camera": {
+        "punchOnStart": 0.04
+      },
+      "transitionIn": {
+        "type": "zoom-out",
+        "durationFrames": 8
+      },
+      "gradeOverride": {
+        "filmLook": "cinestill-800t",
+        "sharpen": 0.48,
+        "unsharpRadius": 1.1,
+        "contrast": 1.12,
+        "saturation": 1.12,
+        "brightness": 0.99,
+        "shadowCrush": 0.62,
+        "blackCrushOffset": 0.08,
+        "glow": 0.48,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.74,
+        "halation": 0.35,
+        "vignette": 0.42,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    },
+    {
+      "id": "shot_021_act4_calm_bookend",
+      "clipId": "clip_029",
+      "startFrame": 686,
+      "endFrame": 733,
+      "source": {
+        "path": "assets/1/Bocchi the Rock! - S1E11 (35).mp4",
+        "inSec": 7.69,
+        "outSec": 8.85
+      },
+      "retime": {
+        "mode": "constant",
+        "rate": 1,
+        "interpolation": "none"
+      },
+      "framing": {
+        "focalX": 0.5,
+        "focalY": 0.45,
+        "scale": 1.18,
+        "zoom": [
+          1,
+          1.05
+        ]
+      },
+      "transitionIn": {
+        "type": "crossfade",
+        "durationFrames": 18
+      },
+      "gradeOverride": {
+        "filmLook": "warm-anime-gold",
+        "sharpen": 0.48,
+        "unsharpRadius": 1.1,
+        "contrast": 1.12,
+        "saturation": 1.1,
+        "brightness": 1,
+        "shadowCrush": 0.62,
+        "blackCrushOffset": 0.08,
+        "glow": 0.46,
+        "glowQuality": "deep2",
+        "glowRadius": 14,
+        "glowThreshold": 0.75,
+        "halation": 0.35,
+        "diffusion": 0.22,
+        "vignette": 0.36,
+        "filmGrain": 0.05,
+        "letterbox": 0
+      }
+    }
+  ],
+  "fxTrack": [
+    {
+      "id": "fx_001_act1_fade_in",
+      "startFrame": 0,
+      "endFrame": 7,
+      "type": "bloom-swell",
+      "params": {
+        "mode": "fade-from-black",
+        "color": "#000000",
+        "peakOpacity": 1
+      }
+    },
+    {
+      "id": "fx_002_act1_kick_desat",
+      "startFrame": 13,
+      "endFrame": 20,
+      "type": "desat-pulse",
+      "params": {
+        "amount": 0.72,
+        "tint": "#93c5fd"
+      }
+    },
+    {
+      "id": "fx_003_act1_trough_desat",
+      "startFrame": 52,
+      "endFrame": 62,
+      "type": "desat-pulse",
+      "params": {
+        "amount": 0.55,
+        "tint": "#cbd5e1"
+      }
+    },
+    {
+      "id": "fx_004_act23_flicker",
+      "startFrame": 79,
+      "endFrame": 610,
+      "type": "flicker",
+      "params": {
+        "amplitude": 0.045,
+        "frequency": 1,
+        "bias": 0,
+        "seed": 2026
+      }
+    },
+    {
+      "id": "fx_005_drop_impact",
+      "startFrame": 79,
+      "endFrame": 80,
+      "type": "impact-frame",
+      "params": {
+        "variant": "bw-high-contrast"
+      }
+    },
+    {
+      "id": "fx_006_drop_flash",
+      "startFrame": 80,
+      "endFrame": 81,
+      "type": "flash",
+      "params": {
+        "opacity": 0.7,
+        "color": "#ffffff"
+      }
+    },
+    {
+      "id": "fx_007_act2_kita_kick_accent",
+      "startFrame": 193,
+      "endFrame": 201,
+      "type": "desat-pulse",
+      "params": {
+        "amount": 0.5,
+        "tint": "#f472b6"
+      }
+    },
+    {
+      "id": "fx_008_act2_amp_flare",
+      "startFrame": 307,
+      "endFrame": 327,
+      "type": "lens-flare",
+      "params": {
+        "x": 0.25,
+        "y": 0.38,
+        "endX": 0.8,
+        "endY": 0.52,
+        "color": "#38bdf8",
+        "secondaryColor": "#f472b6",
+        "intensity": 0.55,
+        "streakScale": 1,
+        "mode": "sweep"
+      }
+    },
+    {
+      "id": "fx_009_act2_maid_desat",
+      "startFrame": 437,
+      "endFrame": 445,
+      "type": "desat-pulse",
+      "params": {
+        "amount": 0.45,
+        "tint": "#e2e8f0"
+      }
+    },
+    {
+      "id": "fx_010_act3_entry_flash",
+      "startFrame": 496,
+      "endFrame": 497,
+      "type": "flash",
+      "params": {
+        "opacity": 0.65,
+        "color": "#ffffff"
+      }
+    },
+    {
+      "id": "fx_011_act3_subkick_ts_503",
+      "startFrame": 503,
+      "endFrame": 507,
+      "type": "time-slice",
+      "params": {
+        "orientation": "horizontal",
+        "slices": 4,
+        "frameOffset": -4,
+        "spatialShiftPx": 14,
+        "phase": 0,
+        "tintColor": "#1C0830",
+        "tintOpacity": 0.24
+      }
+    },
+    {
+      "id": "fx_012_act3_subkick_twitch_503",
+      "startFrame": 503,
+      "endFrame": 509,
+      "type": "twitch",
+      "params": {
+        "amount": 0.65,
+        "slidePx": 18,
+        "blurPx": 0,
+        "lightAmount": 0.25,
+        "rgbShiftPx": 6,
+        "colorTint": "#f472b6",
+        "decayFrames": 6,
+        "mode": "decay",
+        "seed": 503
+      }
+    },
+    {
+      "id": "fx_013_act3_subkick_ts_534",
+      "startFrame": 534,
+      "endFrame": 538,
+      "type": "time-slice",
+      "params": {
+        "orientation": "vertical",
+        "slices": 4,
+        "frameOffset": -4,
+        "spatialShiftPx": 16,
+        "phase": 1,
+        "tintColor": "#1C0830",
+        "tintOpacity": 0.25
+      }
+    },
+    {
+      "id": "fx_014_act3_subkick_twitch_534",
+      "startFrame": 534,
+      "endFrame": 540,
+      "type": "twitch",
+      "params": {
+        "amount": 0.65,
+        "slidePx": 18,
+        "blurPx": 0,
+        "lightAmount": 0.25,
+        "rgbShiftPx": 6,
+        "colorTint": "#a855f7",
+        "decayFrames": 6,
+        "mode": "decay",
+        "seed": 534
+      }
+    },
+    {
+      "id": "fx_015_act3_subkick_ts_541",
+      "startFrame": 541,
+      "endFrame": 545,
+      "type": "time-slice",
+      "params": {
+        "orientation": "horizontal",
+        "slices": 4,
+        "frameOffset": -4,
+        "spatialShiftPx": 14,
+        "phase": 0,
+        "tintColor": "#1C0830",
+        "tintOpacity": 0.22
+      }
+    },
+    {
+      "id": "fx_016_act3_subkick_twitch_541",
+      "startFrame": 541,
+      "endFrame": 546,
+      "type": "twitch",
+      "params": {
+        "amount": 0.6,
+        "slidePx": 16,
+        "blurPx": 0,
+        "lightAmount": 0.25,
+        "rgbShiftPx": 5,
+        "colorTint": "#38bdf8",
+        "decayFrames": 5,
+        "mode": "decay",
+        "seed": 541
+      }
+    },
+    {
+      "id": "fx_017_act3_climax_impact",
+      "startFrame": 572,
+      "endFrame": 573,
+      "type": "impact-frame",
+      "params": {
+        "variant": "bw-high-contrast"
+      }
+    },
+    {
+      "id": "fx_018_act3_climax_timewarp_rgb",
+      "startFrame": 575,
+      "endFrame": 610,
+      "type": "time-warp-rgb",
+      "params": {
+        "mode": "persistent",
+        "redOffset": 1,
+        "blueOffset": -1,
+        "prismPx": 1.5,
+        "prismYPx": 0.3
+      }
+    }
+  ],
+  "textTrack": []
+}

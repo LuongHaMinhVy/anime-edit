@@ -17,8 +17,8 @@ and lightweight kinetic text overlays.
 - Never open, print, or commit `.env.local`. `align:lyrics` reads `ELEVENLABS_API_KEY` via
   `node --env-file=.env.local`. Always run `--dry-run` first before any live ElevenLabs call.
 - Zero emojis, emoticons, or decorative Unicode symbols in code, docs, timelines, logs, or replies.
-- Supported FPS: `24`, `30`, `60` only. Supported aspect presets: `9:16` (`1080x1920`), `16:9`
-  (`1920x1080`), `4:3` (`1440x1080`), `1:1` (`1080x1080`), `4:5` (`1080x1350`).
+- Supported FPS: `24`, `30`, `60` only. Supported aspect presets: `9:16` (`1080x1920`), `3:4`
+  (`1080x1440`), `4:5` (`1080x1350`), `1:1` (`1080x1080`), `4:3` (`1440x1080`), `16:9` (`1920x1080`).
 - `pnpm run lint:edit` must report 0 errors before rendering.
 - Never silently downgrade `interpolation: "rife"` (not installed in v1); use `"none"` or
   `"minterpolate"`.
@@ -109,8 +109,8 @@ and lightweight kinetic text overlays.
    pnpm exec remotion still src/index.ts AnimeEditSquare out/<slug>-spot.png --frame=15 --props=edits/<slug>/edit.resolved.json
    pnpm exec remotion render src/index.ts AnimeEditSquare out/<slug>.mp4 --props=edits/<slug>/edit.resolved.json
    ```
-   Use `AnimeEditVertical` (`9:16`), `AnimeEditWide` (`16:9`), `AnimeEditClassic` (`4:3`),
-   `AnimeEditSquare` (`1:1`), or `AnimeEditPortrait` (`4:5`).
+   Use `AnimeEditVertical` (`9:16`), `AnimeEditTallPortrait` (`3:4`), `AnimeEditPortrait` (`4:5`),
+   `AnimeEditSquare` (`1:1`), `AnimeEditClassic` (`4:3`), or `AnimeEditWide` (`16:9`).
 
 8. **Verify with Visual QA and Critic Loop** (`anime-qa-and-house-rules`) before reporting done.
 

@@ -37,8 +37,8 @@ these tags to:
   `scaleFrames(framesAt30, meta.fps)` when generating `edit.json`.
 - Switching `--fps 24 | 30 | 60` preserves physical timing across transitions, shake decay, and
   text entrances; re-run `prep:clips` so baked clips match the new CFR.
-- Supported aspects: `9:16` (`1080x1920`, `AnimeEditVertical`), `16:9` (`1920x1080`, `AnimeEditWide`),
-  `4:3` (`1440x1080`, `AnimeEditClassic`), `1:1` (`1080x1080`, `AnimeEditSquare`), and `4:5`
-  (`1080x1350`, `AnimeEditPortrait`).
+- Supported aspects: `9:16` (`1080x1920`, `AnimeEditVertical`), `3:4` (`1080x1440`, `AnimeEditTallPortrait`),
+  `4:5` (`1080x1350`, `AnimeEditPortrait`), `1:1` (`1080x1080`, `AnimeEditSquare`), `4:3` (`1440x1080`,
+  `AnimeEditClassic`), and `16:9` (`1920x1080`, `AnimeEditWide`).
 - Pass `--no-text` to `gen:edit` on any style pack to generate a pure visual anime edit with an
   empty `textTrack`.

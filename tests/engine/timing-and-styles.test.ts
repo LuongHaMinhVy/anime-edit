@@ -16,10 +16,11 @@ describe("timing and aspect utilities", () => {
   it("defines exact dimensions for all supported aspect presets", () => {
     expect(ASPECT_DIMENSIONS).toEqual({
       "9:16": { width: 1080, height: 1920 },
-      "16:9": { width: 1920, height: 1080 },
-      "4:3": { width: 1440, height: 1080 },
-      "1:1": { width: 1080, height: 1080 },
+      "3:4": { width: 1080, height: 1440 },
       "4:5": { width: 1080, height: 1350 },
+      "1:1": { width: 1080, height: 1080 },
+      "4:3": { width: 1440, height: 1080 },
+      "16:9": { width: 1920, height: 1080 },
     });
   });
 
@@ -128,12 +129,14 @@ describe("safe areas", () => {
     expect(getSafeArea("16:9")).toEqual(wide);
     expect(getSafeArea("4:3")).toEqual(wide);
     expect(getSafeArea("1:1")).toEqual(wide);
-    expect(getSafeArea("4:5")).toEqual({
+    const portrait = {
       left: 0.06,
       right: 0.94,
       top: 0.08,
       bottom: 0.88,
-    });
+    };
+    expect(getSafeArea("4:5")).toEqual(portrait);
+    expect(getSafeArea("3:4")).toEqual(portrait);
   });
 
   it("checks point containment within aspect safe area", () => {

@@ -1104,7 +1104,7 @@ function printUsage() {
 Options:
   --slug <slug>         Edit slug under edits/<slug>/ (required)
   --style <id>          Style pack: velocity-flow | hard-beat-impact | cinematic-typo | ae-flow-overdrive | soft-glaze-flow | pop-spin-bounce (required)
-  --aspect <preset>     Aspect preset: 9:16 | 16:9 | 4:3 | 1:1 | 4:5 (default: 9:16)
+  --aspect <preset>     Aspect preset: 9:16 | 3:4 | 4:5 | 1:1 | 4:3 | 16:9 (default: 9:16)
   --fps <number>        Target FPS: 24 | 30 | 60 (default: beats.fps)
   --title "<text>"      Timeline title (default: slug)
   --no-text             Disable all auto-generated text overlays
